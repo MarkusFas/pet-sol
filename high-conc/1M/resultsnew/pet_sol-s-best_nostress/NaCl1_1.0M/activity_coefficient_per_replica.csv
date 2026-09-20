@@ -1,0 +1,17 @@
+model,salt,cation,anion,weight_type,replica,dlngamma_dlnc_replica_mean,dlngamma_dlnc_replica_sem,n_blocks_used
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u0,0,0.7817174816998178,0.0826294366021445,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u0,1,0.826659498341315,0.0736603128597056,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u0,2,0.837267243087791,0.04477089399379464,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u0,3,0.8144710269282246,0.06814679043410135,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u1,0,0.9017886496186579,0.05742132865849225,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u1,1,0.957781938182756,0.0652673424498866,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u1,2,0.9545905726065671,0.020156746194343655,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u1,3,0.9230851219450171,0.056569714347627705,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u2,0,0.9599413199538146,0.039967063792192524,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u2,1,1.007540006070173,0.05109164020839831,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u2,2,0.9999840564437917,0.009951700030046263,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,u2,3,0.966962136904305,0.04374071715502763,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,geometric,0,0.9599413199538146,0.039967063792192524,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,geometric,1,1.007540006070173,0.05109164020839831,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,geometric,2,0.9999840564437917,0.009951700030046263,3
+pet_sol-s-best_nostress,NaCl1_1.0M,Na,Cl,geometric,3,0.966962136904305,0.04374071715502763,3

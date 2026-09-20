@@ -1,0 +1,4 @@
+species,symbol,unit,n_replicas_used_cepstral,replica_indices_used_cepstral,D_cepstral_combined,D_cepstral_combined_err,D_cepstral_replica_mean,D_cepstral_replica_std,cepstral_inconsistent_across_replicas,n_replicas_used_msd,replica_indices_used_msd,D_msd_combined,D_msd_combined_err,D_msd_replica_mean,D_msd_replica_std,msd_inconsistent_across_replicas,D_vacf_mean,D_vacf_std,n_vacf_physical
+cation,Ca,cm^2/s,0,[],,,,,,0,[],,,,,,6.7420592279558e-06,,1
+anion,Cl,cm^2/s,0,[],,,,,,0,[],,,,,,,,0
+water,O,cm^2/s,0,[],,,,,,0,[],,,,,,,,0
