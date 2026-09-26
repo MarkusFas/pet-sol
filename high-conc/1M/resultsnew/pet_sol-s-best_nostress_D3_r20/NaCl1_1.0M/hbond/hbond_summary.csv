@@ -1,0 +1,4 @@
+salt,molarity,model,population,mode,ion,cutoff_A,cutoff_source,cutoff_detail,n_replicas_used,replica_indices_used,n_pairs_pooled,tau_slow,tau_mean,tau_slow_replica_sem,tau_mean_replica_sem
+NaCl1,1.0,pet_sol-s-best_nostress_D3_r20,cation_shell,intermittent,Na,2.54174606161047,rdf,"peak=2.39 A, boundary=2.54 A",4,"[0, 1, 2, 3]",73869,5.38623474719795,2.7607949215753944,0.07971944129738545,0.02494750797351469
+NaCl1,1.0,pet_sol-s-best_nostress_D3_r20,anion_shell,intermittent,Cl,3.3480392543142714,rdf,"peak=3.18 A, boundary=3.35 A",4,"[0, 1, 2, 3]",109537,5.048443299102909,2.5979706292728753,0.021451262423007454,0.011322612136965553
+NaCl1,1.0,pet_sol-s-best_nostress_D3_r20,bulk,intermittent,,,,outside both ions' first-shell cutoffs,4,"[0, 1, 2, 3]",369379,5.10870298206888,2.6619142451029285,0.046912030761632764,0.011520109893415766
