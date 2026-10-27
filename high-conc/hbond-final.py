@@ -83,6 +83,7 @@ from pathlib import Path
 import numpy as np
 import MDAnalysis as mda
 from MDAnalysis.analysis.hydrogenbonds import HydrogenBondAnalysis
+from MDAnalysis.lib.distances import minimize_vectors
 from scipy.optimize import curve_fit
 from scipy.signal import correlate
 import matplotlib
@@ -97,6 +98,14 @@ FRAME_DT = 0.05   # ps between consecutive saved trajectory frames (100 steps x 
 ION_ATOM_TYPE = {"Na": 11, "Ca": 20, "Cs": 55, "Cl": 17}
 
 POPULATIONS = ("cation_shell", "anion_shell", "bulk")
+
+# H-bond criteria (--hb-criterion):
+#   dha150:          O...O <= 3.5 A and O-H...O angle >= 150 deg (stricter angle; earlier runs)
+#   luzar-chandler:  O...O <= 3.5 A and H-O_d...O_a angle <= 30 deg (Luzar & Chandler 1996). The
+#                    MDAnalysis pass uses O-H...O >= 120 deg as a loose prefilter (every LC bond has
+#                    O-H...O >~ 130 deg), the 30 deg condition is applied from the positions per frame.
+LC_PREFILTER_DHA = 120.0
+LC_MAX_HOO = 30.0
 
 # --------------------------------------------------------------------------
 # Salt-formula parsing / replica-group discovery (duplicated from scan.py)
@@ -247,6 +256,15 @@ def biexp(t, A, tau1, B, tau2):
     return A * np.exp(-t / tau1) + B * np.exp(-t / tau2)
 
 
+FIT_KEYS = ["fit_A", "fit_tau1_ps", "fit_B", "fit_tau2_ps"]
+
+
+def _fit_cols(popt):
+    """A, tau1, B, tau2 of the bi-exponential fit as csv columns (None if the fit failed)."""
+    return {k: (None if popt is None else float(v))
+            for k, v in zip(FIT_KEYS, popt if popt is not None else [None] * 4)}
+
+
 def fit_lifetime(t, C, label):
     valid = np.isfinite(C)
     if valid.sum() < 5:
@@ -269,10 +287,10 @@ def fit_lifetime(t, C, label):
 # Per-replica H-bond detection + population tagging
 # --------------------------------------------------------------------------
 
-def compute_replica_pair_data(traj_path, step, label, ion_cuts):
-    """Returns per-pair (h, m_cation_shell, m_anion_shell, m_bulk) boolean
-    traces plus n_frames_sub, for one replica -- H-bond geometry and ion-
-    proximity membership computed independently, then combined here."""
+def _replica_hbonds_and_shells(traj_path, step, ion_cuts, criterion="dha150"):
+    """One replica: water-water H bonds as (frame index on the --step grid, donor, acceptor) arrays
+    (compact water indices), and the per-frame cation/anion shell membership of every water,
+    (n_frames_sub, n_water) booleans. criterion: see the H-bond criteria above."""
     u = mda.Universe(str(traj_path), str(traj_path),
                       topology_format="LAMMPSDUMP", format="LAMMPSDUMP",
                       dt=FRAME_DT)
@@ -284,51 +302,81 @@ def compute_replica_pair_data(traj_path, step, label, ion_cuts):
         acceptors_sel="type 8",
         d_h_cutoff=1.2,
         d_a_cutoff=3.5,
-        d_h_a_angle_cutoff=150.0,
+        d_h_a_angle_cutoff=LC_PREFILTER_DHA if criterion == "luzar-chandler" else 150.0,
     )
     hbond.run(step=step, verbose=False)
 
     results = hbond.results.hbonds
-    n_frames_sub = len(range(0, u.trajectory.n_frames, step))
-    if results.shape[0] == 0:
-        return {}, n_frames_sub
-
-    unique_frames = np.unique(results[:, 0].astype(int))
-    frame_to_idx = {f: i for i, f in enumerate(unique_frames)}
-
-    all_pairs = sorted(set(zip(results[:, 1].astype(int), results[:, 3].astype(int))))
-    h_arrays = {p: np.zeros(n_frames_sub, dtype=np.bool_) for p in all_pairs}
-    for row in results:
-        fidx = frame_to_idx.get(int(row[0]))
-        if fidx is None or fidx >= n_frames_sub:
-            continue
-        h_arrays[(int(row[1]), int(row[3]))][fidx] = True
+    frame_indices = range(0, u.trajectory.n_frames, step)
+    n_frames_sub = len(frame_indices)
 
     water_o = u.select_atoms("type 8")
-    o_compact = {idx: i for i, idx in enumerate(water_o.indices)}
-    n_water = len(water_o)
+    o_compact = np.full(u.atoms.n_atoms, -1)
+    o_compact[water_o.indices] = np.arange(len(water_o))
+    fidx = results[:, 0].astype(int) // step
+    d_atom, h_atom, a_atom = (results[:, k].astype(int) for k in (1, 2, 3))
+    donor = o_compact[d_atom]
+    acceptor = o_compact[a_atom]
+    del results, hbond
+    keep = np.ones(len(fidx), dtype=np.bool_)
+    row_start = np.searchsorted(fidx, np.arange(len(frame_indices) + 1))   # rows are in frame order
 
     cat_type, cat_cut = ion_cuts["cation"]
     an_type, an_cut = ion_cuts["anion"]
-    cat_shell = np.zeros((n_frames_sub, n_water), dtype=np.bool_)
-    an_shell = np.zeros((n_frames_sub, n_water), dtype=np.bool_)
+    cat_shell = np.zeros((n_frames_sub, len(water_o)), dtype=np.bool_)
+    an_shell = np.zeros((n_frames_sub, len(water_o)), dtype=np.bool_)
+    for i, ts_idx in enumerate(frame_indices):
+        ts = u.trajectory[ts_idx]
+        cat_shell[i, o_compact[u.select_atoms(f"type 8 and around {cat_cut} type {cat_type}").indices]] = True
+        an_shell[i, o_compact[u.select_atoms(f"type 8 and around {an_cut} type {an_type}").indices]] = True
+        if criterion == "luzar-chandler":
+            sl = slice(row_start[i], row_start[i + 1])
+            pos = u.atoms.positions
+            v_oh = minimize_vectors(pos[h_atom[sl]] - pos[d_atom[sl]], ts.dimensions)
+            v_oo = minimize_vectors(pos[a_atom[sl]] - pos[d_atom[sl]], ts.dimensions)
+            cos_hoo = (v_oh * v_oo).sum(1) / (np.linalg.norm(v_oh, axis=1) * np.linalg.norm(v_oo, axis=1))
+            keep[sl] = cos_hoo >= np.cos(np.deg2rad(LC_MAX_HOO))
+    return fidx[keep], donor[keep], acceptor[keep], cat_shell, an_shell, n_frames_sub
 
-    for fidx, ts_idx in enumerate(range(0, u.trajectory.n_frames, step)):
-        u.trajectory[ts_idx]
-        cat_sel = u.select_atoms(f"type 8 and around {cat_cut} type {cat_type}")
-        an_sel = u.select_atoms(f"type 8 and around {an_cut} type {an_type}")
-        cat_shell[fidx, [o_compact[i] for i in cat_sel.indices]] = True
-        an_shell[fidx, [o_compact[i] for i in an_sel.indices]] = True
 
-    pair_data = {}
-    for (di, ai), h in h_arrays.items():
-        dci, aci = o_compact[di], o_compact[ai]
-        m_cat = cat_shell[:, dci] | cat_shell[:, aci]
-        m_an = an_shell[:, dci] | an_shell[:, aci]
-        m_bulk = ~(m_cat | m_an)
-        pair_data[(di, ai)] = {"h": h, "cation_shell": m_cat, "anion_shell": m_an, "bulk": m_bulk}
+def _iter_pairs(fidx, donor, acceptor, cat_shell, an_shell, n_frames_sub):
+    """Yield (h, {population: m}) per (donor, acceptor) pair -- one pair's dense traces at a time."""
+    order = np.lexsort((acceptor, donor))
+    fidx, donor, acceptor = fidx[order], donor[order], acceptor[order]
+    starts = np.flatnonzero(np.r_[True, (donor[1:] != donor[:-1]) | (acceptor[1:] != acceptor[:-1])])
+    for s, e in zip(starts, np.r_[starts[1:], len(donor)]):
+        h = np.zeros(n_frames_sub, dtype=np.bool_)
+        h[fidx[s:e]] = True
+        di, ai = donor[s], acceptor[s]
+        m_cat = cat_shell[:, di] | cat_shell[:, ai]
+        m_an = an_shell[:, di] | an_shell[:, ai]
+        yield (di, ai), h, {"cation_shell": m_cat, "anion_shell": m_an, "bulk": ~(m_cat | m_an)}
 
+
+def compute_replica_pair_data(traj_path, step, label, ion_cuts, criterion="dha150"):
+    """Returns per-pair (h, m_cation_shell, m_anion_shell, m_bulk) boolean
+    traces plus n_frames_sub, for one replica -- H-bond geometry and ion-
+    proximity membership computed independently, then combined here.
+    Holds all pairs' traces at once (~n_pairs x n_frames); replica_pooled_sums streams instead."""
+    *data, n_frames_sub = _replica_hbonds_and_shells(traj_path, step, ion_cuts, criterion)
+    pair_data = {key: {"h": h, **m} for key, h, m in _iter_pairs(*data, n_frames_sub)}
     return pair_data, n_frames_sub
+
+
+def replica_pooled_sums(traj_path, step, ion_cuts, max_lag, modes, criterion="dha150"):
+    """Pooled (num, den, n_pairs) per mode and population for one replica, pair by pair, so only one
+    pair's traces are in memory at a time (same sums as compute_replica_pair_data + pair_num_den)."""
+    *data, n_frames_sub = _replica_hbonds_and_shells(traj_path, step, ion_cuts, criterion)
+    sums = {mode: {pop: [np.zeros(max_lag), np.zeros(max_lag), 0] for pop in POPULATIONS} for mode in modes}
+    for _, h, masks in _iter_pairs(*data, n_frames_sub):
+        for mode in modes:
+            for pop, m in masks.items():
+                num, den = pair_num_den(h, m, max_lag, mode)
+                acc = sums[mode][pop]
+                acc[0] += num
+                acc[1] += den
+                acc[2] += int(den.sum() > 0)
+    return sums, n_frames_sub
 
 
 # --------------------------------------------------------------------------
@@ -345,6 +393,7 @@ def process_group(job):
     acf_modes = job["acf_modes"]
     fractions = job["fractions"]
     args_ns = job["cutoff_args"]
+    criterion = args_ns.hb_criterion
 
     label = f"{salt}_{molarity}M_{model}"
 
@@ -386,30 +435,43 @@ def process_group(job):
         replica_idx = rep["replica"]
         print(f"[{label}] replica {replica_idx}: {rep['traj_path']}")
         try:
-            pair_data, n_frames_sub = compute_replica_pair_data(
-                rep["traj_path"], step, f"{label} rep{replica_idx}", ion_cuts)
+            if fractions:
+                pair_data, n_frames_sub = compute_replica_pair_data(
+                    rep["traj_path"], step, f"{label} rep{replica_idx}", ion_cuts, criterion)
+                sums = {}
+                for mode in acf_modes:
+                    sums[mode] = {}
+                    for pop in POPULATIONS:
+                        pnd = [pair_num_den(d["h"], d[pop], max_lag, mode) for d in pair_data.values()]
+                        _, num_total, den_total = pooled_correlation(pnd, max_lag)
+                        sums[mode][pop] = (num_total, den_total, sum(1 for _, den in pnd if den.sum() > 0))
+            else:
+                pair_data = None
+                sums, n_frames_sub = replica_pooled_sums(rep["traj_path"], step, ion_cuts, max_lag, acf_modes,
+                                                         criterion)
         except Exception as exc:
             print(f"[{label}] replica {replica_idx}: ERROR: {exc} -- skipping")
             continue
-        if not pair_data:
+        if all(n == 0 for mode in acf_modes for _, _, n in sums[mode].values()):
             print(f"[{label}] replica {replica_idx}: no H-bond pairs detected -- skipping")
             continue
+        # the per-pair traces are only needed again for the convergence diagnostic
         replica_raw[replica_idx] = (pair_data, n_frames_sub)
 
         for mode in acf_modes:
             for pop in POPULATIONS:
-                pairs_num_den = [
-                    pair_num_den(d["h"], d[pop], max_lag, mode) for d in pair_data.values()
-                ]
-                C, num_total, den_total = pooled_correlation(pairs_num_den, max_lag)
-                n_pairs_pooled = int(sum(1 for num, den in pairs_num_den if den.sum() > 0))
+                num_total, den_total, n_pairs_pooled = sums[mode][pop]
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    C = np.where(den_total > 0, num_total / den_total, np.nan)
                 popt, tau_slow, tau_mean = fit_lifetime(t, C, f"{label} rep{replica_idx} {pop} {mode}")
                 replica_curves[mode][pop].append({
                     "replica": replica_idx, "C": C, "num": num_total, "den": den_total,
-                    "n_pairs_pooled": n_pairs_pooled, "tau_slow": tau_slow, "tau_mean": tau_mean,
+                    "n_pairs_pooled": int(n_pairs_pooled), "tau_slow": tau_slow, "tau_mean": tau_mean,
+                    "popt": popt,
                 })
                 np.savetxt(out_dir / f"HBL_{pop}_{mode}_rep{replica_idx}.dat",
                            np.column_stack((t, C)), header="t(ps) C(t)", comments="# ")
+        print(f"[{label}] replica {replica_idx} done", flush=True)
 
     if not replica_raw:
         print(f"[{label}] ERROR: no replica produced usable H-bond data -- skipping")
@@ -450,7 +512,7 @@ def process_group(job):
             ion, cutoff_A, cutoff_src, cutoff_detail = cutoff_info[pop]
             summary_rows.append({
                 "salt": salt, "molarity": molarity, "model": model,
-                "population": pop, "mode": mode, "ion": ion,
+                "population": pop, "mode": mode, "ion": ion, "hb_criterion": criterion,
                 "cutoff_A": cutoff_A, "cutoff_source": cutoff_src, "cutoff_detail": cutoff_detail,
                 "n_replicas_used": len(reps_for_pop),
                 "replica_indices_used": [r["replica"] for r in reps_for_pop],
@@ -461,6 +523,7 @@ def process_group(job):
                                          if len(taus_slow) >= 2 else None),
                 "tau_mean_replica_sem": (float(np.std(taus_mean, ddof=1)) / np.sqrt(len(taus_mean))
                                          if len(taus_mean) >= 2 else None),
+                **_fit_cols(popt_avg),
             })
 
             for r in reps_for_pop:
@@ -468,6 +531,7 @@ def process_group(job):
                     "replica": r["replica"], "population": pop, "mode": mode,
                     "n_pairs_pooled": r["n_pairs_pooled"],
                     "tau_slow": r["tau_slow"], "tau_mean": r["tau_mean"],
+                    **_fit_cols(r["popt"]),
                 })
 
             # Convergence diagnostic: recompute the grand pooled curve
@@ -506,7 +570,7 @@ def process_group(job):
         writer.writerows(summary_rows)
 
     with open(out_dir / "hbond_per_replica.csv", "w", newline="") as f:
-        fieldnames = ["replica", "population", "mode", "n_pairs_pooled", "tau_slow", "tau_mean"]
+        fieldnames = ["replica", "population", "mode", "n_pairs_pooled", "tau_slow", "tau_mean"] + FIT_KEYS
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(per_replica_rows)
@@ -564,6 +628,15 @@ def main():
                               "always uses fraction=1.0 regardless of this list")
     # RDF-cutoff detection tuning -- same names/defaults as mrt_water_exchange.py so the
     # same args namespace can be passed straight into determine_shell_cutoff.
+    parser.add_argument("--no-convergence", action="store_true",
+                         help="Skip hbond_convergence.csv; then only one replica's per-pair traces are "
+                              "held in memory at a time (needed for small --step)")
+    parser.add_argument("--hb-criterion", choices=["dha150", "luzar-chandler"], default="dha150",
+                         help="Water-water H-bond definition: O...O <= 3.5 A plus O-H...O >= 150 deg (default, "
+                              "earlier runs) or H-O...O <= 30 deg (Luzar & Chandler 1996)")
+    parser.add_argument("--shell-cutoff", choices=["inflection", "minimum"], default="inflection",
+                         help="Shell boundary from the ion-O RDF: first inflection after the first peak "
+                              "(default, as the MRT) or the first minimum (whole first shell)")
     parser.add_argument("--rdf-cutoff-r-min", type=float, default=1.0)
     parser.add_argument("--rdf-cutoff-min-height", type=float, default=1.05)
     parser.add_argument("--rdf-cutoff-prominence", type=float, default=0.05)
@@ -583,7 +656,9 @@ def main():
     results_root.mkdir(parents=True, exist_ok=True)
     rdf_cutoff_dir = Path(args.rdf_cutoff_dir).resolve() if args.rdf_cutoff_dir else results_root
 
-    if 1.0 not in args.convergence_fractions:
+    if args.no_convergence:
+        args.convergence_fractions = []
+    elif 1.0 not in args.convergence_fractions:
         args.convergence_fractions = list(args.convergence_fractions) + [1.0]
 
     acf_modes = ["intermittent", "continuous"] if args.acf_mode == "both" else [args.acf_mode]

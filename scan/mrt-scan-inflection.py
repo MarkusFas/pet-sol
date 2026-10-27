@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt
 # --------------------------------------------------------------------------
 ION_CONFIG = {
     "Li": 2.7, "Na": 3.2, "K": 3.5, "Rb": 3.7, "Cs": 4.0, "Fr": 4.0,
-    "F": 3.2, "Cl": 3.7, "Br": 4.0, "I": 4.8,
+    "F": 3.2, "Cl": 3.7, "Br": 4.0, "I": 4.8, "At": 5.0,
     "Be": 2.0, "Mg": 2.8, "Ca": 3.2, "Sr": 3.3, "Ba": 3.6, "Ra": 3.7,
     "La": 3.4, "Ce": 3.3, "Pr": 3.3, "Nd": 3.4, "Pm": 3.3, "Sm": 3.3,
     "Eu": 3.3, "Gd": 3.3, "Tb": 3.3, "Dy": 3.2, "Ho": 3.2, "Er": 3.2,
@@ -88,9 +88,10 @@ def _first_inflection_after_peak(r_s, g_s, imax):
         return None, None
     d2 = np.gradient(np.gradient(g_tail, r_tail), r_tail)
     sign = np.sign(d2)
-    # first index (after the first couple of points, which are noisy
-    # right at the peak itself) where sign flips from - to +
-    for i in range(2, len(sign) - 1):
+    # first index after the peak bin itself where sign flips from - to +.
+    # Starts at 1, not 2: for very narrow peaks (Be) the flip can sit one bin
+    # after the peak, and skipping it jumped to the second shell (3.9 A)
+    for i in range(1, len(sign) - 1):
         if sign[i] < 0 and sign[i + 1] > 0:
             # linear interpolation between i and i+1 for the exact
             # zero-crossing of d2, rather than snapping to the grid
@@ -121,6 +122,14 @@ def determine_shell_cutoff(rdf_root, ion, fallback_cutoff, r_min=1.0,
     after the first peak. Kept available since it's also a standard
     convention in the literature, but more failure-prone for shallow
     minima; use --rdf-cutoff-method minimum to select it.
+
+    method="cdf_inflection": the inflection point of the running
+    coordination number n(r) = 4 pi rho int g r^2 dr after the first
+    peak, i.e. the first local minimum of r^2 g(r) (smoothed RDF). This is
+    the first-shell boundary of Savoj et al., JPCB 128, 1953 (2024) and
+    Agnew et al., JPCB 129, 6584 (2025) (MB-nrg alkali/halide tables): it
+    coincides with the first minimum of g(r) for deep minima and stays
+    inside it for shallow ones (Cs+, Br-, I-).
 
     Returns (cutoff, source, detail) where source is one of:
       "rdf"      -- RDF-derived cutoff, passed all sanity checks
@@ -166,6 +175,16 @@ def determine_shell_cutoff(rdf_root, ion, fallback_cutoff, r_min=1.0,
             return fallback_cutoff, "fallback", (
                 f"no inflection point found after the peak at r={r_peak:.2f} A "
                 f"(curve still concave-down through the end of the data)")
+    elif method == "cdf_inflection":
+        # first minimum of r^2 g(r) after the peak with at least `prominence` depth (scaled by r_peak^2, i.e.
+        # in units of g at the peak position), so bin noise on the raw RDF (--rdf-cutoff-smooth-sigma 0)
+        # does not register as the shell boundary
+        y = g_s * r_s ** 2 / r_peak ** 2
+        mins, _ = find_peaks(-y[imax:], prominence=prominence)
+        if len(mins) == 0:
+            return fallback_cutoff, "fallback", (
+                f"no minimum of r^2 g(r) (inflection of n(r)) found after the peak at r={r_peak:.2f} A")
+        r_candidate = r_s[imax + mins[0]]
     elif method == "minimum":
         mins, _ = find_peaks(-g_s[imax:], prominence=prominence)
         if len(mins) == 0:
@@ -175,7 +194,7 @@ def determine_shell_cutoff(rdf_root, ion, fallback_cutoff, r_min=1.0,
         imin = imax + mins[0]
         r_candidate = r_s[imin]
     else:
-        raise ValueError(f"unknown method: {method!r} (expected 'inflection' or 'minimum')")
+        raise ValueError(f"unknown method: {method!r} (expected 'inflection', 'cdf_inflection' or 'minimum')")
 
     # Sanity checks -- reject and fall back rather than silently accept an
     # implausible detection (e.g. a second-shell feature mistaken for the
@@ -184,6 +203,13 @@ def determine_shell_cutoff(rdf_root, ion, fallback_cutoff, r_min=1.0,
     # Far less likely to trigger under method="inflection", but kept as
     # a safety net regardless of method.
     shell_width = r_candidate - r_peak
+    if method == "inflection":
+        mins, _ = find_peaks(-g_s[imax:], prominence=prominence)
+        if len(mins) and r_candidate > r_s[imax + mins[0]]:
+            return fallback_cutoff, "fallback", (
+                f"detected inflection at r={r_candidate:.2f} A lies past the first minimum "
+                f"(r={r_s[imax + mins[0]]:.2f} A), so it is not the first-shell boundary; "
+                f"falling back to ION_CONFIG={fallback_cutoff}")
     if r_candidate > max_cutoff_A:
         return fallback_cutoff, "fallback", (
             f"detected {method} at r={r_candidate:.2f} A exceeds sanity ceiling "
@@ -254,9 +280,71 @@ def compute_imm(h, tstar, t_values, show_progress=True):
                 first_leave = np.where(idx < len(leaves), leaves[safe_idx], T)
                 total += (first_leave >= valid_origins + t).sum()
 
-        n_out[ti] = total / N
+        # average over the T - t time origins (not over the N waters): n(t) is the mean number of shell
+        # waters per origin that survive to t, so n(0) = <n_first> (IMM). Dividing by N instead left a
+        # spurious (T - t)/T factor in n(t)/n(0) that shortened long MRTs (Be/Mg, and every ion in blocks)
+        n_out[ti] = total / len(origins)
 
     return n_out
+
+
+def lag_grid(T, n_points):
+    """Lag times (in frames) for the survival function: 0 plus n_points log-spaced lags from 1 to T-1
+    (deduplicated). Log spacing resolves the first few ps for every ion: with a linear grid over the whole
+    trajectory the spacing was 3-6 ps, comparable to the MRT of the fast ions, so their integral was set by
+    the grid. Lag 0 gives S(0) = 1, the lower end of the MRT integral."""
+    lags = np.geomspace(1, max(T - 1, 1), n_points).astype(int)
+    return np.unique(np.concatenate([[0], lags]))
+
+
+def tau_1e(t_ps, C):
+    """First time at which C(t) = n(t)/n(0) drops to 1/e (Agnew et al., JPCB 2025, as tau_first),
+    interpolated linearly in ln C between the bracketing lags; nan if C never reaches 1/e."""
+    below = np.nonzero(C <= np.exp(-1))[0]
+    if len(below) == 0 or below[0] == 0:
+        return np.nan
+    i = below[0]
+    l0, l1 = np.log(C[i - 1]), np.log(max(C[i], 1e-300))
+    return float(t_ps[i - 1] + (-1 - l0) / (l1 - l0) * (t_ps[i] - t_ps[i - 1]))
+
+
+def _sem(vals):
+    vals = np.asarray([v for v in vals if np.isfinite(v)], float)
+    if len(vals) < 2:
+        return np.nan, np.nan, len(vals)
+    std = float(np.std(vals, ddof=1))
+    return std / np.sqrt(len(vals)), std, len(vals)
+
+
+def block_imm(h, t_star_steps, DT, n_blocks, n_lag_points):
+    """IMM n(t) on n_blocks contiguous blocks (as mrt-scan-inflection-BA.py) and the block statistics
+    {"integral": (sem, std, n_ok), "tau_1e": (sem, std, n_ok)} plus the per-block (lags, n) curves.
+    Blocks censor residences longer than a block, so for ions whose MRT approaches the block length the
+    SEM is only indicative (and tau_1e may not be reached within a block)."""
+    edges = np.linspace(0, h.shape[0], n_blocks + 1, dtype=int)
+    integ, t1e, curves = [], [], []
+    for b in range(n_blocks):
+        h_b = h[edges[b]:edges[b + 1]]
+        if h_b.shape[0] < 20:
+            continue
+        steps_b = lag_grid(h_b.shape[0], n_lag_points)
+        n_b = compute_imm(h_b, tstar=t_star_steps, t_values=steps_b, show_progress=False)
+        curves.append((steps_b, n_b))
+        if n_b[0] > 0:
+            integ.append(trapezoid(n_b / n_b[0], steps_b * DT))
+            t1e.append(tau_1e(steps_b * DT, n_b / n_b[0]))
+    return {"integral": _sem(integ), "tau_1e": _sem(t1e)}, curves
+
+
+def save_imm_npz(path, h, steps, n, DT, t_star_steps, cutoff, curves):
+    """Raw IMM data for re-analysis without the trajectory: per-water in-shell occupancy h (frames x
+    waters, bit-packed along frames: np.unpackbits(h_packed, axis=0, count=n_frames)), the whole-trajectory
+    n(t) on its lag grid and the per-block n(t)."""
+    np.savez_compressed(
+        path, h_packed=np.packbits(h.astype(bool), axis=0), n_frames=h.shape[0], n_waters=h.shape[1],
+        dt_ps=DT, t_star_steps=t_star_steps, cutoff_A=cutoff, lags=steps, n=n,
+        block_lags=np.array([c[0] for c in curves], dtype=object),
+        block_n=np.array([c[1] for c in curves], dtype=object))
 
 
 def biexp(t, A, tau1, tau2):
@@ -378,7 +466,7 @@ def plot_convergence_imm(structures, cutoff, ion_symbol, dt, t_star_steps,
 
     for n in steps_conv:
         h_sub = get_binary(structures[:n], cutoff, ion_symbol, t_star_steps, inter=False)
-        steps = np.linspace(1, max(h_sub.shape[0] - 1, 1), 200, dtype=int)
+        steps = lag_grid(h_sub.shape[0], 200)
         n_imm = compute_imm(h_sub, tstar=t_star_steps, t_values=steps, show_progress=False)
         t_ps = steps * dt
         if n_imm[0] > 0:
@@ -414,7 +502,8 @@ SUMMARY_FIELDS = [
     "tag", "model", "ion", "traj_path", "n_frames", "dt_ps", "t_star_steps",
     "cutoff_A", "cutoff_source",
     "mrt_imm", "mrt_bi", "tau1", "tau2", "A", "mrt_kww", "tau_kww", "beta_kww",
-    "status",
+    "status", "time_ps", "lag_grid", "n_blocks", "mrt_imm_sem", "mrt_imm_block_std", "mrt_imm_n_ok",
+    "tau_1e", "tau_1e_sem", "tau_1e_block_std", "tau_1e_n_ok",
 ]
 
 
@@ -529,18 +618,21 @@ def process_job(job_params):
             print(f"  cutoff detail: {cutoff_detail}")
             print(f"traj: {traj_path}")
 
-            structures = read(traj_path, index=f"::{a['skip']}")
+            DT = a["dt"] * a["skip"]
+            stop = "" if a["max_time_ps"] is None else int(round(a["max_time_ps"] / a["dt"]))
+            structures = read(traj_path, index=f":{stop}:{a['skip']}")
             n_frames = len(structures)
-            print(f"loaded {n_frames} frames after ::{a['skip']} subsampling")
+            print(f"loaded {n_frames} frames after :{stop}:{a['skip']} slicing ({n_frames * DT:.1f} ps)")
+            if a["max_time_ps"] is not None and n_frames * DT < a["max_time_ps"] - DT:
+                raise RuntimeError(f"trajectory has only {n_frames * DT:.1f} ps < --max-time-ps {a['max_time_ps']}")
 
             if n_frames < 20:
                 raise RuntimeError(f"only {n_frames} frames after subsampling -- too few")
 
-            DT = a["dt"] * a["skip"]
             t_star_steps = max(1, a["tstar_raw_frames"] // a["skip"])
 
             h = get_binary(structures, cutoff, ion, t_star_steps, inter=False)
-            steps = np.linspace(1, h.shape[0] - 1, a["n_lag_points"], dtype=int)
+            steps = lag_grid(h.shape[0], a["n_lag_points"])
             n = compute_imm(h, tstar=t_star_steps, t_values=steps, show_progress=False)
             t_ps = steps * DT
 
@@ -551,12 +643,27 @@ def process_job(job_params):
                 n_points=a["n_conv_points"], outfile=str(conv_png))
             write_convergence_csv(conv_csv, conv_time_ps, conv_mrt_ps)
 
+            stats, curves = block_imm(h, t_star_steps, DT, a["blocks"], a["n_lag_points"])
+            sem, bstd, n_ok = stats["integral"]
+            t1e = tau_1e(t_ps, n / n[0])
+            t1e_sem, t1e_std, t1e_ok = stats["tau_1e"]
+            save_imm_npz(out_dir / f"{tag}_imm.npz", h, steps, n, DT, t_star_steps, cutoff, curves)
+            print(f"  tau(C=1/e) = {t1e:.3f} ps  block SEM={t1e_sem:.3f} ({t1e_ok} blocks)")
+            print(f"  block integral MRT ({a['blocks']} blocks): SEM={sem:.3f} ps  std={bstd:.3f} ps  n_ok={n_ok}")
             result.update({
+                "tau_1e": round(t1e, 4), "tau_1e_sem": round(t1e_sem, 4),
+                "tau_1e_block_std": round(t1e_std, 4), "tau_1e_n_ok": t1e_ok,
                 "n_frames": n_frames,
                 "dt_ps": DT,
                 "t_star_steps": t_star_steps,
                 "mrt_imm": round(mrt, 4),
                 "status": "ok",
+                "time_ps": round(n_frames * DT, 2),
+                "lag_grid": "log",
+                "n_blocks": a["blocks"],
+                "mrt_imm_sem": round(sem, 4),
+                "mrt_imm_block_std": round(bstd, 4),
+                "mrt_imm_n_ok": n_ok,
             })
             if "bi" in fits:
                 A, t1, t2, mrt_bi = fits["bi"]
@@ -607,6 +714,10 @@ def main():
                               "'t_star_steps = 20 // SKIP' convention (default: 20, i.e. ~1 ps)")
     parser.add_argument("--n-lag-points", type=int, default=1000,
                          help="Number of lag-time points for the IMM curve (default: 1000)")
+    parser.add_argument("--max-time-ps", type=float, default=None,
+                        help="use only the first MAX_TIME_PS of each trajectory (raw frames x --dt), e.g. 5000")
+    parser.add_argument("--blocks", type=int, default=5,
+                        help="contiguous blocks for the MRT SEM (default: 5)")
     parser.add_argument("--n-conv-points", type=int, default=10,
                          help="Number of points in the MRT convergence plot (default: 10)")
     parser.add_argument("--skip-existing", action="store_true",
@@ -620,7 +731,7 @@ def main():
                               "fallback to ION_CONFIG if the detection looks implausible. "
                               "Omit to keep the original hardcoded-cutoff behavior unchanged.")
     parser.add_argument("--rdf-cutoff-method", default="inflection",
-                         choices=["inflection", "minimum"],
+                         choices=["inflection", "cdf_inflection", "minimum"],
                          help="How to locate the shell boundary on the RDF (default: "
                               "inflection). 'inflection' uses the first inflection point "
                               "(steepest-descent point) after the first peak -- matches the "
@@ -628,7 +739,10 @@ def main():
                               "needs no prominence threshold to clear, so it stays robust for "
                               "shallow/broad minima (I- especially). 'minimum' uses the older "
                               "first-local-minimum convention, kept available but more "
-                              "failure-prone for shallow valleys.")
+                              "failure-prone for shallow valleys. 'cdf_inflection' uses the "
+                              "inflection of the running coordination number n(r) (first "
+                              "minimum of r^2 g(r)), the shell boundary of Savoj et al. 2024 / "
+                              "Agnew et al. 2025.")
     parser.add_argument("--rdf-cutoff-r-min", type=float, default=1.0,
                          help="Ignore r below this (A) when searching the RDF for the first "
                               "peak/minimum (default: 1.0)")

@@ -134,8 +134,24 @@ def _first_inflection_after_peak(r_s, g_s, imax):
     return None, None
 
 
+def _first_minimum_after_peak(r_s, g_s, imax):
+    """First local minimum of the smoothed RDF after the first peak, refined to the vertex of a
+    parabola through the minimum bin and its two neighbours."""
+    dg = np.diff(g_s[imax:])
+    for i in range(1, len(dg)):
+        if dg[i - 1] < 0 <= dg[i]:
+            j = imax + i
+            y0, y1, y2 = g_s[j - 1], g_s[j], g_s[j + 1]
+            curv = y0 - 2 * y1 + y2
+            off = 0.5 * (y0 - y2) / curv if curv > 0 else 0.0
+            return j, r_s[j] + off * (r_s[j + 1] - r_s[j])
+    return None, None
+
+
 def determine_shell_cutoff(results_root, model_dir, salt_dir_name, ion, args):
-    """Returns (cutoff_A, source, detail). source is 'rdf' or 'fallback'."""
+    """Returns (cutoff_A, source, detail). source is 'rdf' or 'fallback'.
+    args.shell_cutoff (optional, default 'inflection'): 'inflection' = first inflection after the first
+    peak (robust across the periodic table, used for the MRT); 'minimum' = first minimum after the peak."""
     from scipy.signal import find_peaks
     fallback = ION_CONFIG[ion]
     csv_path = Path(results_root) / model_dir / salt_dir_name / f"{ion}O.csv"
@@ -161,18 +177,20 @@ def determine_shell_cutoff(results_root, model_dir, salt_dir_name, ion, args):
     imax = peaks[0]
     r_peak = r_s[imax]
 
-    _, r_candidate = _first_inflection_after_peak(r_s, g_s, imax)
+    kind = getattr(args, "shell_cutoff", "inflection")
+    find = _first_minimum_after_peak if kind == "minimum" else _first_inflection_after_peak
+    _, r_candidate = find(r_s, g_s, imax)
     if r_candidate is None:
-        return fallback, "fallback", "no inflection point found after the first peak"
+        return fallback, "fallback", f"no {kind} found after the first peak"
     if r_candidate > args.rdf_cutoff_max:
-        return fallback, "fallback", (f"inflection at r={r_candidate:.2f} A exceeds "
+        return fallback, "fallback", (f"{kind} at r={r_candidate:.2f} A exceeds "
                                        f"sanity ceiling {args.rdf_cutoff_max} A "
                                        "(likely a second-shell feature)")
     shell_width = r_candidate - r_peak
     if shell_width > args.rdf_cutoff_max_width:
         return fallback, "fallback", (f"shell width {shell_width:.2f} A exceeds "
                                        f"sanity ceiling {args.rdf_cutoff_max_width} A")
-    return float(r_candidate), "rdf", f"peak={r_peak:.2f} A, boundary={r_candidate:.2f} A"
+    return float(r_candidate), "rdf", f"peak={r_peak:.2f} A, boundary={r_candidate:.2f} A ({kind})"
 
 
 # ============================================================================
@@ -232,16 +250,66 @@ def _stretched(t, tau, beta):
     return np.exp(-(t / tau) ** beta)
 
 
+S_CUT = 0.01  # survival level below which S(t) is treated as decayed
+
+
+def make_lag_grid(n_frames, dense_steps=20, ratio=1.06, max_frac=1.0 / 3.0,
+                   max_lag_steps=None):
+    """Integer lag grid (in subsampled frames): t=0, every step up to
+    `dense_steps`, then geometric with the given ratio out to
+    min(max_frac * n_frames, max_lag_steps). A linear grid with a fixed number
+    of points over the whole trajectory (the previous behaviour) is ~20 ps
+    wide at 2.5 ns, wider than the whole S(t) decay of Na+/Cs+/Cl-, so the
+    trapezoid MRT then measures the grid spacing, not the residence time."""
+    t_max = int(max_frac * n_frames)
+    if max_lag_steps is not None:
+        t_max = min(t_max, int(max_lag_steps))
+    t_max = max(t_max, dense_steps + 1)
+    dense = np.arange(0, min(dense_steps, t_max) + 1)
+    geo, t = [], float(dense[-1])
+    while t < t_max:
+        t = max(t * ratio, t + 1.0)
+        geo.append(int(round(t)))
+    return np.unique(np.concatenate([dense, np.array(geo, dtype=int)]).clip(max=t_max))
+
+
 def postprocess_imm(n_imm, t_ps):
     """Returns (result, S): result is a dict with mrt_imm (always, if
     n_imm[0] > 0) and mrt_bi/mrt_kww (+ their parameters) where the fit
     succeeds -- never fabricated; S is the normalized survival curve, or
-    None if n_imm[0] <= 0 (never occupied -- nothing to fit)."""
+    None if n_imm[0] <= 0 (never occupied -- nothing to fit).
+
+    n_imm[0] must be the t=0 value (the occupancy count) so S(0)=1. S(t) is
+    integrated only up to the first lag where it falls below S_CUT (beyond
+    that it is noise); the remaining tail is added analytically as
+    S(t_cut)*tau_tail, with tau_tail from the log-slope of S between S=0.1 (or
+    the first point) and the cut. If S never reaches S_CUT the curve is used as
+    is and result['not_decayed']=True."""
     result = {}
     if n_imm[0] <= 0:
         return result, None
     S = n_imm / n_imm[0]
-    result["mrt_imm"] = float(trapezoid(S, t_ps))
+    below = np.where(S < S_CUT)[0]
+    if len(below) == 0:
+        result["not_decayed"] = True
+        i_cut = len(S) - 1
+    else:
+        result["not_decayed"] = False
+        i_cut = int(below[0])
+    # keep a few points past the cut so the fits see the full tail
+    i_fit = min(len(S), i_cut + 1 + max(3, i_cut // 4))
+    S, t_ps = S[:i_fit], t_ps[:i_fit]
+    i_int = min(i_cut, len(S) - 1)
+    mrt = float(trapezoid(S[:i_int + 1], t_ps[:i_int + 1]))
+    tail = 0.0
+    if S[i_int] > 0:
+        j = np.where(S[:i_int + 1] <= 0.1)[0]
+        j = int(j[0]) if len(j) else 0
+        if i_int > j and S[j] > S[i_int] > 0:
+            tau_tail = (t_ps[i_int] - t_ps[j]) / np.log(S[j] / S[i_int])
+            tail = float(S[i_int] * tau_tail)
+    result["mrt_imm"] = mrt + tail
+    result["tail_frac"] = tail / result["mrt_imm"] if result["mrt_imm"] > 0 else 0.0
 
     try:
         popt, _ = curve_fit(_biexp, t_ps, S,
@@ -346,7 +414,7 @@ def process_job(job):
     rng = np.random.default_rng(args.seed)
 
     for replica_id in range(N_REPLICAS):
-        traj_path = runs_root / f"{salt}_{model_dir}_{replica_id}" / "prod-correct" / "positions_nvt.lammpstrj"
+        traj_path = runs_root / f"{salt}_{model_dir}_{replica_id}" / Path(args.file)
         if not traj_path.is_file():
             print(f"[{label}] replica {replica_id}: missing {traj_path}, skipping")
             continue
@@ -358,15 +426,24 @@ def process_job(job):
             print(f"[{label}] replica {replica_id}: failed to read/process: {exc}")
             continue
 
-        n_lag = min(args.n_lag_points, n_frames - 2)
-        if n_lag < 5:
-            print(f"[{label}] replica {replica_id}: too few frames ({n_frames}), skipping")
-            continue
-        max_lag_steps = n_frames - 1
-        if args.max_lag_ps is not None:
-            max_lag_steps = min(max_lag_steps, int(round(args.max_lag_ps / dt_sub_ps)))
-            max_lag_steps = max(max_lag_steps, 5)
-        t_values = np.unique(np.linspace(1, max_lag_steps, n_lag, dtype=int))
+        if args.lag_grid == "linear":  # legacy behaviour, kept for comparison only
+            n_lag = min(args.n_lag_points, n_frames - 2)
+            if n_lag < 5:
+                print(f"[{label}] replica {replica_id}: too few frames ({n_frames}), skipping")
+                continue
+            max_lag_steps = n_frames - 1
+            if args.max_lag_ps is not None:
+                max_lag_steps = min(max_lag_steps, int(round(args.max_lag_ps / dt_sub_ps)))
+                max_lag_steps = max(max_lag_steps, 5)
+            t_values = np.unique(np.concatenate([[0], np.linspace(1, max_lag_steps, n_lag, dtype=int)]))
+        else:
+            if n_frames < 60:
+                print(f"[{label}] replica {replica_id}: too few frames ({n_frames}), skipping")
+                continue
+            max_lag_steps = (int(round(args.max_lag_ps / dt_sub_ps))
+                              if args.max_lag_ps is not None else None)
+            t_values = make_lag_grid(n_frames, dense_steps=args.lag_dense_steps,
+                                      ratio=args.lag_ratio, max_lag_steps=max_lag_steps)
         t_ps = t_values * dt_sub_ps
 
         for inst_id in sampled:
@@ -401,8 +478,11 @@ def process_job(job):
                 mrt_imm=result.get("mrt_imm"), mrt_bi=result.get("mrt_bi"),
                 tau1=result.get("tau1"), tau2=result.get("tau2"), A=result.get("A"),
                 mrt_kww=result.get("mrt_kww"), tau_kww=result.get("tau_kww"),
-                beta_kww=result.get("beta_kww"), status="ok"))
-            S_curves.append((t_ps, S))
+                beta_kww=result.get("beta_kww"), status="ok",
+                not_decayed=result.get("not_decayed"), tail_frac=result.get("tail_frac")))
+            # S is truncated to the fit range in postprocess_imm, so pair it
+            # with the matching prefix of the lag grid
+            S_curves.append((t_ps[:len(S)], S, replica_id, int(inst_id)))
         print(f"[{label}] replica {replica_id}: {len(sampled)} instance(s), "
               f"n_frames={n_frames}, tstar_steps={tstar_steps}, dt_sub={dt_sub_ps:.3f} ps")
 
@@ -446,6 +526,9 @@ def process_job(job):
         mrt_bi_mean=float(bi_ok.mean()) if len(bi_ok) else None,
         mrt_kww_mean=float(kww_ok.mean()) if len(kww_ok) else None,
         dt_sub_ps=dt_sub_ps, tstar_steps=tstar_steps,
+        n_not_decayed=int(ok["not_decayed"].fillna(False).astype(bool).sum()) if n_ok else 0,
+        mean_tail_frac=float(ok["tail_frac"].mean()) if n_ok else None,
+        lag_grid=args.lag_grid,
     )
     summary_path = out_dir / f"mrt_{ion_symbol}_summary.csv"
     pd.DataFrame([summary]).to_csv(summary_path, index=False)
@@ -457,18 +540,26 @@ def process_job(job):
     else:
         print(f"[{label}] WARNING: no usable instance -- mrt_imm unavailable")
 
-    # Aggregate diagnostic plot: mean survival curve +/- std across instances,
-    # on a common lag grid (interpolated per-curve onto the finest grid used).
+    # Survival curves: every instance's S(t) interpolated onto the longest lag
+    # grid (nan beyond its own range), saved as npz; the mean +/- std across
+    # instances (what the diagnostic plot shows) as csv.
     if S_curves:
-        try:
-            t_common = max(S_curves, key=lambda c: len(c[0]))[0]
-            S_interp = np.array([np.interp(t_common, t, S, right=np.nan) for t, S in S_curves])
+        t_common = max(S_curves, key=lambda c: len(c[0]))[0]
+        S_interp = np.array([np.interp(t_common, t, S, right=np.nan) for t, S, _, _ in S_curves])
+        with np.errstate(invalid="ignore"):
             S_mean = np.nanmean(S_interp, axis=0)
             S_std = np.nanstd(S_interp, axis=0)
+        n_valid = np.isfinite(S_interp).sum(axis=0)
+        np.savez(out_dir / f"mrt_{ion_symbol}_survival_per_instance.npz", t_ps=t_common, S=S_interp,
+                 replica=np.array([c[2] for c in S_curves]), atom_index=np.array([c[3] for c in S_curves]))
+        pd.DataFrame(dict(t_ps=t_common, S_mean=S_mean, S_std=S_std, n_instances=n_valid)).to_csv(
+            out_dir / f"mrt_{ion_symbol}_survival.csv", index=False)
+        try:
             fig, ax = plt.subplots(figsize=(5, 4))
             ax.plot(t_common, S_mean, color="tab:blue", lw=1.5, label="mean S(t)")
             ax.fill_between(t_common, S_mean - S_std, S_mean + S_std, color="tab:blue", alpha=0.2)
             ax.axhline(1 / np.e, color="grey", ls=":", lw=1, label="1/e")
+            ax.set_xscale("symlog", linthresh=1.0)
             ax.set_xlabel("Lag time (ps)")
             ax.set_ylabel("Intermittent survival S(t)")
             ax.set_title(f"{salt} / {model_dir} / {ion_symbol}-O\n"
@@ -514,7 +605,20 @@ def main():
                          help="Permanent-departure gap tolerance, in RAW frames "
                               "(default: 40 -> 2 ps at the default dt/skip, matching "
                               "scan's own production run-mrt.sh)")
-    parser.add_argument("--n-lag-points", type=int, default=120)
+    parser.add_argument("--file", default="prod-correct/positions_nvt.lammpstrj",
+                         help="Trajectory path relative to each replica dir (use "
+                              "cleaned-trj.xyz for the restart-deduplicated, continuous file)")
+    parser.add_argument("--lag-grid", choices=["geometric", "linear"], default="geometric",
+                         help="geometric (default): t=0, every step up to --lag-dense-steps, "
+                              "then geometric spacing out to T/3 (or --max-lag-ps); S(t) is "
+                              "integrated up to where it drops below 1%% and the tail added "
+                              "analytically. linear: legacy grid (--n-lag-points evenly spaced "
+                              "lags over the whole trajectory) -- biases mrt_imm for any ion "
+                              "whose S(t) decays faster than the grid spacing; comparison only")
+    parser.add_argument("--lag-dense-steps", type=int, default=20)
+    parser.add_argument("--lag-ratio", type=float, default=1.06)
+    parser.add_argument("--n-lag-points", type=int, default=120,
+                         help="Only used with --lag-grid linear")
     parser.add_argument("--max-lag-ps", type=float, default=None,
                          help="Cap the IMM lag-time grid at this many ps. Default: "
                               "None, spanning the whole available trajectory "

@@ -1,29 +1,26 @@
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+import plotstyle as ps
 
-CSV_FILE = Path("des_density_summary.csv")
-OUTPUT_DIR = Path("density_plots")
+CSV_FILE = HERE / "des_density_summary.csv"
+OUTPUT_DIR = HERE / "density_plots"
 
 SYSTEMS = {
     "chcl_urea": "ChCl + urea",
     "chcl_ethylene_glycol": "ChCl + ethylene glycol",
 }
 
-MODEL_LABELS = {
-    "pet-sol": "PET-SOL-D3",
-    "pet-mad": "PET-MAD-D3",
-}
-
-# Explicitly use different colors for the two MLIPs.
-MODEL_COLORS = {
-    "pet-sol": "tab:blue",
-    "pet-mad": "tab:orange",
-}
+# CSV model name -> shared plotstyle entry (both runs use D3)
+MODEL_STYLE = {"pet-sol": ps.MODEL_STYLE["pet-sol-d3"], "pet-mad": ps.MODEL_STYLE["pet-mad-d3"]}
 
 
+@ps.acs
 def main():
     df = pd.read_csv(CSV_FILE)
 
@@ -68,13 +65,13 @@ def main():
                 mdf["x_water_correlation"],
                 mdf["target_density_g_cm3"],
                 yerr=mdf["density_sem_g_cm3_10blocks"],
-                marker="o",
+                marker=MODEL_STYLE[model]["marker"],
                 linewidth=1.5,
                 markersize=4,
                 capsize=2.5,
                 elinewidth=1.0,
-                color=MODEL_COLORS[model],
-                label=MODEL_LABELS[model],
+                color=MODEL_STYLE[model]["color"],
+                label=MODEL_STYLE[model]["label"],
             )
 
         # Experimental density is composition-dependent, so plot the
@@ -94,12 +91,9 @@ def main():
         ax.plot(
             exp["x_water_correlation"],
             exp["experimental_density_g_cm3"],
-            linestyle="--",
             marker="o",
-            linewidth=1.5,
             markersize=3.5,
-            color="black",
-            label="Experiment",
+            **ps.EXPERIMENT,
         )
 
         ax.set_xlabel(r"$x_\mathrm{w}$")
@@ -110,11 +104,7 @@ def main():
         ax.tick_params(direction="in")
         fig.tight_layout()
 
-        outfile = OUTPUT_DIR / f"{system}_density_vs_xw.png"
-        fig.savefig(outfile, dpi=300, bbox_inches="tight")
-        plt.close(fig)
-
-        print(f"Wrote {outfile}")
+        ps.save(fig, OUTPUT_DIR / f"{system}_density_vs_xw")
 
 
 if __name__ == "__main__":

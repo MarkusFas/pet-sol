@@ -1,0 +1,13 @@
+# OPLS-DES, Doherty & Acevedo, J. Phys. Chem. B 2018, 122, 9982-9993 (Tables 2 and 3); neat DES (x_w = 0)
+# experimental columns are the paper's weighted literature averages
+system,T_K,x_w,density_oplsdes_g_cm3,density_exp_g_cm3,viscosity_oplsdes_mPa_s,viscosity_exp_mPa_s
+chcl_ethylene_glycol,298.15,0,1.132,1.117,39.5,39.7
+chcl_ethylene_glycol,303.15,0,1.129,1.114,35.0,35.0
+chcl_ethylene_glycol,313.15,0,1.121,1.108,,
+chcl_ethylene_glycol,323.15,0,1.115,1.103,,
+chcl_ethylene_glycol,333.15,0,1.107,1.097,,
+chcl_urea,298.15,0,1.148,1.198,753.1,749.9
+chcl_urea,303.15,0,1.147,1.195,520.5,514.8
+chcl_urea,313.15,0,1.141,1.189,,
+chcl_urea,323.15,0,1.135,1.183,,
+chcl_urea,333.15,0,1.129,1.178,,
