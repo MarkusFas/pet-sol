@@ -1,27 +1,24 @@
 #!/usr/bin/env python3
 """ACS-inspired DES viscosity parity plots, matching parity_plots.py styling."""
+import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-try:
-    import mpltex
-    decorate = mpltex.acs_decorator
-except ImportError:
-    # The script still runs without mpltex; install mpltex to use its ACS preset.
-    decorate = lambda f: f
-
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import plotstyle as ps
+
 CSV_FILE = HERE / 'DES Simulated Properties.csv'
 OUTPUT_DIR = HERE / 'des_viscosity_parity_figures'
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-# Match model shape mapping from the uploaded parity_plots.py
+# CSV model substring -> (label, marker, color) from the shared plotstyle (both runs use D3)
 MODEL_STYLES = {
-    'pet_sol': ('PET-SOL-S + D3', 'o', 'tab:blue'),
-    'pet-mad': ('PET-MAD-S + D3', 'D', 'tab:orange'),
+    key: (ps.MODEL_STYLE[mid]['label'], ps.MODEL_STYLE[mid]['marker'], ps.MODEL_STYLE[mid]['color'])
+    for key, mid in (('pet_sol', 'pet-sol-d3'), ('pet-mad', 'pet-mad-d3'))
 }
 SYSTEMS = {
     'chcl_ethylene_glycol': ('Ethaline', 'linear'),
@@ -43,7 +40,7 @@ def load_data():
         df[column] = pd.to_numeric(df[column], errors='coerce')
     return df
 
-@decorate
+@ps.acs
 def make_plot(df, system_key, title, scale):
     sub = df.loc[df['System'].eq(system_key)].dropna(
         subset=['Experimental (mPa*s)', 'Viscosity (mPa*s)', 'model_key']).copy()
@@ -66,8 +63,7 @@ def make_plot(df, system_key, title, scale):
     fig, ax = plt.subplots(figsize=(3.25, 3.25))
     ax.set_xscale(scale)
     ax.set_yscale(scale)
-    parity, = ax.plot([lo, hi], [lo, hi], '--', color='tab:blue',
-                      linewidth=1.0, label='Parity', zorder=1)
+    parity, = ax.plot([lo, hi], [lo, hi], **ps.PARITY, zorder=1)
 
     for key, (label, marker, color) in MODEL_STYLES.items():
         part = sub[sub['model_key'].eq(key)]
@@ -103,9 +99,7 @@ def make_plot(df, system_key, title, scale):
               fontsize=6.5, handletextpad=0.4, borderpad=0.1)
     fig.tight_layout(pad=0.3)
     stem = title.lower() + '_viscosity_parity'
-    fig.savefig(OUTPUT_DIR / (stem + '.png'), dpi=600, bbox_inches='tight')
-    fig.savefig(OUTPUT_DIR / (stem + '.pdf'), bbox_inches='tight')
-    plt.close(fig)
+    ps.save(fig, OUTPUT_DIR / stem)
     print(f'{title}: {len(sub)} plotted points; {scale} axes; {stem}.png/.pdf')
 
 if __name__ == '__main__':

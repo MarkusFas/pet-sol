@@ -30,18 +30,27 @@ MODEL_COLORS = ["#0077BB", "#EE7733"]
 BAND_ALPHA = 0.25
 LINEWIDTH = 1.2
 YLABEL = r"$W(r)$ ($k_\mathrm{B}T$)"
+QUANTITY = "w"  # --quantity: "w" = PMF W(r) (default), "g" = the RDF g(r) itself, same bands
 
 
 def load(path, ion, blocks_dir, min_counts):
     d = P.load(path)
+    se_g = P.load_sampling_se(blocks_dir, ion, d["r"]) if blocks_dir else None
+    if QUANTITY == "g":
+        d["y0"] = d["g0"]
+        s = np.std(d["z"]["g_ens"], axis=1, ddof=1)
+        d["sig"] = np.where(d["counts"] >= min_counts, s, np.nan)
+        d["sig_s"] = se_g
+        return d
+    d["y0"] = d["w0"]
     d["sig"] = P.committee_sigma_w(d, min_counts)
-    d["sig_s"] = P.sampling_sigma_w(d, P.load_sampling_se(blocks_dir, ion, d["r"])) if blocks_dir else None
+    d["sig_s"] = P.sampling_sigma_w(d, se_g) if blocks_dir else None
     return d
 
 
 def _plot_one(ax, d, color, label, r_max):
     m = d["r"] <= r_max if r_max else slice(None)
-    r, w0, sig, sig_s = d["r"][m], d["w0"][m], d["sig"][m], d["sig_s"]
+    r, w0, sig, sig_s = d["r"][m], d["y0"][m], d["sig"][m], d["sig_s"]
     ax.plot(r, w0, color=color, linewidth=LINEWIDTH, label=label, zorder=3)
     ax.fill_between(r, w0 - sig, w0 + sig, color=color, alpha=BAND_ALPHA, linewidth=0, zorder=2)
     if sig_s is not None:
@@ -50,6 +59,10 @@ def _plot_one(ax, d, color, label, r_max):
 
 def _limits(ax, datas, a):
     ax.set_xlim(a.xlim[0], a.xlim[1])
+    if QUANTITY == "g":
+        hi = max(np.nanmax(d["g0"][(d["r"] >= a.xlim[0]) & (d["r"] <= a.xlim[1])]) for d in datas)
+        ax.set_ylim(0.0, 1.08 * hi)
+        return
     lims = [P.ylim_pmf(d, a.xlim[0], a.xlim[1], a.y_span) for d in datas]
     ax.set_ylim(min(l[0] for l in lims), max(l[1] for l in lims))
 
@@ -70,7 +83,7 @@ def make_single(ion, da, db, label_a, label_b, a):
     _limits(ax, (da, db), a)
     ax.grid(alpha=0.3)
     ax.minorticks_on()
-    ax.axhline(0.0, color="k", linewidth=0.5, linestyle=":", zorder=1)
+    ax.axhline(1.0 if QUANTITY == "g" else 0.0, color="k", linewidth=0.5, linestyle=":", zorder=1)
     _add_panel_label(ax, a.panel_label)
     ax.legend(loc="lower right", frameon=False, fontsize=6.5, handlelength=1.5, borderaxespad=0.3)
     fig.tight_layout()
@@ -95,7 +108,7 @@ def make_grid(ions, res_a, res_b, label_a, label_b, a):
         labels[letter] = ion
         _add_panel_label(ax, letter)
         ax.grid(alpha=0.3)
-        ax.axhline(0.0, color="k", linewidth=0.4, linestyle=":", zorder=1)
+        ax.axhline(1.0 if QUANTITY == "g" else 0.0, color="k", linewidth=0.4, linestyle=":", zorder=1)
     for idx in range(n, nrows * ncols):
         axes[idx // ncols][idx % ncols].axis("off")
     handles, hl = axes[0][0].get_legend_handles_labels()
@@ -142,7 +155,14 @@ def main():
     p.add_argument("--no-grid-plot", action="store_true")
     p.add_argument("--panel-label", default=None)
     p.add_argument("--panel-label-start", default="a")
+    p.add_argument("--quantity", choices=["w", "g"], default="w",
+                   help="w: PMF W(r) (default); g: plot g(r) itself with the same bands (files *_rdf_compare*)")
     a = p.parse_args()
+    global QUANTITY, YLABEL
+    QUANTITY = a.quantity
+    if QUANTITY == "g":
+        YLABEL = r"$g(r)$"
+    tag = "rdf" if QUANTITY == "g" else "pmf"
     if not a.suffix.startswith(("-", "_")):
         a.suffix = "-" + a.suffix
     da, db = Path(a.dir_a), Path(a.dir_b)
@@ -158,12 +178,12 @@ def main():
     if not a.no_single_plots:
         for ion in ions:
             fig = make_single(ion, res_a[ion], res_b[ion], label_a, label_b, a)
-            save_fig(fig, outdir, f"{ion}_pmf_compare", a.formats)
+            save_fig(fig, outdir, f"{ion}_{tag}_compare", a.formats)
             plt.close(fig)
     if not a.no_grid_plot:
         fig, labels = make_grid(ions, res_a, res_b, label_a, label_b, a)
-        save_fig(fig, outdir, "pmf_compare_grid", a.formats)
-        with open(outdir / "pmf_compare_grid_panel_labels.txt", "w") as f:
+        save_fig(fig, outdir, f"{tag}_compare_grid", a.formats)
+        with open(outdir / f"{tag}_compare_grid_panel_labels.txt", "w") as f:
             for letter, ion in sorted(labels.items()):
                 f.write(f"({letter}) {ion}\n")
         plt.close(fig)

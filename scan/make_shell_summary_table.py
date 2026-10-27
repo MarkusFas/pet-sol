@@ -102,7 +102,7 @@ def _first_inflection_after_peak(r_s, g_s, imax):
         return None, None
     d2 = np.gradient(np.gradient(g_tail, r_tail), r_tail)
     sign = np.sign(d2)
-    for i in range(2, len(sign) - 1):
+    for i in range(1, len(sign) - 1):   # 1, as mrt-scan-inflection.py (narrow Be peak)
         if sign[i] < 0 and sign[i + 1] > 0:
             d2a, d2b = d2[i], d2[i + 1]
             ra, rb = r_tail[i], r_tail[i + 1]

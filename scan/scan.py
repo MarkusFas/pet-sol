@@ -53,6 +53,7 @@ ION_CONFIG = {
     "Cl": {"type": 17, "mass": 35.453,   "symbol": "Cl"},
     "F":  {"type":  9, "mass": 18.998,   "symbol": "F"},
     "Fr": {"type": 87, "mass": 223.000,  "symbol": "Fr"},
+    "At": {"type": 85, "mass": 209.987,  "symbol": "At"},
     "Rb": {"type": 37, "mass": 85.468,   "symbol": "Rb"},
     "I":  {"type": 53, "mass": 126.904,  "symbol": "I"},
     "Br": {"type": 35, "mass": 79.904,   "symbol": "Br"},
