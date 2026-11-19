@@ -3,7 +3,7 @@
 pKw per model from data/pkw.csv (export_data.py) as a horizontal dot plot: one row per model, the arrow goes
 from the reweighted (uncorrected, small open circle) to the NQE-corrected value (filled marker with error
 bar); experiment at 300 K and 330 K as vertical lines with a light band between them.
-3.25 x 2.1 in (one ACS column), saved without cropping.
+3.25 x 2.6 in (one ACS column), saved without cropping.
 Output: figures/pkw.{png,pdf}
 """
 import csv
@@ -17,16 +17,18 @@ sys.path.insert(0, str(HERE.parent))
 import plotstyle as ps
 
 EXP = {300: (13.91, "--"), 330: (13.40, "-.")}
-# row labels, top to bottom; FT = PET-SOL-S fine-tuned. All runs at 330 K except the revPBE0-D3 fine-tune.
-ORDER = ["pet-sol", "pet-sol-d3", "pet-sol-ft-r2scan", "pet-sol-ft-revpbe0", "pet-mad"]
+# row labels, top to bottom; FT = PET-SOL-S fine-tuned. Temperatures per model are in pkw.csv (300 K for the
+# revPBE0-D3 fine-tune, MACE-polar-S and PET-OMOL-S, 330 K otherwise).
+ORDER = ["pet-sol", "pet-sol-d3", "pet-sol-ft-r2scan", "pet-sol-ft-revpbe0", "pet-mad", "pet-omol", "mace-polar"]
 LABEL = {"pet-sol": "PET-SOL-S", "pet-sol-d3": "PET-SOL-S + D3", "pet-sol-ft-revpbe0": "FT revPBE0-D3",
-         "pet-sol-ft-r2scan": "FT r2SCAN", "pet-mad": "PET-MAD-1.5-S"}
+         "pet-sol-ft-r2scan": "FT r2SCAN", "pet-mad": "PET-MAD-1.5-S", "pet-omol": "PET-OMOL-S",
+         "mace-polar": "MACE-polar-S"}
 
 
 @ps.acs
 def plot(rows, out):
     by_model = {r["model"]: r for r in rows}
-    fig, ax = plt.subplots(figsize=(ps.FSIZE_SINGLE[0], 2.1), layout="constrained")
+    fig, ax = plt.subplots(figsize=(ps.FSIZE_SINGLE[0], 2.6), layout="constrained")
     lo, hi = min(EXP.values())[0], max(EXP.values())[0]
     ax.axvspan(lo, hi, color="0.92", zorder=0)
     for T, (x, ls) in EXP.items():
@@ -47,7 +49,7 @@ def plot(rows, out):
     ax.set_yticks(range(len(ORDER)), [LABEL[m] for m in ORDER], fontsize=7)
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(len(ORDER) - 0.5, -0.5)
-    ax.set_xlim(7, 17.5)
+    ax.set_xlim(7, 23)
     ax.set_xlabel(r"p$K_\mathrm{w}$")
     handles = [plt.Line2D([], [], ls="", marker="o", ms=4, mfc="w", mec="0.35", mew=1.0, label="classical"),
                plt.Line2D([], [], ls="", marker="o", ms=6, color="0.35", mec="k", mew=0.4, label="NQE-corrected")]
