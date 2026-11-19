@@ -26,6 +26,8 @@ MODEL_STYLE = {
                                label="PET-SOL-S fine-tuned (revPBE0-D3)"),
     "pet-sol-ft-r2scan":  dict(color="#33BBEE", marker="o", ls="-",
                                label="PET-SOL-S fine-tuned (r2SCAN)"),
+    "mace-polar":         dict(color="#009988", marker="s", ls="-",  label="MACE-polar-S"),
+    "pet-omol":           dict(color="#CC3311", marker="D", ls="-",  label="PET-OMOL-S"),
 }
 
 EXPERIMENT = dict(color="black", ls=":", lw=1.0, label="Experiment")
