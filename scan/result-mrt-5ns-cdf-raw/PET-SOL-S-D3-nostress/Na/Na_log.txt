@@ -1,0 +1,14 @@
+=== Na (ion=Na, cutoff=3.076 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.076 A (peak at r=2.361 A, width=0.72 A)
+traj: /scratch/fasching/PET-SOL-S-D3-nostress/Na/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Na ─────────────────────────────
+  Direct integral MRT : 12.91 ps
+  Bi-exp  A=0.031  tau1=0.01 ps  tau2=13.38 ps  <tau>=12.97 ps
+  KWW     tau=12.87 ps  beta=0.970  <tau>=13.05 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Na/Na_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Na/Na_convergence.png
+  tau(C=1/e) = 13.137 ps  block SEM=0.188 (5 blocks)
+  block integral MRT (5 blocks): SEM=0.193 ps  std=0.431 ps  n_ok=5
+=== done ===

@@ -19,7 +19,7 @@ WIDTH_DOUBLE = 7.0                # ACS double column
 
 MODEL_STYLE = {
     "pet-sol":            dict(color="#EE7733", marker="o", ls="-",  label="PET-SOL-S"),
-    "pet-sol-d3":         dict(color="#EE7733", marker="o", ls="--", label="PET-SOL-S + D3"),
+    "pet-sol-d3":         dict(color="#228833", marker="s", ls="--", label="PET-SOL-S + D3"),
     "pet-mad":            dict(color="#0077BB", marker="^", ls="-",  label="PET-MAD-1.5-S"),
     "pet-mad-d3":         dict(color="#0077BB", marker="^", ls="--", label="PET-MAD-1.5-S + D3"),
     "pet-sol-ft-revpbe0": dict(color="#EE3377", marker="o", ls="-",

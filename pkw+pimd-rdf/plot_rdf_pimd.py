@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PIMD water RDFs g_OO, g_OH, g_HH of PET-MAD and PET-SOL (with and without D3) against experiment at 298 K
+PIMD water RDFs g_OO, g_OH, g_HH of PET-MAD (without D3) and PET-SOL (with and without D3) against experiment at 298 K
 (exp_data/{OO,OH,HH}.csv), from data/rdfs_<model>_<T>.csv (export_data.py). One figure: rows OO / OH / HH,
 left column simulations at 300 K, right column at 330 K, axes shared per row.
 5.5 x 4.3 in (SI figure), saved without cropping.
@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE.parent))
 import plotstyle as ps
 
 EXP_LINE = {**ps.EXPERIMENT, "label": "exp. 298 K"}    # black dotted (solid showed the digitisation kinks)
-MODELS = {"mad": "pet-mad", "mad-D3": "pet-mad-d3", "sol": "pet-sol", "sol-D3": "pet-sol-d3"}
+MODELS = {"mad": "pet-mad", "sol": "pet-sol", "sol-D3": "pet-sol-d3"}   # PET-MAD + D3 dropped (paper SI)
 PAIRS = ("OO", "OH", "HH")
 TEMPS = (300, 330)
 YLIM = {"OO": (0, 3.4), "OH": (0, 2.5), "HH": (0, 1.75)}
@@ -49,7 +49,7 @@ def plot(out):
     handles = [Line2D([], [], **EXP_LINE)] + [
         Line2D([], [], color=ps.MODEL_STYLE[m]["color"], ls=ps.MODEL_STYLE[m]["ls"], label=ps.MODEL_STYLE[m]["label"])
         for m in MODELS.values()]
-    fig.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False, fontsize=7,
+    fig.legend(handles=handles, loc="outside lower center", ncol=4, frameon=False, fontsize=7,
                handlelength=2.2, columnspacing=1.2)
     ps.save(fig, out, tight=False)
 

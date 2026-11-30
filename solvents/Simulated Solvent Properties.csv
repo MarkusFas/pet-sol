@@ -1,0 +1,23 @@
+Solvent,Model,Run,Simulated density,Density uncertainty,Experimental density,Simulated viscosity,Viscosity uncertainty,Experimental viscosity
+Water,pet-sol-d3,PET-SOL-S-D3/oxidane_bulk,1.1067,0.0003,0.995,0.680,0.025,0.89
+Water,pet-sol,PET-SOL-S-D3/oxidane_nond3_bulk,0.9891,0.0004,0.995,0.673,0.042,0.89
+Water,pet-mad,,0.9982,0.0003,0.995,0.698,0.031,0.89
+Water,pet-mad-d3,PET-MAD-D3/oxidane-pet-mad-d3_bulk,1.1128,0.0003,0.995,0.711,0.042,0.89
+Methanol,pet-sol-d3,PET-SOL-S-D3/methanol_bulk,0.8304,0.0008,0.7866,0.489,0.037,0.55
+Ethanol,pet-sol-d3,PET-SOL-S-D3/ethanol_bulk,0.8183,0.0007,0.7893,0.628,0.078,1.105
+Propan-2-ol,pet-sol-d3,PET-SOL-S-D3/propan-2-ol_bulk,0.808,0.001,0.78509,1.215,0.186,2.045
+Acetic acid,pet-sol-d3,PET-SOL-S-D3/acetic-acid_bulk,1.055,0.001,1.0446,0.655,0.044,1.06
+Acetic acid,pet-mad-d3,PET-MAD-D3/acetic-acid-pet-mad-d3_bulk,1.056,0.001,1.0446,1.025,0.167,1.06
+"N,N-dimethylformamide",pet-sol-d3,"PET-SOL-S-D3/N,N-dimethylformamide_bulk",0.963,0.001,0.95,0.902,0.077,0.8586
+Dimethyl sulfoxide,pet-sol-d3,PET-SOL-S-D3/methylsulfinylmethane_bulk,1.1022,0.0006,1.1000,1.607,0.181,1.968
+Tetrahydrofuran,pet-sol-d3,PET-SOL-S-D3/oxolane_bulk,0.884,0.002,0.8833,0.455,0.018,0.4631
+Diethyl ether,pet-sol-d3,PET-SOL-S-D3/ethoxyethane_bulk,0.7202,0.0009,0.7134,0.231,0.011,0.222
+Ethylene carbonate,pet-sol-d3,"PET-SOL-S-D3/1,3-dioxolan-2-one_bulk",1.327,0.001,1.3214,2.310,0.222,1.8653
+Ethyl methyl carbonate,pet-sol-d3,PET-SOL-S-D3/ethyl-methyl-carbonate_bulk,1.008,0.001,1.013,0.597,0.068,0.65
+Benzene,pet-sol-d3,PET-SOL-S-D3/benzene_bulk,0.899,0.002,0.8756,0.864,0.060,0.604
+Benzene,pet-mad-d3,PET-MAD-D3/benzene-pet-mad-d3_bulk,0.893,0.001,0.8756,0.631,0.078,0.604
+Toluene,pet-sol-d3,PET-SOL-S-D3/toluene_bulk,0.885,0.001,0.86,0.547,0.033,0.5542
+Hexane,pet-sol-d3,PET-SOL-S-D3/hexane_bulk,0.673,0.001,0.6606,0.295,0.041,0.2952
+Chloroform,pet-sol-d3,PET-SOL-S-D3/chloroform_bulk,1.377,0.002,1.484,0.365,0.023,0.539
+Chloroform,pet-mad-d3,PET-MAD-D3/chloroform-pet-mad-d3_bulk,1.354,0.003,1.484,0.319,0.018,0.539
+Tetrachloromethane,pet-sol-d3,PET-SOL-S-D3/tetrachloromethane_bulk,1.451,0.003,1.594,0.474,0.023,0.91284

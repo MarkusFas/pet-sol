@@ -1,0 +1,79 @@
+Found 32 trajectory job(s) across 32 ion(s):
+  [Rb] Rb
+  [Sm] Sm
+  [F] F
+  [Yb] Yb
+  [Dy] Dy
+  [I] I
+  [K] K
+  [Sr] Sr
+  [Cl] Cl
+  [Li] Li
+  [La] La
+  [Ho] Ho
+  [Gd] Gd
+  [Cs] Cs
+  [Pr] Pr
+  [Ca] Ca
+  [Ra] Ra
+  [Fr] Fr
+  [Nd] Nd
+  [Eu] Eu
+  [Er] Er
+  [At] At
+  [Pm] Pm
+  [Na] Na
+  [Lu] Lu
+  [Ba] Ba
+  [Ce] Ce
+  [Mg] Mg
+  [Br] Br
+  [Be] Be
+  [Tb] Tb
+  [Tm] Tm
+
+Using RDF-derived shell cutoffs from: result/PET-MAD-40nn-nostress
+  (falls back to the hardcoded ION_CONFIG cutoff per-ion if the detection fails a sanity check -- see each job's log)
+
+Launching 4 worker process(es) over 32 job(s)
+
+jobs:   0%|          | 0/32 [00:00<?, ?it/s]jobs:   3%|▎         | 1/32 [03:16<1:41:30, 196.46s/it]jobs:   6%|▋         | 2/32 [03:20<41:39, 83.33s/it]   jobs:   9%|▉         | 3/32 [03:24<22:44, 47.04s/it]jobs:  12%|█▎        | 4/32 [03:58<19:36, 42.03s/it]jobs:  16%|█▌        | 5/32 [07:15<43:57, 97.67s/it]jobs:  19%|█▉        | 6/32 [07:59<34:25, 79.45s/it]jobs:  22%|██▏       | 7/32 [08:23<25:39, 61.58s/it]jobs:  25%|██▌       | 8/32 [08:59<21:18, 53.26s/it]jobs:  28%|██▊       | 9/32 [11:27<31:47, 82.93s/it]jobs:  31%|███▏      | 10/32 [12:07<25:33, 69.68s/it]jobs:  34%|███▍      | 11/32 [12:36<20:01, 57.21s/it]jobs:  38%|███▊      | 12/32 [12:58<15:26, 46.33s/it]jobs:  41%|████      | 13/32 [15:26<24:26, 77.19s/it]jobs:  44%|████▍     | 14/32 [16:51<23:51, 79.52s/it]jobs:  47%|████▋     | 15/32 [17:03<16:46, 59.23s/it]jobs:  50%|█████     | 16/32 [17:20<12:23, 46.49s/it]jobs:  53%|█████▎    | 17/32 [20:11<21:00, 84.04s/it]jobs:  56%|█████▋    | 18/32 [21:24<18:51, 80.79s/it]jobs:  59%|█████▉    | 19/32 [21:29<12:33, 57.95s/it]jobs:  62%|██████▎   | 20/32 [23:03<13:46, 68.90s/it]jobs:  66%|██████▌   | 21/32 [24:18<12:56, 70.62s/it]jobs:  69%|██████▉   | 22/32 [24:43<09:28, 56.83s/it]jobs:  72%|███████▏  | 23/32 [25:45<08:45, 58.35s/it]jobs:  75%|███████▌  | 24/32 [27:11<08:54, 66.83s/it]jobs:  78%|███████▊  | 25/32 [28:10<07:30, 64.43s/it]jobs:  81%|████████▏ | 26/32 [29:18<06:32, 65.47s/it]jobs:  84%|████████▍ | 27/32 [30:03<04:56, 59.21s/it]jobs:  88%|████████▊ | 28/32 [30:52<03:45, 56.33s/it]jobs:  91%|█████████ | 29/32 [32:24<03:20, 66.99s/it]jobs:  94%|█████████▍| 30/32 [33:24<02:10, 65.00s/it]jobs:  97%|█████████▋| 31/32 [33:56<00:54, 54.85s/it]jobs: 100%|██████████| 32/32 [34:44<00:00, 52.91s/it]jobs: 100%|██████████| 32/32 [34:44<00:00, 65.14s/it]
+  [Yb] Yb: ok cutoff=3.229A[rdf]
+  [F] F: ok cutoff=3.224A[rdf]
+  [Sm] Sm: ok cutoff=3.376A[rdf]
+  [Rb] Rb: ok cutoff=3.728A[rdf]
+  [Dy] Dy: ok cutoff=3.229A[rdf]
+  [K] K: ok cutoff=3.532A[rdf]
+  [Sr] Sr: ok cutoff=3.429A[rdf]
+  [I] I: ok cutoff=4.181A[rdf]
+  [Li] Li: ok cutoff=2.688A[rdf]
+  [Cl] Cl: ok cutoff=3.774A[rdf]
+  [La] La: ok cutoff=3.427A[rdf]
+  [Ho] Ho: ok cutoff=3.281A[rdf]
+  [Gd] Gd: ok cutoff=3.225A[rdf]
+  [Pr] Pr: ok cutoff=3.379A[rdf]
+  [Ca] Ca: ok cutoff=3.279A[rdf]
+  [Cs] Cs: ok cutoff=3.923A[rdf]
+  [Ra] Ra: ok cutoff=3.726A[rdf]
+  [Nd] Nd: ok cutoff=3.425A[rdf]
+  [Eu] Eu: ok cutoff=3.278A[rdf]
+  [Fr] Fr: ok cutoff=4.526A[rdf]
+  [Er] Er: ok cutoff=3.277A[rdf]
+  [At] At: ok cutoff=2.35A[rdf]
+  [Pm] Pm: ok cutoff=3.374A[rdf]
+  [Na] Na: ok cutoff=3.181A[rdf]
+  [Lu] Lu: ok cutoff=3.177A[rdf]
+  [Ba] Ba: ok cutoff=3.622A[rdf]
+  [Ce] Ce: ok cutoff=3.421A[rdf]
+  [Mg] Mg: ok cutoff=2.934A[rdf]
+  [Be] Be: ok cutoff=1.999A[rdf]
+  [Br] Br: ok cutoff=3.925A[rdf]
+  [Tb] Tb: ok cutoff=3.274A[rdf]
+  [Tm] Tm: ok cutoff=3.278A[rdf]
+
+Done. 32/32 succeeded.
+
+Aggregated CSV: /home/fasching/pet-sol/scan/result-mrt-5ns-cdf-raw/PET-MAD-40nn-nostress/mrt_results.csv
+Per-ion summaries: /home/fasching/pet-sol/scan/result-mrt-5ns-cdf-raw/PET-MAD-40nn-nostress/<ion>/<tag>_mrt_summary.csv
+Per-ion convergence data: /home/fasching/pet-sol/scan/result-mrt-5ns-cdf-raw/PET-MAD-40nn-nostress/<ion>/<tag>_convergence.csv
+Per-ion plots/logs under: /home/fasching/pet-sol/scan/result-mrt-5ns-cdf-raw/PET-MAD-40nn-nostress/<ion>/

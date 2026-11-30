@@ -1,0 +1,4 @@
+  10 incomplete/corrupt frames skipped in nvt_production_resampled.xyz
+PET-MAD-D3/benzene-pet-mad-d3_bulk: 88356 frames in nvt_production_resampled.xyz, 454 superseded, kept 87902 (steps 1303900..10100000, every 100), complete timeline: False
+  -> incomplete, not analysed
+DONE

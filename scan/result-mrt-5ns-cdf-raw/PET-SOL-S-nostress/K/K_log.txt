@@ -1,0 +1,14 @@
+=== K (ion=K, cutoff=3.490 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.490 A (peak at r=2.747 A, width=0.74 A)
+traj: /home/fasching/pet-sol/scan/PET-SOL-S-nostress/K/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: K ─────────────────────────────
+  Direct integral MRT : 5.35 ps
+  Bi-exp  A=0.123  tau1=0.20 ps  tau2=6.05 ps  <tau>=5.33 ps
+  KWW     tau=5.05 ps  beta=0.855  <tau>=5.47 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/K/K_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/K/K_convergence.png
+  tau(C=1/e) = 5.243 ps  block SEM=0.055 (5 blocks)
+  block integral MRT (5 blocks): SEM=0.048 ps  std=0.107 ps  n_ok=5
+=== done ===

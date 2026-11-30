@@ -1,0 +1,13 @@
+model,d3,n_atoms,ns_per_day,status,system,ensemble,engine,gpu,warmup_steps,timed_steps
+PET-SOL-XS,no,300,3.329,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-XS,no,3000,0.801,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-XS,no,30000,0.087,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-XS,yes,300,2.572,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-XS,yes,3000,0.607,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-XS,yes,30000,0.066,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-S,no,300,1.599,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-S,no,3000,0.307,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-S,no,30000,,out of GPU memory,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-S,yes,300,1.135,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-S,yes,3000,0.232,ok,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000
+PET-SOL-S,yes,30000,,out of GPU memory,water,NVT,LAMMPS + metatomic (Kokkos),NVIDIA H100,1000,1000

@@ -1,0 +1,9 @@
+PET-MAD-D3/oxidane-pet-mad-d3_bulk: 100606 frames in nvt_production.xyz, 605 superseded, kept 100001 (steps 0..10000000), complete timeline: True
+  heavy-atom max step per 0.05 ps: median 0.69, max 1.13 A; 9 restart junctions (max step there 0.72, 0.72, 0.67, 0.73, 0.63, 0.66, 0.77, 0.68, 0.67 A); seams (> 1.5 A): 0
+  clean file verified (nvt_production_clean.xyz); raw file deleted
+  H2O x 333: NVT D_PBC 2.623 +- 0.015 (alpha 1.00), D_YH 3.088 +- 0.020  |  NPT D_PBC 2.647 +- 0.03356, D_YH 3.112
+PET-MAD-D3/acetic-acid-pet-mad-d3_bulk: 100300 frames in nvt_production.xyz, 299 superseded, kept 100001 (steps 0..10000000), complete timeline: True
+  heavy-atom max step per 0.05 ps: median 0.64, max 1.06 A; 8 restart junctions (max step there 0.59, 0.55, 0.58, 0.67, 0.68, 0.56, 0.62, 0.66 A); seams (> 1.5 A): 0
+  clean file verified (nvt_production_clean.xyz); raw file deleted
+  C2H4O2 x 125: NVT D_PBC 1.059 +- 0.011 (alpha 0.94), D_YH 1.353 +- 0.026  |  NPT D_PBC 1.04 +- 0.06543, D_YH 1.334
+DONE

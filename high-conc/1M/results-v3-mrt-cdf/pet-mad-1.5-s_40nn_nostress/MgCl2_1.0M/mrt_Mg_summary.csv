@@ -1,0 +1,2 @@
+salt,model,species,ion,cutoff_A,cutoff_source,n_replicas_used,n_instances_used,n_instances_total,mrt_imm_mean,mrt_imm_sem,mrt_imm_median,mrt_bi_mean,mrt_kww_mean,dt_sub_ps,tstar_steps,n_not_decayed,mean_tail_frac,lag_grid
+MgCl2_1.0M,pet-mad-1.5-s_40nn_nostress,cation,Mg,3.0431207418441772,rdf,4,36,36,2053.129811831004,10.082238801551743,2064.7926278000627,2201.4728926502057,2201.477182756226,0.5,4,36,0.6619922117565205,geometric

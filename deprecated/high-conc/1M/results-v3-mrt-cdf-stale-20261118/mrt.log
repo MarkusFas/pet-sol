@@ -1,0 +1,154 @@
+Runs root: /home/fasching/PET-SOL/high-conc/1M/runs
+Results root: /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf
+18 job(s): salts=['NaCl1_1.0M', 'CaCl2_1.0M', 'CsCl1_1.0M'], models=['pet_sol-s-best_nostress', 'pet_sol-s-best_nostress_D3_r20', 'pet-mad-1.5-s_40nn_nostress'], species=['cation', 'anion']
+max_ions_per_species=15, skip=10, n_lag_points=120, max_lag_ps=None, tstar_raw_frames=40
+
+Launching 6 worker process(es) over 18 job(s)
+
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Na)] starting
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Na)] cutoff = 3.152 A (source=rdf: peak=2.32 A, boundary=3.15 A (cdf_inflection))
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Na)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Na)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Na)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Na)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Na)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/NaCl1_1.0M/mrt_Na_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/NaCl1_1.0M/mrt_Na_summary.csv
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Na)] mrt_imm = 13.345 +/- 0.095 ps (40 usable instance(s))
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Ca)] starting
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Ca)] cutoff = 3.246 A (source=rdf: peak=2.40 A, boundary=3.25 A (cdf_inflection))
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Ca)] replica 0: 9 instance(s), n_frames=4990, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Ca)] replica 1: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Ca)] replica 2: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Ca)] replica 3: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Ca)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/CaCl2_1.0M/mrt_Ca_per_instance.csv (36 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/CaCl2_1.0M/mrt_Ca_summary.csv
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Ca)] mrt_imm = 79.236 +/- 1.163 ps (36 usable instance(s))
+[CsCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] starting
+[CsCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] cutoff = 3.738 A (source=rdf: peak=3.17 A, boundary=3.74 A (cdf_inflection))
+[CsCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/CsCl1_1.0M/mrt_Cl_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/CsCl1_1.0M/mrt_Cl_summary.csv
+[CsCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] mrt_imm = 5.007 +/- 0.017 ps (40 usable instance(s))
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Na)] starting
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Na)] cutoff = 3.116 A (source=rdf: peak=2.33 A, boundary=3.12 A (cdf_inflection))
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Na)] replica 0: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Na)] replica 1: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Na)] replica 2: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Na)] replica 3: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Na)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/NaCl1_1.0M/mrt_Na_per_instance.csv (36 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/NaCl1_1.0M/mrt_Na_summary.csv
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Na)] mrt_imm = 13.913 +/- 0.101 ps (36 usable instance(s))
+[CaCl2_1.0M/pet_sol-s-best_nostress/cation(Ca)] starting
+[CaCl2_1.0M/pet_sol-s-best_nostress/cation(Ca)] cutoff = 3.231 A (source=rdf: peak=2.42 A, boundary=3.23 A (cdf_inflection))
+[CaCl2_1.0M/pet_sol-s-best_nostress/cation(Ca)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress/cation(Ca)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress/cation(Ca)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress/cation(Ca)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress/cation(Ca)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/CaCl2_1.0M/mrt_Ca_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/CaCl2_1.0M/mrt_Ca_summary.csv
+[CaCl2_1.0M/pet_sol-s-best_nostress/cation(Ca)] mrt_imm = 99.849 +/- 1.524 ps (40 usable instance(s))
+[CsCl1_1.0M/pet_sol-s-best_nostress/cation(Cs)] starting
+[CsCl1_1.0M/pet_sol-s-best_nostress/cation(Cs)] cutoff = 3.989 A (source=rdf: peak=3.17 A, boundary=3.99 A (cdf_inflection))
+[CsCl1_1.0M/pet_sol-s-best_nostress/cation(Cs)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress/cation(Cs)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress/cation(Cs)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress/cation(Cs)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress/cation(Cs)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/CsCl1_1.0M/mrt_Cs_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/CsCl1_1.0M/mrt_Cs_summary.csv
+[CsCl1_1.0M/pet_sol-s-best_nostress/cation(Cs)] mrt_imm = 4.305 +/- 0.015 ps (40 usable instance(s))
+[NaCl1_1.0M/pet_sol-s-best_nostress/cation(Na)] starting
+[NaCl1_1.0M/pet_sol-s-best_nostress/cation(Na)] cutoff = 3.165 A (source=rdf: peak=2.35 A, boundary=3.16 A (cdf_inflection))
+[NaCl1_1.0M/pet_sol-s-best_nostress/cation(Na)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress/cation(Na)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress/cation(Na)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress/cation(Na)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress/cation(Na)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/NaCl1_1.0M/mrt_Na_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/NaCl1_1.0M/mrt_Na_summary.csv
+[NaCl1_1.0M/pet_sol-s-best_nostress/cation(Na)] mrt_imm = 13.346 +/- 0.076 ps (40 usable instance(s))
+[CaCl2_1.0M/pet_sol-s-best_nostress/anion(Cl)] starting
+[CaCl2_1.0M/pet_sol-s-best_nostress/anion(Cl)] cutoff = 3.796 A (source=rdf: peak=3.17 A, boundary=3.80 A (cdf_inflection))
+[CaCl2_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 0: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 1: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 2: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 3: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress/anion(Cl)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/CaCl2_1.0M/mrt_Cl_per_instance.csv (60 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/CaCl2_1.0M/mrt_Cl_summary.csv
+[CaCl2_1.0M/pet_sol-s-best_nostress/anion(Cl)] mrt_imm = 5.671 +/- 0.021 ps (60 usable instance(s))
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] starting
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] cutoff = 3.730 A (source=rdf: peak=3.12 A, boundary=3.73 A (cdf_inflection))
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 0: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 1: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 2: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 3: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/CsCl1_1.0M/mrt_Cl_per_instance.csv (36 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/CsCl1_1.0M/mrt_Cl_summary.csv
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] mrt_imm = 4.484 +/- 0.017 ps (36 usable instance(s))
+[NaCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] starting
+[NaCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] cutoff = 3.792 A (source=rdf: peak=3.16 A, boundary=3.79 A (cdf_inflection))
+[NaCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/NaCl1_1.0M/mrt_Cl_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress/NaCl1_1.0M/mrt_Cl_summary.csv
+[NaCl1_1.0M/pet_sol-s-best_nostress/anion(Cl)] mrt_imm = 5.230 +/- 0.024 ps (40 usable instance(s))
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Ca)] starting
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Ca)] cutoff = 3.222 A (source=rdf: peak=2.41 A, boundary=3.22 A (cdf_inflection))
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Ca)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Ca)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Ca)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Ca)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Ca)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/CaCl2_1.0M/mrt_Ca_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/CaCl2_1.0M/mrt_Ca_summary.csv
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Ca)] mrt_imm = 95.781 +/- 1.361 ps (40 usable instance(s))
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Cs)] starting
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Cs)] cutoff = 4.094 A (source=rdf: peak=3.18 A, boundary=4.09 A (cdf_inflection))
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Cs)] replica 0: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Cs)] replica 1: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Cs)] replica 2: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Cs)] replica 3: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Cs)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/CsCl1_1.0M/mrt_Cs_per_instance.csv (36 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/CsCl1_1.0M/mrt_Cs_summary.csv
+[CsCl1_1.0M/pet_sol-s-best_nostress_D3_r20/cation(Cs)] mrt_imm = 5.045 +/- 0.014 ps (36 usable instance(s))
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] starting
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] cutoff = 3.788 A (source=rdf: peak=3.15 A, boundary=3.79 A (cdf_inflection))
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] WARNING: mean (7.63 ps) and median (5.10 ps) diverge by >30% -- likely one or more outlier instances dominating the mean; see per-instance CSV
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/NaCl1_1.0M/mrt_Cl_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/NaCl1_1.0M/mrt_Cl_summary.csv
+[NaCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] mrt_imm = 7.626 +/- 2.518 ps (40 usable instance(s))
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] starting
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] cutoff = 3.786 A (source=rdf: peak=3.16 A, boundary=3.79 A (cdf_inflection))
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 0: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 1: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 2: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 3: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/CaCl2_1.0M/mrt_Cl_per_instance.csv (60 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/CaCl2_1.0M/mrt_Cl_summary.csv
+[CaCl2_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] mrt_imm = 5.584 +/- 0.018 ps (60 usable instance(s))
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] starting
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] cutoff = 3.728 A (source=rdf: peak=3.16 A, boundary=3.73 A (cdf_inflection))
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/CsCl1_1.0M/mrt_Cl_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/CsCl1_1.0M/mrt_Cl_summary.csv
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/anion(Cl)] mrt_imm = 4.987 +/- 0.021 ps (40 usable instance(s))
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] starting
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] cutoff = 3.721 A (source=rdf: peak=3.18 A, boundary=3.72 A (cdf_inflection))
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 0: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 1: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 2: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 3: 9 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/NaCl1_1.0M/mrt_Cl_per_instance.csv (36 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/NaCl1_1.0M/mrt_Cl_summary.csv
+[NaCl1_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] mrt_imm = 4.644 +/- 0.016 ps (36 usable instance(s))
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] starting
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] cutoff = 3.731 A (source=rdf: peak=3.12 A, boundary=3.73 A (cdf_inflection))
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 0: 15 instance(s), n_frames=4990, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 1: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 2: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] replica 3: 15 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/CaCl2_1.0M/mrt_Cl_per_instance.csv (60 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet_sol-s-best_nostress_D3_r20/CaCl2_1.0M/mrt_Cl_summary.csv
+[CaCl2_1.0M/pet_sol-s-best_nostress_D3_r20/anion(Cl)] mrt_imm = 5.194 +/- 0.023 ps (60 usable instance(s))
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Cs)] starting
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Cs)] cutoff = 3.978 A (source=rdf: peak=3.16 A, boundary=3.98 A (cdf_inflection))
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Cs)] replica 0: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Cs)] replica 1: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Cs)] replica 2: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Cs)] replica 3: 10 instance(s), n_frames=5000, tstar_steps=4, dt_sub=0.500 ps
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Cs)] -> /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/CsCl1_1.0M/mrt_Cs_per_instance.csv (40 rows), /home/fasching/PET-SOL/high-conc/1M/results-v3-mrt-cdf/pet-mad-1.5-s_40nn_nostress/CsCl1_1.0M/mrt_Cs_summary.csv
+[CsCl1_1.0M/pet-mad-1.5-s_40nn_nostress/cation(Cs)] mrt_imm = 4.177 +/- 0.010 ps (40 usable instance(s))
+
+Done. 18/18 job(s) produced a usable mrt_imm.

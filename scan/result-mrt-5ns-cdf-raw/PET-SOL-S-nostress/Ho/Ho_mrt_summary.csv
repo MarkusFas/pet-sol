@@ -1,0 +1,2 @@
+tag,model,ion,traj_path,n_frames,dt_ps,t_star_steps,cutoff_A,cutoff_source,mrt_imm,mrt_bi,tau1,tau2,A,mrt_kww,tau_kww,beta_kww,status,time_ps,lag_grid,n_blocks,mrt_imm_sem,mrt_imm_block_std,mrt_imm_n_ok,tau_1e,tau_1e_sem,tau_1e_block_std,tau_1e_n_ok
+Ho,Ho,Ho,/home/fasching/pet-sol/scan/PET-SOL-S-nostress/Ho/cleaned-trj.xyz,10000,0.5,4,3.18,rdf,1331.784,1462.1903,119.3386,1497.4195,0.0256,1461.2812,1443.3825,0.9723,ok,5000.0,log,5,11.4546,25.6132,5,1576.1426,,,0

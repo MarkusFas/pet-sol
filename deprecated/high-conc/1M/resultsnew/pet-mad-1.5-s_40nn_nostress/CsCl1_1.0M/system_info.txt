@@ -1,0 +1,12 @@
+n_replicas_used = 4
+replica_indices_used = [0, 1, 2, 3]
+volume_A3_mean = 15739.010784730506
+volume_A3_std = 0.009507914652498997
+N_H_mean = 992.0
+N_O_mean = 496.0
+N_Cs_mean = 10.0
+N_Cl_mean = 10.0
+rho_O_mean = 0.03151405172689375
+rho_H_mean = 0.0630281034537875
+rho_Cs_mean = 0.0006353639461067288
+rho_Cl_mean = 0.0006353639461067288

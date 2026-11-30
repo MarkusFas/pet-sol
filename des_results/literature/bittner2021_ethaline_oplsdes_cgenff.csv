@@ -1,0 +1,20 @@
+# Bittner, Huang, Zhang, Kara, Jakobtorweihen, J. Chem. Theory Comput. 2021, 17, 5322 (doi:10.1021/acs.jctc.1c00274),
+# ChCl-EG (ethaline, 1:2) + water at 298 K: OPLS-DES and CGenFF densities (Fig. 3a) and viscosities (Fig. 5a, periodic
+# perturbation), digitised from the figures of the accepted manuscript (tore.tuhh.de/handle/11420/10351).
+# Digitising uncertainty ~1 px: +-0.001 g/cm3, +-1 mPa s below 150 mPa s, +-20 mPa s above 400 mPa s.
+# Markers fully hidden behind other symbols are left empty; x_w = 1 (pure water) omitted.
+system,T_K,x_w,force_field,density_g_cm3,viscosity_mPa_s,note
+chcl_ethylene_glycol,298.15,0.0,OPLS-DES,1.097,118.2,
+chcl_ethylene_glycol,298.15,0.15,OPLS-DES,1.097,54.0,
+chcl_ethylene_glycol,298.15,0.27,OPLS-DES,1.095,30.7,viscosity marker partly hidden
+chcl_ethylene_glycol,298.15,0.37,OPLS-DES,1.0911,17.9,viscosity marker partly hidden
+chcl_ethylene_glycol,298.15,0.45,OPLS-DES,1.0867,,viscosity marker hidden
+chcl_ethylene_glycol,298.15,0.7,OPLS-DES,1.0616,,viscosity marker hidden
+chcl_ethylene_glycol,298.15,0.87,OPLS-DES,1.0239,,viscosity marker hidden
+chcl_ethylene_glycol,298.15,0.0,CGenFF,1.1059,2760.0,
+chcl_ethylene_glycol,298.15,0.15,CGenFF,1.1073,440.0,
+chcl_ethylene_glycol,298.15,0.27,CGenFF,1.1065,134.3,
+chcl_ethylene_glycol,298.15,0.37,CGenFF,1.1043,54.4,
+chcl_ethylene_glycol,298.15,0.45,CGenFF,1.1015,26.3,density marker partly hidden
+chcl_ethylene_glycol,298.15,0.7,CGenFF,1.0831,,density marker partly hidden; viscosity marker hidden
+chcl_ethylene_glycol,298.15,0.87,CGenFF,1.0535,,viscosity marker hidden

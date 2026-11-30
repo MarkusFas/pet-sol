@@ -1,0 +1,14 @@
+=== Ba (ion=Ba, cutoff=3.634 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.634 A (peak at r=2.793 A, width=0.84 A)
+traj: /home/fasching/pet-sol/scan/PET-SOL-S-nostress/Ba/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Ba ─────────────────────────────
+  Direct integral MRT : 32.28 ps
+  Bi-exp  A=0.012  tau1=0.00 ps  tau2=33.02 ps  <tau>=32.62 ps
+  KWW     tau=32.54 ps  beta=0.989  <tau>=32.69 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Ba/Ba_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Ba/Ba_convergence.png
+  tau(C=1/e) = 32.804 ps  block SEM=0.900 (5 blocks)
+  block integral MRT (5 blocks): SEM=0.921 ps  std=2.059 ps  n_ok=5
+=== done ===

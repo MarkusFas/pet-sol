@@ -1,0 +1,21 @@
+# MACE-POLAR-1-L liquid densities, Batatia et al., "MACE-POLAR-1: A Polarisable Electrostatic Foundation Model for
+# Molecular Chemistry", arXiv:2602.19411 (2026). Organic liquids: Table VII (NPT, ~1000 atoms, 500 ps eq. + 500 ps
+# production), with the experimental temperature and density of that table. Water: not tabulated; read off Fig. 6
+# (333 H2O, NPT, 300 K; marker centre, +-0.001 g/cm3); experimental 0.997 g/cm3 at 300 K as used in the paper.
+# Only the solvents of "Simulated Solvent Properties.csv" (names as there); propan-2-ol is not in Table VII.
+Solvent,T_K,Experimental density,MACE-POLAR-1-L density
+Water,300.0,0.997,1.085
+Methanol,298.0,0.791,0.874
+Ethanol,298.0,0.789,0.861
+Acetic acid,303.0,1.045,1.056
+"N,N-dimethylformamide",303.0,0.945,1.026
+Dimethyl sulfoxide,303.0,1.101,1.217
+Tetrahydrofuran,303.0,0.883,0.967
+Diethyl ether,298.0,0.714,0.815
+Ethylene carbonate,317.0,1.321,1.361
+Ethyl methyl carbonate,298.0,1.012,1.110
+Benzene,298.0,0.876,0.968
+Toluene,298.0,0.867,0.944
+Hexane,298.0,0.661,0.741
+Chloroform,303.0,1.479,1.534
+Tetrachloromethane,298.0,1.594,1.669

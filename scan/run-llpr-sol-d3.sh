@@ -1,6 +1,6 @@
 #!/bin/bash
 # LLPR committee for the PET-SOL-S + D3 ion-scan runs, same two steps as the other models:
-#   1. (llpr-env, GPU) PET-SOL/uq-rdf.py on <Ion>/cleaned-trj.xyz with the no-D3 PET-SOL LLPR model
+#   1. (llpr-env, GPU) scan/uq-rdf.py on <Ion>/cleaned-trj.xyz with the no-D3 PET-SOL LLPR model
 #      -> <Ion>/cleaned-trj_energies.npz next to the trajectory (skipped if it exists).
 #      There is no D3 LLPR model: the reweighting only uses h = E_member - E_ref of the LLPR model,
 #      in which D3 cancels (as in high-conc/1M/run-uq.sh; assumes D3 carries no uncertainty).
@@ -13,8 +13,8 @@ cd "$(dirname "$0")"
 
 TRJ_ROOT=${TRJ_ROOT:-/scratch/fasching/PET-SOL-S-D3-nostress}
 LLPR=/home/fasching/PET-SOL/llpr/pet-sol-s-best_nostress/pet_sol-s-best_nostress-llpr.pt
-UQ=/home/fasching/PET-SOL/uq-rdf.py
-OUT=llpr-result/simpleF/PET-SOL-S-D3-nostress
+UQ="$(pwd)/uq-rdf.py"   # repo copy of ~/PET-SOL/uq-rdf.py
+OUT=${PETSOL_SCAN_RUNS:-/home/fasching/PET-SOL/scan}/llpr-result/simpleF/PET-SOL-S-D3-nostress   # next to the trajectories
 IONS=${IONS:-"Ba Be Br Ca Ce Cl Cs Dy Er Eu F Gd Ho I K La Li Lu Mg Na Nd Pm Pr Ra Rb Sm Sr Tb Tm Yb Fr At"}
 BATCH=${BATCH:-20}
 STEP=${STEP:-all}

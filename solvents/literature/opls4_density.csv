@@ -1,0 +1,14 @@
+# OPLS4 liquid densities as quoted in Kabylda et al., "SO3LR Tauri", arXiv:2611.06237 (2026), Table S18 (SI p. 47),
+# column "OPLS4" ("reference simulation data"; source and simulation temperature not stated there), with the
+# experimental density of that table (~298 K). Only the solvents of "Simulated Solvent Properties.csv" (names as
+# there); 9 overlap (no OPLS4 value for CCl4 in that table).
+Solvent,T_K,Experimental density,OPLS4 density
+Water,,0.997,0.991
+Methanol,,0.786,0.766
+Ethanol,,0.790,0.789
+Acetic acid,,1.051,1.070
+"N,N-dimethylformamide",,0.940,0.951
+Dimethyl sulfoxide,,1.100,1.105
+Tetrahydrofuran,,0.888,0.846
+Benzene,,0.874,0.889
+Hexane,,0.660,0.647

@@ -1,0 +1,8 @@
+# PET-OMOL liquid densities from Paolo's i-PI NPT runs (~/PET-OMOL/densities-paolo/densities.csv, densities.py):
+# 300 K, 1 atm, 455-500 ps, first 20 ps discarded; SE = block standard error (10 blocks) of that CSV.
+# Experimental density at 300.0 K from the correlations of exp330K/make_exp_330K.py (CoolProp for hexane,
+# DIPPR / Perry 8th ed. for acetic acid and chloroform).
+Solvent,T_K,Experimental density,PET-OMOL density,PET-OMOL SE,exp_source
+Acetic acid,300.0,1.0401,0.9677,0.0024,DIPPR (Perry 8th ed.)
+Chloroform,300.0,1.4794,1.4742,0.0022,DIPPR (Perry 8th ed.)
+Hexane,300.0,0.6532,0.6067,0.0032,CoolProp

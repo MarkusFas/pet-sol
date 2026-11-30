@@ -1,0 +1,21 @@
+# Experimental self-diffusion coefficients (1e-9 m^2/s). D_330K empty: no measured value or fit covering 330 K;
+# self_diffusion_vs_exp.py then scales D_298K by T/eta (exp330K/exp_330K.csv). D_330K_kind: measured (interpolated
+# between measured points bracketing 330 K), fit (published fit whose range covers 330 K), extrapolated.
+# Collected 2026-11-19; see self_diffusion_vs_exp.py.
+Solvent,D_298K,source_298K,D_330K,source_330K,D_330K_kind
+Water,2.3,Kabylda et al. arXiv:2611.06237 Table S19,4.491,"Holz, Heil, Sacco PCCP 2, 4740 (2000), Speedy-Angell fit",fit
+Methanol,2.4,Kabylda et al. arXiv:2611.06237 Table S19,,,
+Ethanol,1.08,Kabylda et al. arXiv:2611.06237 Table S19,,,
+Propan-2-ol,0.589,"Baba et al. J. Comput. Chem. 43, 1892 (2022), SI Table S3 (own 1H PFG-NMR)",,,
+Acetic acid,1.2,Kabylda et al. arXiv:2611.06237 Table S19,,,
+"N,N-dimethylformamide",1.62,Kabylda et al. arXiv:2611.06237 Table S19,,,
+Dimethyl sulfoxide,0.73,Kabylda et al. arXiv:2611.06237 Table S19,1.38,"Harris, Ganbold, Price, J. Chem. Eng. Data 60, 3506 (2015) (NIST ThermoML), Arrhenius interpolation 328.1-338.1 K",measured
+Tetrahydrofuran,2.75,Kabylda et al. arXiv:2611.06237 Table S19,,,
+Diethyl ether,5.5,"Baba et al. J. Comput. Chem. 43, 1892 (2022), SI Table S3 (own 1H PFG-NMR)",,,
+Ethylene carbonate,,solid at 298 K,0.9985,"Zittlau et al. J. Chem. Phys. 161, 124118 (2024) Table II, Arrhenius interpolation 323.15-333.15 K",measured
+Ethyl methyl carbonate,2.195,"Han et al. J. Chem. Phys. 141, 104509 (2014) Fig. 1 (read from figure), Arrhenius interpolation 293-303 K",3.424,"Han et al. 2014 Fig. 1 (read from figure), Arrhenius fit 273-323 K extrapolated by 7 K",extrapolated
+Benzene,2.14,Kabylda et al. arXiv:2611.06237 Table S19,,,
+Toluene,2.295,"Harris, Ganbold, Price, J. Chem. Eng. Data 60, 3506 (2015) (NIST ThermoML), ~298 K (mean of reported range 2.267-2.324)",3.484,"Harris, Ganbold, Price, J. Chem. Eng. Data 60, 3506 (2015) (NIST ThermoML), Arrhenius interpolation 323.2-332.9 K",measured
+Hexane,4.2,Kabylda et al. arXiv:2611.06237 Table S19,5.898,"Douglass & McCall J. Phys. Chem. 62, 1102 (1958) Arrhenius fit (valid 182-334 K), via Suarez-Iglesias et al. J. Chem. Eng. Data 60, 2757 (2015) Table 6",fit
+Chloroform,2.344,"Baba et al. J. Comput. Chem. 43, 1892 (2022), SI Table S3 (own 1H PFG-NMR)",,,
+Tetrachloromethane,1.29,Kabylda et al. arXiv:2611.06237 Table S19,2.139,"Vogel & Weiss Ber. Bunsenges. 85, 539 (1981) Arrhenius fit (valid 280-330 K), via Suarez-Iglesias et al. 2015 Table 6",fit

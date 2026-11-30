@@ -1,0 +1,117 @@
+
+Found 9 group(s):
+  CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress: 4 replica(s) [0, 1, 2, 3]
+  CaCl2_1.0M_pet_sol-s-best_nostress: 4 replica(s) [0, 1, 2, 3]
+  CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20: 4 replica(s) [0, 1, 2, 3]
+  CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress: 4 replica(s) [0, 1, 2, 3]
+  CsCl1_1.0M_pet_sol-s-best_nostress: 4 replica(s) [0, 1, 2, 3]
+  CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20: 4 replica(s) [0, 1, 2, 3]
+  NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress: 4 replica(s) [0, 1, 2, 3]
+  NaCl1_1.0M_pet_sol-s-best_nostress: 4 replica(s) [0, 1, 2, 3]
+  NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20: 4 replica(s) [0, 1, 2, 3]
+RDF cutoff dir: /home/fasching/PET-SOL/high-conc/1M/results-v3
+ACF mode(s): ['intermittent']
+
+Launching 9 worker process(es) over 9 group(s)
+
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] Ca shell cutoff = 3.28 A (source=rdf: peak=2.41 A, boundary=3.28 A (minimum))
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] Cl shell cutoff = 3.91 A (source=rdf: peak=3.16 A, boundary=3.91 A (minimum))
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress_0/cleaned-trj.xyz
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] Cs shell cutoff = 4.26 A (source=rdf: peak=3.23 A, boundary=4.26 A (minimum))
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] Cl shell cutoff = 3.87 A (source=rdf: peak=3.16 A, boundary=3.87 A (minimum))
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] Cs shell cutoff = 4.35 A (source=rdf: peak=3.18 A, boundary=4.35 A (minimum))
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] Cl shell cutoff = 3.94 A (source=rdf: peak=3.18 A, boundary=3.94 A (minimum))
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress_0/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] Ca shell cutoff = 3.28 A (source=rdf: peak=2.40 A, boundary=3.28 A (minimum))
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] Cl shell cutoff = 4.03 A (source=rdf: peak=3.19 A, boundary=4.03 A (minimum))
+[CaCl2_1.0M_pet_sol-s-best_nostress] Ca shell cutoff = 3.27 A (source=rdf: peak=2.42 A, boundary=3.27 A (minimum))
+[CaCl2_1.0M_pet_sol-s-best_nostress] Cl shell cutoff = 3.89 A (source=rdf: peak=3.17 A, boundary=3.89 A (minimum))
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20_0/cleaned-trj.xyz
+[CsCl1_1.0M_pet_sol-s-best_nostress] Cs shell cutoff = 4.29 A (source=rdf: peak=3.17 A, boundary=4.29 A (minimum))
+[CsCl1_1.0M_pet_sol-s-best_nostress] Cl shell cutoff = 3.86 A (source=rdf: peak=3.17 A, boundary=3.86 A (minimum))
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20_0/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_0/cleaned-trj.xyz
+[CsCl1_1.0M_pet_sol-s-best_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet_sol-s-best_nostress_0/cleaned-trj.xyz
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] Na shell cutoff = 3.19 A (source=rdf: peak=2.39 A, boundary=3.19 A (minimum))
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] Cl shell cutoff = 3.90 A (source=rdf: peak=3.15 A, boundary=3.90 A (minimum))
+[NaCl1_1.0M_pet_sol-s-best_nostress] Na shell cutoff = 3.19 A (source=rdf: peak=2.35 A, boundary=3.19 A (minimum))
+[NaCl1_1.0M_pet_sol-s-best_nostress] Cl shell cutoff = 3.88 A (source=rdf: peak=3.16 A, boundary=3.88 A (minimum))
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] Na shell cutoff = 3.17 A (source=rdf: peak=2.39 A, boundary=3.17 A (minimum))[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress_0/cleaned-trj.xyz
+
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] Cl shell cutoff = 4.00 A (source=rdf: peak=3.18 A, boundary=4.00 A (minimum))
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_0/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20_0/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 0 done
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_1/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 0 done
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_1/cleaned-trj.xyz
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 0 done
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress_1/cleaned-trj.xyz
+[CsCl1_1.0M_pet_sol-s-best_nostress] replica 0 done
+[CsCl1_1.0M_pet_sol-s-best_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet_sol-s-best_nostress_1/cleaned-trj.xyz
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 0 done
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress_1/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 0 done
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20_1/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 0 done
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20_1/cleaned-trj.xyz
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 0 done
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress_1/cleaned-trj.xyz
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 0 done
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20_1/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 1 done
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_2/cleaned-trj.xyz
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 1 done
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress_2/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 1 done
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_2/cleaned-trj.xyz
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 1 done
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress_2/cleaned-trj.xyz
+[CsCl1_1.0M_pet_sol-s-best_nostress] replica 1 done
+[CsCl1_1.0M_pet_sol-s-best_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet_sol-s-best_nostress_2/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 1 done
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20_2/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 1 done
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20_2/cleaned-trj.xyz
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 1 done
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20_2/cleaned-trj.xyz
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 1 done
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress_2/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 2 done
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_3/cleaned-trj.xyz
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 2 done
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress_3/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 2 done
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_3/cleaned-trj.xyz
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 2 done
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress_3/cleaned-trj.xyz
+[CsCl1_1.0M_pet_sol-s-best_nostress] replica 2 done
+[CsCl1_1.0M_pet_sol-s-best_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet_sol-s-best_nostress_3/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 2 done
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20_3/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 2 done
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20_3/cleaned-trj.xyz
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 2 done
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20_3/cleaned-trj.xyz
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 2 done
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress_3/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 3 done
+[CaCl2_1.0M_pet_sol-s-best_nostress] done -- 3 summary row(s) -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin-lc/pet_sol-s-best_nostress/CaCl2_1.0M/hbond  (bulk tau_slow=19.256752917982038)
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 3 done
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] done -- 3 summary row(s) -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin-lc/pet-mad-1.5-s_40nn_nostress/CaCl2_1.0M/hbond  (bulk tau_slow=18.680558031192678)
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 3 done
+[NaCl1_1.0M_pet_sol-s-best_nostress] done -- 3 summary row(s) -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin-lc/pet_sol-s-best_nostress/NaCl1_1.0M/hbond  (bulk tau_slow=18.000258409790586)
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 3 done
+[CsCl1_1.0M_pet-mad-1.5-s_40nn_nostress] done -- 3 summary row(s) -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin-lc/pet-mad-1.5-s_40nn_nostress/CsCl1_1.0M/hbond  (bulk tau_slow=17.590439336334057)
+[CsCl1_1.0M_pet_sol-s-best_nostress] replica 3 done
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 3 done
+[CsCl1_1.0M_pet_sol-s-best_nostress] done -- 3 summary row(s) -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin-lc/pet_sol-s-best_nostress/CsCl1_1.0M/hbond  (bulk tau_slow=17.800121696673145)
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] done -- 3 summary row(s) -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin-lc/pet_sol-s-best_nostress_D3_r20/CaCl2_1.0M/hbond  (bulk tau_slow=18.54463803052755)
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 3 done
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] done -- 3 summary row(s) -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin-lc/pet_sol-s-best_nostress_D3_r20/NaCl1_1.0M/hbond  (bulk tau_slow=17.189641577645972)
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 3 done
+[CsCl1_1.0M_pet_sol-s-best_nostress_D3_r20] done -- 3 summary row(s) -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin-lc/pet_sol-s-best_nostress_D3_r20/CsCl1_1.0M/hbond  (bulk tau_slow=16.39724813751538)
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 3 done
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] done -- 3 summary row(s) -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin-lc/pet-mad-1.5-s_40nn_nostress/NaCl1_1.0M/hbond  (bulk tau_slow=17.679279030227438)
+
+Done. Succeeded (9): [('CaCl2', '1.0', 'pet-mad-1.5-s_40nn_nostress'), ('CaCl2', '1.0', 'pet_sol-s-best_nostress'), ('CaCl2', '1.0', 'pet_sol-s-best_nostress_D3_r20'), ('CsCl1', '1.0', 'pet-mad-1.5-s_40nn_nostress'), ('CsCl1', '1.0', 'pet_sol-s-best_nostress'), ('CsCl1', '1.0', 'pet_sol-s-best_nostress_D3_r20'), ('NaCl1', '1.0', 'pet-mad-1.5-s_40nn_nostress'), ('NaCl1', '1.0', 'pet_sol-s-best_nostress'), ('NaCl1', '1.0', 'pet_sol-s-best_nostress_D3_r20')]

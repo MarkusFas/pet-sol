@@ -1,0 +1,17 @@
+PET-MAD-D3/chloroform-pet-mad-d3_bulk: 100304 frames in nvt_production_resampled.xyz, 303 superseded, kept 100001 (steps 100000..10100000, every 100), complete timeline: True
+  heavy-atom max step per frame (0.05 ps): median 0.50, max 0.81 A; 6 restart junctions (max step there 0.50, 0.52, 0.46, 0.46, 0.50, 0.52 A); seams (> 1.5 A): 0
+  clean file verified (nvt_production_clean.xyz); raw file deleted
+  CHCl3 x 200: NVT D_PBC 3.531 +- 0.073 (alpha 1.00), D_YH 4.263 +- 0.100  |  NPT D_PBC 3.612 +- 0.1031, D_YH 4.343
+Traceback (most recent call last):
+  File "/home/fasching/pet-sol/solvents/self_diffusion_nvt.py", line 226, in <module>
+    main()
+    ~~~~^^
+  File "/home/fasching/pet-sol/solvents/self_diffusion_nvt.py", line 203, in main
+    res = analyse(run, args.delete_raw, args.src, args.min_step)
+  File "/home/fasching/pet-sol/solvents/self_diffusion_nvt.py", line 123, in analyse
+    offs, steps, n = scan(src)
+                     ~~~~^^^^^
+  File "/home/fasching/pet-sol/solvents/self_diffusion_nvt.py", line 67, in scan
+    n = int(line)
+ValueError: invalid literal for int() with base 10: b'C 4.38969 5.64038 2.09676\n'
+DONE

@@ -83,6 +83,7 @@ SALT_IONS = {
     "NaCl1_1.0M": ("Na", "Cl"),
     "CaCl2_1.0M": ("Ca", "Cl"),
     "CsCl1_1.0M": ("Cs", "Cl"),
+    "MgCl2_1.0M": ("Mg", "Cl"),
 }
 DEFAULT_MODELS = [
     "pet_sol-s-best_nostress",
@@ -92,7 +93,7 @@ DEFAULT_MODELS = [
 
 # ── ION_CONFIG fallback, vendored verbatim (relevant subset) from
 # scan/mrt-scan-inflection.py / scan/make_shell_summary_table.py ──────────
-ION_CONFIG = {"Na": 3.2, "Ca": 3.2, "Cs": 4.0, "Cl": 3.7}
+ION_CONFIG = {"Na": 3.2, "Ca": 3.2, "Cs": 4.0, "Cl": 3.7, "Mg": 2.8}  # Mg: fallback as mrt-scan-inflection.py
 
 N_REPLICAS = 4
 
@@ -150,8 +151,11 @@ def _first_minimum_after_peak(r_s, g_s, imax):
 
 def determine_shell_cutoff(results_root, model_dir, salt_dir_name, ion, args):
     """Returns (cutoff_A, source, detail). source is 'rdf' or 'fallback'.
-    args.shell_cutoff (optional, default 'inflection'): 'inflection' = first inflection after the first
-    peak (robust across the periodic table, used for the MRT); 'minimum' = first minimum after the peak."""
+    args.shell_cutoff (optional, default 'inflection'): 'inflection' = first inflection of g(r) after the first
+    peak; 'minimum' = first minimum after the peak; 'cdf_inflection' = inflection of the running coordination
+    number n(r) = 4 pi rho int g r^2 dr, i.e. the first minimum of r^2 g(r) after the peak with at least
+    args.rdf_cutoff_prominence depth in units of r_peak^2 (scan/mrt-scan-inflection.py --rdf-cutoff-method
+    cdf_inflection; used with --rdf-cutoff-smooth-sigma 0, i.e. on the raw RDF, for the paper MRTs)."""
     from scipy.signal import find_peaks
     fallback = ION_CONFIG[ion]
     csv_path = Path(results_root) / model_dir / salt_dir_name / f"{ion}O.csv"
@@ -178,8 +182,13 @@ def determine_shell_cutoff(results_root, model_dir, salt_dir_name, ion, args):
     r_peak = r_s[imax]
 
     kind = getattr(args, "shell_cutoff", "inflection")
-    find = _first_minimum_after_peak if kind == "minimum" else _first_inflection_after_peak
-    _, r_candidate = find(r_s, g_s, imax)
+    if kind == "cdf_inflection":
+        y = g_s * r_s ** 2 / r_peak ** 2
+        mins, _ = find_peaks(-y[imax:], prominence=args.rdf_cutoff_prominence)
+        r_candidate = r_s[imax + mins[0]] if len(mins) else None
+    else:
+        find = _first_minimum_after_peak if kind == "minimum" else _first_inflection_after_peak
+        _, r_candidate = find(r_s, g_s, imax)
     if r_candidate is None:
         return fallback, "fallback", f"no {kind} found after the first peak"
     if r_candidate > args.rdf_cutoff_max:
@@ -403,7 +412,8 @@ def process_job(job):
     print(f"[{label}] starting")
 
     cutoff, cutoff_source, cutoff_detail = determine_shell_cutoff(
-        results_root, model_dir, salt, ion_symbol, args)
+        Path(args.rdf_cutoff_dir) if getattr(args, "rdf_cutoff_dir", None) else results_root,
+        model_dir, salt, ion_symbol, args)
     print(f"[{label}] cutoff = {cutoff:.3f} A (source={cutoff_source}: {cutoff_detail})")
 
     dt_sub_ps = args.dt * args.skip
@@ -628,6 +638,10 @@ def main():
                               "and truncating too early measurably biases mrt_imm low "
                               "for slower-exchanging ions (e.g. Ca2+ here: 52 ps at a "
                               "100 ps cap vs 66 ps at 300 ps, still rising)")
+    parser.add_argument("--shell-cutoff", choices=["inflection", "minimum", "cdf_inflection"],
+                        default="inflection", help="shell boundary (see determine_shell_cutoff)")
+    parser.add_argument("--rdf-cutoff-dir", default=None,
+                        help="results root holding <model>/<salt>/<Ion>O.csv for the cutoff (default: --results-root)")
     parser.add_argument("--rdf-cutoff-r-min", type=float, default=1.0)
     parser.add_argument("--rdf-cutoff-min-height", type=float, default=1.05)
     parser.add_argument("--rdf-cutoff-prominence", type=float, default=0.05)

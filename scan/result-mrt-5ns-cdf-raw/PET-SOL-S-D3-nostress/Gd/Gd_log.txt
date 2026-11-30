@@ -1,0 +1,14 @@
+=== Gd (ion=Gd, cutoff=3.212 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.212 A (peak at r=2.403 A, width=0.81 A)
+traj: /scratch/fasching/PET-SOL-S-D3-nostress/Gd/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Gd ─────────────────────────────
+  Direct integral MRT : 719.14 ps
+  Bi-exp  A=0.000  tau1=741.73 ps  tau2=788.34 ps  <tau>=788.34 ps
+  KWW     tau=788.34 ps  beta=1.000  <tau>=788.34 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Gd/Gd_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Gd/Gd_convergence.png
+  tau(C=1/e) = 828.794 ps  block SEM=109.403 (3 blocks)
+  block integral MRT (5 blocks): SEM=38.463 ps  std=86.007 ps  n_ok=5
+=== done ===

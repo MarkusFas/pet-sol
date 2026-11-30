@@ -1,0 +1,19 @@
+solvent,model,run,formula,n_mol,n_frames,t_ps,L_A,n_superseded,n_junctions,n_seams,D_PBC,D_PBC_err,D_blocks,alpha,source,D_pieces
+Water,pet-sol-d3,PET-SOL-S-D3/oxidane_bulk,H2O,333,20001,4068,20.8,0,0,2,2.738,0.02973,2.636 2.659 2.757 2.788 2.751,1.002,nvt_production_clean_5ns.xyz,932-5000ps:D=2.739:step=0.689
+Water,pet-sol,PET-SOL-S-D3/oxidane_nond3_bulk,H2O,333,20001,5000,21.6,0,0,0,2.873,0.0256,2.949 2.791 2.861 2.885 2.891,1,nvt_production_clean_5ns.xyz,0-5000ps:D=2.873:step=0.694
+Water,pet-mad,PET-SOL-S-D3/oxidane_pet-mad_bulk,H2O,333,20001,5000,21.53,0,0,0,2.749,0.03276,2.821 2.830 2.671 2.855 2.768,0.9872,nvt_production_clean_5ns.xyz,0-5000ps:D=2.749:step=0.694
+Methanol,pet-sol-d3,PET-SOL-S-D3/methanol_bulk,CH4O,166,10200,1526,21.99,0,0,1,2.343,0.06499,2.089 2.252 2.437 2.307 2.438,0.994,nvt_production_clean_5ns.xyz,0-1024ps:D=2.119:step=0.678 1024-2550ps:D=2.459:step=0.680
+Ethanol,pet-sol-d3,PET-SOL-S-D3/ethanol_bulk,C2H6O,111,10200,2550,21.81,0,0,0,0.9639,0.04551,0.832 0.998 1.002 1.113 1.021,0.9293,nvt_production_clean_5ns.xyz,0-2550ps:D=0.964:step=0.641
+Propan-2-ol,pet-sol-d3,PET-SOL-S-D3/propan-2-ol_bulk,C3H8O,83,20001,4547,21.72,0,0,1,0.6024,0.02172,0.693 0.601 0.616 0.562 0.638,0.902,nvt_production_clean_5ns.xyz,453-5000ps:D=0.605:step=0.617
+Acetic acid,pet-sol-d3,PET-SOL-S-D3/acetic-acid_bulk,C2H4O2,125,20001,3941,22.78,0,0,2,1.013,0.02866,1.064 1.150 1.016 1.018 0.985,0.9206,nvt_production_clean_5ns.xyz,1059-5000ps:D=1.016:step=0.637
+"N,N-dimethylformamide",pet-sol-d3,"PET-SOL-S-D3/N,N-dimethylformamide_bulk",C3H7NO,83,20001,3986,21.87,0,0,2,1.454,0.01658,1.426 1.479 1.419 1.470 1.390,1.008,nvt_production_clean_5ns.xyz,1014-5000ps:D=1.462:step=0.624
+Dimethyl sulfoxide,pet-sol-d3,PET-SOL-S-D3/methylsulfinylmethane_bulk,C2H6OS,100,20001,3926,22.75,0,0,2,0.8082,0.01612,0.801 0.756 0.797 0.784 0.855,0.9877,nvt_production_clean_5ns.xyz,1074-5000ps:D=0.809:step=0.631
+Tetrahydrofuran,pet-sol-d3,PET-SOL-S-D3/oxolane_bulk,C4H8O,76,20001,5000,21.75,0,0,0,2.692,0.06955,2.831 2.487 2.768 2.514 2.571,1.019,nvt_production_clean_5ns.xyz,0-5000ps:D=2.692:step=0.590
+Diethyl ether,pet-sol-d3,PET-SOL-S-D3/ethoxyethane_bulk,C4H10O,66,20001,5000,22.43,398,9,0,4.383,0.1006,4.505 4.734 4.341 4.143 4.299,0.9872,nvt_production.xyz,0-5000ps:D=4.383:step=0.630
+Ethylene carbonate,pet-sol-d3,"PET-SOL-S-D3/1,3-dioxolan-2-one_bulk",C3H4O3,100,20001,4537,22.25,0,0,1,0.6127,0.02552,0.680 0.680 0.571 0.633 0.562,0.9591,nvt_production_clean_5ns.xyz,463-5000ps:D=0.614:step=0.608
+Ethyl methyl carbonate,pet-sol-d3,PET-SOL-S-D3/ethyl-methyl-carbonate_bulk,C4H8O3,66,10200,1495,22.45,0,0,2,1.755,0.09615,1.588 1.903 2.123 1.722 1.662,1.002,nvt_production_clean_5ns.xyz,1055-2550ps:D=1.726:step=0.633
+Benzene,pet-sol-d3,PET-SOL-S-D3/benzene_bulk,C6H6,83,19802,4950,22.88,584,8,1,1.581,0.04606,1.571 1.577 1.787 1.524 1.574,0.9913,nvt_production.xyz,0-4950ps:D=1.581:step=0.554
+Toluene,pet-sol-d3,PET-SOL-S-D3/toluene_bulk,C7H8,66,20001,5000,22.51,0,0,0,1.721,0.03017,1.820 1.673 1.699 1.693 1.799,0.9865,nvt_production_clean_5ns.xyz,0-5000ps:D=1.721:step=0.570
+Hexane,pet-sol-d3,PET-SOL-S-D3/hexane_bulk,C6H14,50,10200,1545,21.99,0,0,2,3.349,0.0738,3.487 3.259 3.441 3.074 3.367,1.01,nvt_production_clean_5ns.xyz,1005-2550ps:D=3.347:step=0.617
+Chloroform,pet-sol-d3,PET-SOL-S-D3/chloroform_bulk,CHCl3,200,20001,5000,30.65,0,0,0,3.044,0.06311,3.240 3.017 2.902 3.012 3.198,0.9923,nvt_production_clean_5ns.xyz,0-5000ps:D=3.044:step=0.501
+Tetrachloromethane,pet-sol-d3,PET-SOL-S-D3/tetrachloromethane_bulk,CCl4,200,20001,5000,32.77,0,0,0,2.044,0.03417,1.999 2.037 2.151 2.126 1.980,0.9964,nvt_production_clean_5ns.xyz,0-5000ps:D=2.044:step=0.492

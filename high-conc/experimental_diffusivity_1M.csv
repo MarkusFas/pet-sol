@@ -1,0 +1,13 @@
+salt,species,D_exp,bibkey
+CaCl2_1.0M,cation,0.618,wang_tracer-diffusion_1953
+CaCl2_1.0M,anion,1.54,wang_tracer-diffusion_1953
+CaCl2_1.0M,water,1.88,muller__1996
+CsCl1_1.0M,cation,1.869,chakrabarti_cation_1994
+CsCl1_1.0M,anion,1.75,mills_self-diffusion_1957
+CsCl1_1.0M,water,2.45,muller__1996
+NaCl1_1.0M,cation,1.25,wang_tracer-diffusion_1952
+NaCl1_1.0M,anion,1.77,wang_tracer-diffusion_1952-2
+NaCl1_1.0M,water,2.17,muller__1996
+MgCl2_1.0M,water,1.69,muller__1996
+MgCl2_1.0M,cation,0.533,harris_effect_1978
+MgCl2_1.0M,anion,1.377,harris_effect_1978

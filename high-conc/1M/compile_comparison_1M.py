@@ -37,8 +37,8 @@ from activity_coefficients import (
     ION_MOLAR_MASS_G_PER_MOL, load_system_info, solution_density_g_per_mL,
 )
 
-RESULTS = "/home/fasching/PET-SOL/high-conc/1M/results"
-RUNS = "/home/fasching/PET-SOL/high-conc/runs"
+RESULTS = "/home/fasching/PET-SOL/high-conc/1M/resultsnew"
+RUNS = "/home/fasching/PET-SOL/high-conc/1M/runs"  # 1M runs (high-conc/runs is the old, unused matrix)
 OUT = RESULTS
 
 # --- molarity -> molality correction for Gamma (thermodynamic factor) ---
@@ -50,7 +50,7 @@ OUT = RESULTS
 RHO_WATER_G_ML = {
     "pet_sol-s-best_nostress": 0.9893,
     "pet_sol-s-best_nostress_D3_r20": 1.1067,
-    "pet-mad-1.5-s_40nn_nostress": None,
+    "pet-mad-1.5-s_40nn_nostress": 0.9982,   # pure-water NPT density, pet-sol/solvents table (Water, PET-MAD-S)
 }
 
 
@@ -70,10 +70,10 @@ MODEL_LABEL = {
     "pet_sol-s-best_nostress_D3_r20": "solvent + D3",
     "pet-mad-1.5-s_40nn_nostress": "base (PET-MAD)",
 }
-SALTS = ["NaCl1_1.0M", "CaCl2_1.0M", "CsCl1_1.0M"]
-SALT_LABEL = {"NaCl1_1.0M": "NaCl", "CaCl2_1.0M": "CaCl$_2$", "CsCl1_1.0M": "CsCl"}
-CATION = {"NaCl1_1.0M": "Na", "CaCl2_1.0M": "Ca", "CsCl1_1.0M": "Cs"}
-ANION_COUNT = {"NaCl1_1.0M": 1, "CaCl2_1.0M": 2, "CsCl1_1.0M": 1}  # all Cl-
+SALTS = ["NaCl1_1.0M", "CaCl2_1.0M", "CsCl1_1.0M", "MgCl2_1.0M"]
+SALT_LABEL = {"NaCl1_1.0M": "NaCl", "CaCl2_1.0M": "CaCl$_2$", "CsCl1_1.0M": "CsCl", "MgCl2_1.0M": "MgCl$_2$"}
+CATION = {"NaCl1_1.0M": "Na", "CaCl2_1.0M": "Ca", "CsCl1_1.0M": "Cs", "MgCl2_1.0M": "Mg"}
+ANION_COUNT = {"NaCl1_1.0M": 1, "CaCl2_1.0M": 2, "CsCl1_1.0M": 1, "MgCl2_1.0M": 2}  # all Cl-
 SALT_MOLAR_MASS = {
     salt: ION_MOLAR_MASS_G_PER_MOL[CATION[salt]] + n * ION_MOLAR_MASS_G_PER_MOL["Cl"]
     for salt, n in ANION_COUNT.items()
@@ -91,13 +91,14 @@ PITZER_PARAMS = {
     "NaCl1_1.0M": (1, -1, 1, 1, 0.0765, 0.2664, 0.00127),
     "CaCl2_1.0M": (2, -1, 1, 2, 0.3159, 1.614, -0.00034),
     "CsCl1_1.0M": (1, -1, 1, 1, 0.0300, 0.0558, 0.00038),
+    "MgCl2_1.0M": (2, -1, 1, 2, 0.35235, 1.6815, 0.00519),   # Pitzer & Mayorga, J. Phys. Chem. 77, 2300 (1973)
 }
 
 # --- Infinite-dilution self-diffusion coefficients, 25 C, x1e-5 cm^2/s ---
 # Same source as 3M (Robinson & Stokes Table 6.3 / CRC Handbook; water from
 # Mills 1973). Shown as a qualitative anchor only -- see module docstring on
 # why no concentration-matched (~1M) D_exp is given here.
-D0 = {"Na": 1.334, "Ca": 0.792, "Cs": 2.056, "Cl": 2.032, "O": 2.299}
+D0 = {"Na": 1.334, "Ca": 0.792, "Cs": 2.056, "Cl": 2.032, "O": 2.299, "Mg": 0.706}  # Mg: CRC Handbook
 
 # --- Yeh-Hummer finite-size correction for self-diffusion (Yeh & Hummer,
 # J. Phys. Chem. B 108, 15873, 2004) -- identical formula/inputs as 3M; see
@@ -108,10 +109,11 @@ XI_YEH_HUMMER = 2.837297
 K_B = 1.380649e-23  # J/K
 T_SIM_K = 330.0  # K -- confirmed from these 1.0M runs' own lammps-restart.in
                  # (fix ... temp/csvr 330.0 330.0), same as 3M
-VISCOSITY_MPAS = {
-    "pet_sol-s-best_nostress": (0.75, 0.07),
-    "pet_sol-s-best_nostress_D3_r20": (0.68, 0.01),
-    "pet-mad-1.5-s_40nn_nostress": (0.70, 0.05),
+VISCOSITY_MPAS = {   # pure-water viscosity of each model, pet-sol/solvents/cepstral_viscosity.py (2026-11-30;
+                     # was 0.75+-0.07, 0.68+-0.01, 0.70+-0.05 from the hand-tuned notebook)
+    "pet_sol-s-best_nostress": (0.673, 0.042),
+    "pet_sol-s-best_nostress_D3_r20": (0.680, 0.025),
+    "pet-mad-1.5-s_40nn_nostress": (0.698, 0.031),
 }
 
 
@@ -134,6 +136,7 @@ JONES_DOLE_AB = {
     "NaCl1_1.0M": (0.0062, 0.0802),
     "CsCl1_1.0M": (0.0062, -0.0511),
     "CaCl2_1.0M": (0.02, 0.284 + 2 * (-0.005)),
+    "MgCl2_1.0M": (0.02, 0.385 + 2 * (-0.005)),   # B(Mg2+) = 0.385 (Jenkins & Marcus 1995); A as CaCl2 (not independently sourced)
 }
 
 
@@ -175,11 +178,48 @@ def packmol_counts(path):
     return counts
 
 
+def _counts_from_trajectory(rundir, cation):
+    """(n_O, n_cation) from the first frame of the run's production LAMMPS dump (needs an 'element'
+    column) or, failing that, of its cleaned extxyz. All O in these boxes are water O."""
+    for path in (os.path.join(rundir, "prod-correct", "positions_nvt.lammpstrj"),
+                 os.path.join(rundir, "cleaned-trj.xyz")):   # cleaned-trj.xyz is a LAMMPS dump, despite its name
+        if not os.path.exists(path):
+            continue
+        with open(path) as fh:
+            first = next(fh)
+            if first.startswith("ITEM:"):
+                head = [first] + [next(fh) for _ in range(8)]
+                n = int(head[3])
+                iel = head[8].split()[2:].index("element")
+                el = [next(fh).split()[iel] for _ in range(n)]
+            else:                                            # plain/extended xyz
+                n = int(first); next(fh)
+                el = [next(fh).split()[0] for _ in range(n)]
+        return el.count("O"), el.count(cation)
+    return None
+
+
 def molality(salt, model):
     rep0 = glob.glob(os.path.join(RUNS, f"{salt}_{model}_0", "packmol.inp"))
     if not rep0:
-        return None
-    n_water, n_cation, n_anion = packmol_counts(rep0[0])
+        # Runs present only as trajectories (MgCl2 D3 copied back 2026-11-16 with prod-correct/ only;
+        # CaCl2 PET-MAD rep0 without packmol.inp): count O and cations in the first frame instead.
+        counts = _counts_from_trajectory(os.path.join(RUNS, f"{salt}_{model}_0"), CATION[salt])
+        if counts is None or counts[0] == 0:
+            return None
+        return counts[1] / (counts[0] * M_WATER / 1000.0)
+    counts = packmol_counts(rep0[0])
+    if len(counts) == 3:
+        n_water, n_cation, n_anion = counts
+    else:
+        # Hydrated-complex setups (e.g. MgCl2 2026-11: Mg(H2O)6 + Cl packed first, then free water) list
+        # only [n_free_water, 1] in packmol.inp; count atoms in the packed box instead.
+        xyz = os.path.join(os.path.dirname(rep0[0]), "solvated.xyz")
+        if not os.path.exists(xyz):
+            return None
+        with open(xyz) as fh:
+            el = [ln.split()[0] for ln in fh.readlines()[2:] if ln.strip()]
+        n_water, n_cation = el.count("O"), el.count(CATION[salt])
     n_salt = n_cation
     kg_water = n_water * M_WATER / 1000.0
     return n_salt / kg_water
@@ -193,6 +233,12 @@ def read_csv_row(path):
 
 
 def main():
+    import argparse
+    global RESULTS, OUT
+    ap = argparse.ArgumentParser(description="Compile 1M Gamma / D vs. experiment")
+    ap.add_argument("--results", default=RESULTS, help=f"1M results dir (default {RESULTS})")
+    a = ap.parse_args()
+    RESULTS = OUT = str(Path(a.results).resolve())
     activity_rows = []
     c_sim_by_group = {}
     volume_by_group = {}
@@ -255,8 +301,15 @@ def main():
                 d0 = D0.get(symbol)
                 dc = r["D_cepstral_combined"]
                 dc_err = r["D_cepstral_combined_err"]
-                dm = r["D_msd_combined"]
-                dm_err = r["D_msd_combined_err"]
+                # Pooled-replica MSD (fit window from diffusivity.py, error = SEM over
+                # replicas) is preferred; fall back to the legacy inverse-variance
+                # combination only for result files written before it existed.
+                if r.get("D_msd_pooled") not in ("", None):
+                    dm, dm_err = r["D_msd_pooled"], r.get("D_msd_pooled_sem")
+                else:
+                    dm, dm_err = r["D_msd_combined"], r["D_msd_combined_err"]
+                dm_legacy = r["D_msd_combined"]
+                dm_legacy_val = float(dm_legacy) * 1e5 if dm_legacy not in ("", None) else None
                 dc_val = float(dc) * 1e5 if dc not in ("", None) else None
                 dc_err_val = float(dc_err) * 1e5 if dc_err not in ("", None) else None
                 dm_val = float(dm) * 1e5 if dm not in ("", None) else None
@@ -276,6 +329,8 @@ def main():
                     "D_cepstral_err": dc_err_val,
                     "D_msd": dm_val,
                     "D_msd_err": dm_err_val,
+                    "D_msd_ivw_legacy": dm_legacy_val,
+                    "msd_fit_window_ps": r.get("msd_fit_window_ps"),
                     "D0_exp": d0,
                     "n_replicas_cepstral": r["n_replicas_used_cepstral"],
                     "L_box_A": volume_A3 ** (1.0 / 3.0) if volume_A3 is not None else None,

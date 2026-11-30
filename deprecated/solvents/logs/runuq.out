@@ -1,0 +1,685 @@
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/1,3-dioxolan-2-one_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/1,3-dioxolan-2-one_bulk/ done
+4 minutes and 43 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+  2600 frames evaluated (MD step 5298000)
+  2800 frames evaluated (MD step 5698000)
+  3000 frames evaluated (MD step 6098000)
+evaluated 3096 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/acetic-acid_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/acetic-acid_bulk/ done
+10 minutes and 27 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+  2600 frames evaluated (MD step 5298000)
+  2800 frames evaluated (MD step 5698000)
+  3000 frames evaluated (MD step 6098000)
+  3200 frames evaluated (MD step 6498000)
+  3400 frames evaluated (MD step 6898000)
+  3600 frames evaluated (MD step 7298000)
+  3800 frames evaluated (MD step 7698000)
+  4000 frames evaluated (MD step 8098000)
+  4200 frames evaluated (MD step 8498000)
+  4400 frames evaluated (MD step 8898000)
+  4600 frames evaluated (MD step 9298000)
+  4800 frames evaluated (MD step 9698000)
+  5000 frames evaluated (MD step 10098000)
+  5200 frames evaluated (MD step 10498000)
+  5400 frames evaluated (MD step 10898000)
+  5600 frames evaluated (MD step 11298000)
+  5800 frames evaluated (MD step 11698000)
+  6000 frames evaluated (MD step 12098000)
+  6200 frames evaluated (MD step 12498000)
+  6400 frames evaluated (MD step 12898000)
+  6600 frames evaluated (MD step 13298000)
+  6800 frames evaluated (MD step 13698000)
+  7000 frames evaluated (MD step 14098000)
+evaluated 7001 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/benzene_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/benzene_bulk/ done
+22 minutes and 59 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+  2600 frames evaluated (MD step 5298000)
+  2800 frames evaluated (MD step 5698000)
+  3000 frames evaluated (MD step 6098000)
+  3200 frames evaluated (MD step 6498000)
+  3400 frames evaluated (MD step 6898000)
+  3600 frames evaluated (MD step 7298000)
+  3800 frames evaluated (MD step 7698000)
+  4000 frames evaluated (MD step 8098000)
+evaluated 4001 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/chloroform_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/chloroform_bulk/ done
+28 minutes and 48 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethanol_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethanol_bulk/ done
+34 minutes and 11 seconds elapsed.
+  200 frames evaluated (MD step 398000)
+  400 frames evaluated (MD step 798000)
+  600 frames evaluated (MD step 1198000)
+  800 frames evaluated (MD step 1598000)
+  1000 frames evaluated (MD step 1998000)
+  1200 frames evaluated (MD step 2398000)
+  1400 frames evaluated (MD step 2798000)
+  1600 frames evaluated (MD step 3198000)
+  1800 frames evaluated (MD step 3598000)
+  2000 frames evaluated (MD step 3998000)
+  2200 frames evaluated (MD step 4398000)
+  2400 frames evaluated (MD step 4798000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethoxyethane_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethoxyethane_bulk/ done
+38 minutes and 55 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethyl-methyl-carbonate_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethyl-methyl-carbonate_bulk/ done
+43 minutes and 35 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/hexane_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/hexane_bulk/ done
+48 minutes and 43 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/methanol_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/methanol_bulk/ done
+53 minutes and 50 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/methylsulfinylmethane_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/methylsulfinylmethane_bulk/ done
+58 minutes and 26 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+  2600 frames evaluated (MD step 5298000)
+  2800 frames evaluated (MD step 5698000)
+  3000 frames evaluated (MD step 6098000)
+evaluated 3001 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/N,N-dimethylformamide_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/N,N-dimethylformamide_bulk/ done
+64 minutes and 44 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxidane_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxidane_bulk/ done
+70 minutes and 14 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+evaluated 2001 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxidane_nond3_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxidane_nond3_bulk/ done
+73 minutes and 23 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+  2600 frames evaluated (MD step 5298000)
+  2800 frames evaluated (MD step 5698000)
+  3000 frames evaluated (MD step 6098000)
+  3200 frames evaluated (MD step 6498000)
+  3400 frames evaluated (MD step 6898000)
+evaluated 3501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxolane_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxolane_bulk/ done
+80 minutes and 46 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/propan-2-ol_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/propan-2-ol_bulk/ done
+86 minutes and 10 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+  2600 frames evaluated (MD step 5298000)
+  2800 frames evaluated (MD step 5698000)
+  3000 frames evaluated (MD step 6098000)
+evaluated 3001 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/tetrachloromethane_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/tetrachloromethane_bulk/ done
+90 minutes and 19 seconds elapsed.
+  200 frames evaluated (MD step 498000)
+  400 frames evaluated (MD step 898000)
+  600 frames evaluated (MD step 1298000)
+  800 frames evaluated (MD step 1698000)
+  1000 frames evaluated (MD step 2098000)
+  1200 frames evaluated (MD step 2498000)
+  1400 frames evaluated (MD step 2898000)
+  1600 frames evaluated (MD step 3298000)
+  1800 frames evaluated (MD step 3698000)
+  2000 frames evaluated (MD step 4098000)
+  2200 frames evaluated (MD step 4498000)
+  2400 frames evaluated (MD step 4898000)
+  2600 frames evaluated (MD step 5298000)
+  2800 frames evaluated (MD step 5698000)
+  3000 frames evaluated (MD step 6098000)
+  3200 frames evaluated (MD step 6498000)
+  3400 frames evaluated (MD step 6898000)
+  3600 frames evaluated (MD step 7298000)
+  3800 frames evaluated (MD step 7698000)
+  4000 frames evaluated (MD step 8098000)
+evaluated 4001 frames -> /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/toluene_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-SOL-S-D3/toluene_bulk/ done
+97 minutes and 46 seconds elapsed.
+  200 frames evaluated (MD step 398000)
+  400 frames evaluated (MD step 798000)
+  600 frames evaluated (MD step 1198000)
+  800 frames evaluated (MD step 1598000)
+  1000 frames evaluated (MD step 1998000)
+  1200 frames evaluated (MD step 2398000)
+  1400 frames evaluated (MD step 2798000)
+  1600 frames evaluated (MD step 3198000)
+  1800 frames evaluated (MD step 3598000)
+  2000 frames evaluated (MD step 3998000)
+  2200 frames evaluated (MD step 4398000)
+  2400 frames evaluated (MD step 4798000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-MAD-D3/acetic-acid-pet-mad-d3_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-MAD-D3/acetic-acid-pet-mad-d3_bulk/ done
+102 minutes and 25 seconds elapsed.
+  200 frames evaluated (MD step 398000)
+  400 frames evaluated (MD step 798000)
+  600 frames evaluated (MD step 1198000)
+  800 frames evaluated (MD step 1598000)
+  1000 frames evaluated (MD step 1998000)
+  1200 frames evaluated (MD step 2398000)
+  1400 frames evaluated (MD step 2798000)
+  1600 frames evaluated (MD step 3198000)
+  1800 frames evaluated (MD step 3598000)
+  2000 frames evaluated (MD step 3998000)
+  2200 frames evaluated (MD step 4398000)
+  2400 frames evaluated (MD step 4798000)
+  2600 frames evaluated (MD step 5198000)
+  2800 frames evaluated (MD step 5598000)
+  3000 frames evaluated (MD step 5998000)
+  3200 frames evaluated (MD step 6398000)
+  3400 frames evaluated (MD step 6798000)
+  3600 frames evaluated (MD step 7198000)
+  3800 frames evaluated (MD step 7598000)
+  4000 frames evaluated (MD step 7998000)
+  4200 frames evaluated (MD step 8398000)
+  4400 frames evaluated (MD step 8798000)
+  4600 frames evaluated (MD step 9198000)
+  4800 frames evaluated (MD step 9598000)
+  5000 frames evaluated (MD step 9998000)
+  5200 frames evaluated (MD step 10398000)
+  5400 frames evaluated (MD step 10798000)
+  5600 frames evaluated (MD step 11198000)
+  5800 frames evaluated (MD step 11598000)
+  6000 frames evaluated (MD step 11998000)
+  6200 frames evaluated (MD step 12398000)
+  6400 frames evaluated (MD step 12798000)
+  6600 frames evaluated (MD step 13198000)
+  6800 frames evaluated (MD step 13598000)
+  7000 frames evaluated (MD step 13998000)
+evaluated 7001 frames -> /home/fasching/PET-SOL/solvents/PET-MAD-D3/benzene-pet-mad-d3_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-MAD-D3/benzene-pet-mad-d3_bulk/ done
+114 minutes and 58 seconds elapsed.
+  200 frames evaluated (MD step 398000)
+  400 frames evaluated (MD step 798000)
+  600 frames evaluated (MD step 1198000)
+  800 frames evaluated (MD step 1598000)
+  1000 frames evaluated (MD step 1998000)
+  1200 frames evaluated (MD step 2398000)
+  1400 frames evaluated (MD step 2798000)
+  1600 frames evaluated (MD step 3198000)
+  1800 frames evaluated (MD step 3598000)
+  2000 frames evaluated (MD step 3998000)
+  2200 frames evaluated (MD step 4398000)
+  2400 frames evaluated (MD step 4798000)
+  2600 frames evaluated (MD step 5198000)
+  2800 frames evaluated (MD step 5598000)
+  3000 frames evaluated (MD step 5998000)
+  3200 frames evaluated (MD step 6398000)
+  3400 frames evaluated (MD step 6798000)
+  3600 frames evaluated (MD step 7198000)
+  3800 frames evaluated (MD step 7598000)
+  4000 frames evaluated (MD step 7998000)
+  4200 frames evaluated (MD step 8398000)
+  4400 frames evaluated (MD step 8798000)
+  4600 frames evaluated (MD step 9198000)
+  4800 frames evaluated (MD step 9598000)
+  5000 frames evaluated (MD step 9998000)
+  5200 frames evaluated (MD step 10398000)
+  5400 frames evaluated (MD step 10798000)
+  5600 frames evaluated (MD step 11198000)
+  5800 frames evaluated (MD step 11598000)
+  6000 frames evaluated (MD step 11998000)
+  6200 frames evaluated (MD step 12398000)
+  6400 frames evaluated (MD step 12798000)
+  6600 frames evaluated (MD step 13198000)
+  6800 frames evaluated (MD step 13598000)
+  7000 frames evaluated (MD step 13998000)
+evaluated 7001 frames -> /home/fasching/PET-SOL/solvents/PET-MAD-D3/chloroform-pet-mad-d3_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-MAD-D3/chloroform-pet-mad-d3_bulk/ done
+125 minutes and 4 seconds elapsed.
+  200 frames evaluated (MD step 398000)
+  400 frames evaluated (MD step 798000)
+  600 frames evaluated (MD step 1198000)
+  800 frames evaluated (MD step 1598000)
+  1000 frames evaluated (MD step 1998000)
+  1200 frames evaluated (MD step 2398000)
+  1400 frames evaluated (MD step 2798000)
+  1600 frames evaluated (MD step 3198000)
+  1800 frames evaluated (MD step 3598000)
+  2000 frames evaluated (MD step 3998000)
+  2200 frames evaluated (MD step 4398000)
+  2400 frames evaluated (MD step 4798000)
+evaluated 2501 frames -> /home/fasching/PET-SOL/solvents/PET-MAD-D3/oxidane-pet-mad-d3_bulk/npt_energies_llpr.npz
+/home/fasching/PET-SOL/solvents/PET-MAD-D3/oxidane-pet-mad-d3_bulk/ done
+130 minutes and 33 seconds elapsed.
+=== 1,3-dioxolan-2-one_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/1,3-dioxolan-2-one_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=202.9)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 1.32652 +/- 0.00137 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.32652 +/- 0.03182 g/cm^3
+rho Eq. 24 + 2nd ord : 1.32942 +/- 0.03142 g/cm^3
+rho Eq. 22 (exact)   : 1.32779 +/- 0.02202 g/cm^3
+beta*std(h) median   : 5.21, max 11.3 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00247, min 0.000507 (Eq. 22)
+std(E_ref - E_llpr)  : 0.309 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/1,3-dioxolan-2-one_bulk/density_reweight.npz
+=== acetic-acid_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/acetic-acid_bulk/npt_energies_llpr.npz (3096 frames)
+frames               : 3096 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 850 ps elapsed (PyMBAR near-optimal 820.0 ps, N_eff=257.9)
+retained             : 2245.0 ps, 2246 frames
+<rho> baseline       : 1.05510 +/- 0.00143 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.05509 +/- 0.03809 g/cm^3
+rho Eq. 24 + 2nd ord : 1.04652 +/- 0.03925 g/cm^3
+rho Eq. 22 (exact)   : 1.05418 +/- 0.02393 g/cm^3
+beta*std(h) median   : 5.35, max 13.1 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00144, min 0.000446 (Eq. 22)
+std(E_ref - E_llpr)  : 0.3715 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/acetic-acid_bulk/density_reweight.npz
+=== benzene_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/benzene_bulk/npt_energies_llpr.npz (7001 frames)
+frames               : 7001 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 100.0 ps, N_eff=105.6)
+retained             : 6500.0 ps, 6501 frames
+<rho> baseline       : 0.89953 +/- 0.00171 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.89953 +/- 0.03784 g/cm^3
+rho Eq. 24 + 2nd ord : 0.90835 +/- 0.04066 g/cm^3
+rho Eq. 22 (exact)   : 0.89972 +/- 0.02180 g/cm^3
+beta*std(h) median   : 6.04, max 16.2 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.000543, min 0.000154 (Eq. 22)
+std(E_ref - E_llpr)  : 0.4535 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/benzene_bulk/density_reweight.npz
+=== chloroform_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/chloroform_bulk/npt_energies_llpr.npz (4001 frames)
+frames               : 4001 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 2500 ps elapsed (PyMBAR near-optimal 2470.0 ps, N_eff=78.9)
+retained             : 1500.0 ps, 1501 frames
+<rho> baseline       : 1.37727 +/- 0.00200 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.37727 +/- 0.05244 g/cm^3
+rho Eq. 24 + 2nd ord : 1.37124 +/- 0.05500 g/cm^3
+rho Eq. 22 (exact)   : 1.37532 +/- 0.03278 g/cm^3
+beta*std(h) median   : 3.98, max 6.52 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00391, min 0.00072 (Eq. 22)
+std(E_ref - E_llpr)  : 0.5688 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/chloroform_bulk/density_reweight.npz
+=== ethanol_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethanol_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=471.6)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 0.81799 +/- 0.00076 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.81799 +/- 0.04272 g/cm^3
+rho Eq. 24 + 2nd ord : 0.79621 +/- 0.05441 g/cm^3
+rho Eq. 22 (exact)   : 0.81851 +/- 0.02221 g/cm^3
+beta*std(h) median   : 5.88, max 14.4 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00157, min 0.0005 (Eq. 22)
+std(E_ref - E_llpr)  : 0.3491 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethanol_bulk/density_reweight.npz
+=== ethoxyethane_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethoxyethane_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=205.9)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 0.72040 +/- 0.00111 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.72040 +/- 0.07167 g/cm^3
+rho Eq. 24 + 2nd ord : 0.69249 +/- 0.08056 g/cm^3
+rho Eq. 22 (exact)   : 0.71351 +/- 0.04134 g/cm^3
+beta*std(h) median   : 6.98, max 16.3 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.000892, min 0.0005 (Eq. 22)
+std(E_ref - E_llpr)  : 0.4745 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethoxyethane_bulk/density_reweight.npz
+=== ethyl-methyl-carbonate_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethyl-methyl-carbonate_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=263.5)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 1.00832 +/- 0.00141 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.00832 +/- 0.04772 g/cm^3
+rho Eq. 24 + 2nd ord : 1.00244 +/- 0.05033 g/cm^3
+rho Eq. 22 (exact)   : 1.00606 +/- 0.02748 g/cm^3
+beta*std(h) median   : 5.68, max 12.9 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00206, min 0.000502 (Eq. 22)
+std(E_ref - E_llpr)  : 0.3906 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/ethyl-methyl-carbonate_bulk/density_reweight.npz
+=== hexane_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/hexane_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=509.1)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 0.67278 +/- 0.00093 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.67278 +/- 0.04513 g/cm^3
+rho Eq. 24 + 2nd ord : 0.66496 +/- 0.04625 g/cm^3
+rho Eq. 22 (exact)   : 0.67044 +/- 0.02489 g/cm^3
+beta*std(h) median   : 6.54, max 16.5 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00118, min 0.0005 (Eq. 22)
+std(E_ref - E_llpr)  : 0.4193 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/hexane_bulk/density_reweight.npz
+=== methanol_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/methanol_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=493.1)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 0.83010 +/- 0.00084 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.83010 +/- 0.04598 g/cm^3
+rho Eq. 24 + 2nd ord : 0.83181 +/- 0.04602 g/cm^3
+rho Eq. 22 (exact)   : 0.82772 +/- 0.03029 g/cm^3
+beta*std(h) median   : 4.81, max 10.3 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00164, min 0.000503 (Eq. 22)
+std(E_ref - E_llpr)  : 0.3356 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/methanol_bulk/density_reweight.npz
+=== methylsulfinylmethane_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/methylsulfinylmethane_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 20.0 ps, N_eff=421.9)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 1.10199 +/- 0.00071 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.10199 +/- 0.03662 g/cm^3
+rho Eq. 24 + 2nd ord : 1.10842 +/- 0.03731 g/cm^3
+rho Eq. 22 (exact)   : 1.10321 +/- 0.01846 g/cm^3
+beta*std(h) median   : 7.11, max 17.8 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00118, min 0.0005 (Eq. 22)
+std(E_ref - E_llpr)  : 0.3912 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/methylsulfinylmethane_bulk/density_reweight.npz
+=== N,N-dimethylformamide_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/N,N-dimethylformamide_bulk/npt_energies_llpr.npz (3001 frames)
+frames               : 3001 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=199.7)
+retained             : 2500.0 ps, 2501 frames
+<rho> baseline       : 0.96276 +/- 0.00119 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.96276 +/- 0.03410 g/cm^3
+rho Eq. 24 + 2nd ord : 0.94992 +/- 0.03574 g/cm^3
+rho Eq. 22 (exact)   : 0.95887 +/- 0.02062 g/cm^3
+beta*std(h) median   : 5.78, max 13.9 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00149, min 0.000401 (Eq. 22)
+std(E_ref - E_llpr)  : 0.3462 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/N,N-dimethylformamide_bulk/density_reweight.npz
+=== oxidane_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxidane_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=1373.4)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 1.10670 +/- 0.00036 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.10670 +/- 0.03648 g/cm^3
+rho Eq. 24 + 2nd ord : 1.10199 +/- 0.03846 g/cm^3
+rho Eq. 22 (exact)   : 1.10643 +/- 0.02306 g/cm^3
+beta*std(h) median   : 4.25, max 8.86 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00333, min 0.000523 (Eq. 22)
+std(E_ref - E_llpr)  : 0.2067 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxidane_bulk/density_reweight.npz
+=== oxidane_nond3_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxidane_nond3_bulk/npt_energies_llpr.npz (2001 frames)
+frames               : 2001 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=858.0)
+retained             : 1500.0 ps, 1501 frames
+<rho> baseline       : 0.98922 +/- 0.00051 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.98922 +/- 0.03796 g/cm^3
+rho Eq. 24 + 2nd ord : 0.99338 +/- 0.03825 g/cm^3
+rho Eq. 22 (exact)   : 0.99100 +/- 0.02222 g/cm^3
+beta*std(h) median   : 4.37, max 8.9 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.0031, min 0.000677 (Eq. 22)
+std(E_ref - E_llpr)  : 0.02189 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxidane_nond3_bulk/density_reweight.npz
+=== oxolane_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxolane_bulk/npt_energies_llpr.npz (3501 frames)
+frames               : 3501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 1250 ps elapsed (PyMBAR near-optimal 1250.0 ps, N_eff=146.7)
+retained             : 2250.0 ps, 2251 frames
+<rho> baseline       : 0.88168 +/- 0.00114 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.88168 +/- 0.05640 g/cm^3
+rho Eq. 24 + 2nd ord : 0.86369 +/- 0.06276 g/cm^3
+rho Eq. 22 (exact)   : 0.88143 +/- 0.02769 g/cm^3
+beta*std(h) median   : 6.34, max 14.9 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.0013, min 0.000445 (Eq. 22)
+std(E_ref - E_llpr)  : 0.4319 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/oxolane_bulk/density_reweight.npz
+=== propan-2-ol_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/propan-2-ol_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=284.9)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 0.80838 +/- 0.00112 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.80838 +/- 0.04492 g/cm^3
+rho Eq. 24 + 2nd ord : 0.81466 +/- 0.04459 g/cm^3
+rho Eq. 22 (exact)   : 0.81247 +/- 0.02275 g/cm^3
+beta*std(h) median   : 6.61, max 17 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00117, min 0.000501 (Eq. 22)
+std(E_ref - E_llpr)  : 0.3841 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/propan-2-ol_bulk/density_reweight.npz
+=== tetrachloromethane_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/tetrachloromethane_bulk/npt_energies_llpr.npz (3001 frames)
+frames               : 3001 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 430.0 ps, N_eff=49.5)
+retained             : 2500.0 ps, 2501 frames
+<rho> baseline       : 1.45122 +/- 0.00288 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.45122 +/- 0.09521 g/cm^3
+rho Eq. 24 + 2nd ord : 1.43156 +/- 0.10153 g/cm^3
+rho Eq. 22 (exact)   : 1.44659 +/- 0.05953 g/cm^3
+beta*std(h) median   : 4.33, max 10 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.0015, min 0.000403 (Eq. 22)
+std(E_ref - E_llpr)  : 0.7298 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/tetrachloromethane_bulk/density_reweight.npz
+=== toluene_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/toluene_bulk/npt_energies_llpr.npz (4001 frames)
+frames               : 4001 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=176.1)
+retained             : 3500.0 ps, 3501 frames
+<rho> baseline       : 0.88492 +/- 0.00115 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.88492 +/- 0.03884 g/cm^3
+rho Eq. 24 + 2nd ord : 0.90318 +/- 0.04697 g/cm^3
+rho Eq. 22 (exact)   : 0.87655 +/- 0.03035 g/cm^3
+beta*std(h) median   : 6.52, max 17.6 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.000485, min 0.000286 (Eq. 22)
+std(E_ref - E_llpr)  : 0.4509 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-SOL-S-D3/toluene_bulk/density_reweight.npz
+=== acetic-acid-pet-mad-d3_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-MAD-D3/acetic-acid-pet-mad-d3_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=341.5)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 1.05647 +/- 0.00115 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.05647 +/- 0.06533 g/cm^3
+rho Eq. 24 + 2nd ord : 1.05107 +/- 0.06941 g/cm^3
+rho Eq. 22 (exact)   : 1.05422 +/- 0.02656 g/cm^3
+beta*std(h) median   : 6.81, max 14.4 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00138, min 0.0005 (Eq. 22)
+std(E_ref - E_llpr)  : 0.3805 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-MAD-D3/acetic-acid-pet-mad-d3_bulk/density_reweight.npz
+=== benzene-pet-mad-d3_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-MAD-D3/benzene-pet-mad-d3_bulk/npt_energies_llpr.npz (7001 frames)
+frames               : 7001 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 4950 ps elapsed (PyMBAR near-optimal 4950.0 ps, N_eff=107.5)
+retained             : 2050.0 ps, 2051 frames
+<rho> baseline       : 0.89244 +/- 0.00130 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 0.89244 +/- 0.05104 g/cm^3
+rho Eq. 24 + 2nd ord : 0.86828 +/- 0.05977 g/cm^3
+rho Eq. 22 (exact)   : 0.89250 +/- 0.02230 g/cm^3
+beta*std(h) median   : 7.36, max 17.3 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00106, min 0.000488 (Eq. 22)
+std(E_ref - E_llpr)  : 0.4389 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-MAD-D3/benzene-pet-mad-d3_bulk/density_reweight.npz
+=== chloroform-pet-mad-d3_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-MAD-D3/chloroform-pet-mad-d3_bulk/npt_energies_llpr.npz (7001 frames)
+frames               : 7001 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=81.6)
+retained             : 6500.0 ps, 6501 frames
+<rho> baseline       : 1.35307 +/- 0.00275 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.35307 +/- 0.14067 g/cm^3
+rho Eq. 24 + 2nd ord : 1.33354 +/- 0.13677 g/cm^3
+rho Eq. 22 (exact)   : 1.35894 +/- 0.05808 g/cm^3
+beta*std(h) median   : 8.21, max 16.1 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.000356, min 0.000154 (Eq. 22)
+std(E_ref - E_llpr)  : 0.7129 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-MAD-D3/chloroform-pet-mad-d3_bulk/density_reweight.npz
+=== oxidane-pet-mad-d3_bulk ===
+loaded cached energies from /home/fasching/PET-SOL/solvents/PET-MAD-D3/oxidane-pet-mad-d3_bulk/npt_energies_llpr.npz (2501 frames)
+frames               : 2501 (stride 20, 0 duplicate step(s) removed)
+equilibration cutoff : 500 ps elapsed (PyMBAR near-optimal 0.0 ps, N_eff=1185.6)
+retained             : 2000.0 ps, 2001 frames
+<rho> baseline       : 1.11242 +/- 0.00033 g/cm^3 (block SEM, 10 blocks)
+rho Eq. 24 (linear)  : 1.11242 +/- 0.04688 g/cm^3
+rho Eq. 24 + 2nd ord : 1.10983 +/- 0.04661 g/cm^3
+rho Eq. 22 (exact)   : 1.11364 +/- 0.02597 g/cm^3
+beta*std(h) median   : 5.25, max 9.82 (Eq. 24 validity, want < ~1)
+ESS fraction median  : 0.00147, min 0.000506 (Eq. 22)
+std(E_ref - E_llpr)  : 0.2258 eV (D3 + base-model mismatch; cancels with --h-mode deviation)
+results written to   : /home/fasching/PET-SOL/solvents/PET-MAD-D3/oxidane-pet-mad-d3_bulk/density_reweight.npz

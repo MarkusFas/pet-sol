@@ -25,7 +25,7 @@ AMU_TO_G = 1.66053906660e-24
 A3_TO_ML = 1e-24
 ION_MOLAR_MASS_G_PER_MOL = {
     "H": 1.008, "O": 15.999, "Na": 22.990, "Cl": 35.453,
-    "Ca": 40.078, "Cs": 132.905, "S": 32.06,
+    "Ca": 40.078, "Cs": 132.905, "S": 32.06, "Mg": 24.305,
 }
 
 
@@ -173,42 +173,32 @@ def compute_kbi_nm3(r_A, g, n_ref, box_volume_A3, delta, weight_type, errors="wa
         return (None, None) if return_integrator else None
 
 
-def dlngamma_dlnc(G_pp, G_nn, G_pn, G_pO, G_nO, xc, xa, rho_salt_nm3):
-    """The Duignan et al. mean-ion-convention KB activity-derivative
-    formula, generalized from 1:1 (xc=xa=0.5) to real ion-count mole
-    fractions. All G's in nm^3/molecule, rho_salt in molecules/nm^3.
+def dlngamma_dlnc(G_pp, G_nn, G_pn, G_pO, G_nO, xc, xa, rho_ion_nm3):
+    """Kirkwood-Buff activity derivative of a binary salt, ions treated as one
+    indistinguishable component c (Kusalik & Patey 1987; Weerasinghe & Smith
+    2003; Duignan, Zhang, Pagotto & Gould, arXiv:2310.12535, Sec. 5.4):
 
-    The xc=xa=0.5 (1:1) case is verified directly against Duignan, Zhang,
-    Pagotto & Gould, arXiv:2310.12535 (checked against the actual paper
-    text, all versions): their eq. 1-3 are exactly
-    d ln gamma/d ln c = 1/(1 + rho*(G_cc - G_co)),
-    G_cc = (1/4)(G_++ + G_-- + 2 G_+-), G_co = (1/2)(G_+O + G_-O) -- which
-    is exactly what this function returns when xc=xa=0.5.
+        Gamma = 1 + d ln gamma_+-/d ln c = 1 / (1 + rho_c (G_cc - G_co)),
+        G_cc = xc^2 G_++ + xa^2 G_-- + 2 xc xa G_+-,  G_co = xc G_+O + xa G_-O,
 
-    CAVEAT (2:1 electrolytes, e.g. CaCl2, xc=1/3, xa=2/3): a previous
-    version of this docstring claimed this case was "verified against the
-    paper's eqs. S13-S15" -- that citation was checked in this session
-    against the actual paper (full text, including its Supplementary
-    Information) and is WRONG: arXiv:2310.12535 only treats 1:1
-    electrolytes (LiCl, KCl, LiBr) and contains no divalent/CaCl2/MgCl2
-    content or S13-S15 equations at all. The xc/xa mole-fraction-weighted
-    G_cc/G_co below for CaCl2 is instead the standard stoichiometric
-    generalization (weights (nu_c/nu)^2, (nu_a/nu)^2, 2(nu_c/nu)(nu_a/nu)
-    with nu_c=1, nu_a=2, nu=3 for CaCl2) -- it is the UNIQUE such weighting
-    that reduces exactly to the paper's real 1:1 formula above when
-    nu_c=nu_a=1, so it is plausible, but it has NOT been independently
-    verified against a primary source that actually treats a 2:1
-    electrolyte. Treat CaCl2 results from this function with that caveat;
-    if the CaCl2 vs. experiment gap ever needs to be pinned on (or ruled
-    out as) a formula error, re-derive this from a primary multicomponent
-    KBI source for asymmetric electrolytes rather than trusting this
-    comment. (Separately, the final combining step has no factor of 2 --
-    an earlier version of this script had an extra 2.0* here not present
-    in the source formula; removed.)
+    with xc, xa the ION fractions (1/2, 1/2 for 1:1; 1/3, 2/3 for 2:1) and
+    rho_c = rho_+ + rho_- the TOTAL ION number density (Duignan et al.: "rho
+    is the ion density"). Derivation: the ion-number fluctuation
+    <dN_c^2>/V = rho_c + rho_c^2 G_cc with N_c = N_+ + N_- gives exactly this
+    G_cc; the conjugate potential is mu_c = mu_salt/nu = kT ln(m gamma_+-) +
+    const, so the binary KB relation d(beta mu_c)/d ln rho_c =
+    1/(1 + rho_c (G_cc - G_co)) is Gamma itself. All G's in nm^3/molecule,
+    rho_ion in ions/nm^3.
+
+    FIX 2026-11-16: earlier versions passed the SALT (cation) density instead
+    of rho_+ + rho_-, i.e. a correction term too small by nu = 2 (1:1) or
+    3 (2:1). That pulled Gamma towards 1 and caused most of the apparent
+    25-29 % CaCl2/MgCl2 underestimate. Backups of the pre-fix scripts:
+    1M/rerun-MgCl2-2026-11-16/pre-rhofix/.
     """
     G_cc = xc**2 * G_pp + xa**2 * G_nn + 2 * xc * xa * G_pn
     G_co = xc * G_pO + xa * G_nO
-    return 1.0 / (1.0 + rho_salt_nm3 * (G_cc - G_co))
+    return 1.0 / (1.0 + rho_ion_nm3 * (G_cc - G_co))
 
 
 # ── diagnostic plotting (ported from the naive KBI script, plus a
@@ -380,6 +370,43 @@ def plot_kbi_diagnostic(r_A, g, R_values_A, G_naive, plateau, plateau_std, plate
     plt.close(fig)
 
 
+def save_kbi_data(out_dir, fname, r_A, g, f_norm, R_eval, G_naive, plateau, plateau_std, prange,
+                  G_corrected_by_weight, conv_series_by_weight, block_traces):
+    """Everything plot_kbi_diagnostic shows, as data files next to kbi_<pair>.png:
+      kbi_<pair>_gnorm.csv        r, g (as loaded), f_norm * g (what the KBIs use)
+      kbi_<pair>_running.csv      R, naive running integral G(R) (A^3)
+      kbi_<pair>_convergence.csv  weight_type, r_cutoff, 1/r_cutoff, G(r_cutoff) (A^3)
+      kbi_<pair>_values.csv       f_norm, naive plateau (+std, window), per weight_type the
+                                  corrected G and the linear 1/r_cutoff fit (slope, intercept)
+      kbi_<pair>_blocks.npz       per-block naive running integrals (labels, R, G)"""
+    g_raw = g / f_norm if f_norm else g
+    np.savetxt(out_dir / f"kbi_{fname}_gnorm.csv", np.column_stack([r_A, g_raw, g]),
+               delimiter=",", header="r_A,g_loaded,g_normalized", comments="")
+    np.savetxt(out_dir / f"kbi_{fname}_running.csv", np.column_stack([R_eval, G_naive]),
+               delimiter=",", header="R_A,G_naive_A3", comments="")
+    values = {"pair": fname, "f_norm": f_norm, "plateau_A3": plateau, "plateau_std_A3": plateau_std,
+              "plateau_R_lo_A": prange[0], "plateau_R_hi_A": prange[1]}
+    with open(out_dir / f"kbi_{fname}_convergence.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["weight_type", "r_cutoff_A", "inv_r_cutoff", "G_A3"])
+        for wt, (r_cut, G_vals) in conv_series_by_weight.items():
+            for rc, Gv in zip(r_cut, G_vals):
+                w.writerow([wt, rc, 1.0 / rc, Gv])
+            valid = ~np.isnan(G_vals)
+            slope, icpt = (np.polyfit(1.0 / r_cut[valid], G_vals[valid], 1) if valid.sum() >= 2
+                           else (np.nan, np.nan))
+            values[f"G_{wt}_A3"] = G_corrected_by_weight.get(wt)
+            values[f"extrap_{wt}_slope"] = slope
+            values[f"extrap_{wt}_intercept_A3"] = icpt
+    with open(out_dir / f"kbi_{fname}_values.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(values.keys()))
+        w.writeheader()
+        w.writerow(values)
+    if block_traces:
+        np.savez(out_dir / f"kbi_{fname}_blocks.npz", labels=np.array([b[0] for b in block_traces]),
+                 R_A=np.array([b[1] for b in block_traces]), G_naive_A3=np.array([b[2] for b in block_traces]))
+
+
 def process_group(model_dir: str, model_label: str, salt_dir_name: str,
                    results_root: Path, weight_types: list, out_root: Path,
                    normalize_tail: bool = True, norm_tail_frac: float = 0.3):
@@ -408,7 +435,7 @@ def process_group(model_dir: str, model_label: str, salt_dir_name: str,
 
     xc = N_cation / (N_cation + N_anion)
     xa = N_anion / (N_cation + N_anion)
-    rho_salt_nm3 = N_cation / (V_A3 * A3_TO_NM3)
+    rho_ion_nm3 = (N_cation + N_anion) / (V_A3 * A3_TO_NM3)  # TOTAL ion density rho_+ + rho_- (see dlngamma_dlnc)
     c_molar = N_cation / (N_A * V_A3 * A3_TO_NM3 * 1e-24)  # nm^3 -> L
 
     pair_names = {
@@ -523,6 +550,8 @@ def process_group(model_dir: str, model_label: str, salt_dir_name: str,
             if traces:
                 block_traces = traces
 
+        save_kbi_data(out_dir, fname, r_A, g, f_norm, R_eval, G_naive_A3, plateau, plateau_std, prange,
+                      G_corrected_by_weight, conv_series_by_weight, block_traces)
         plot_kbi_diagnostic(r_A, g, R_eval, G_naive_A3, plateau, plateau_std, prange,
                              fname, G_corrected_by_weight, conv_series_by_weight, plot_outfile,
                              f_norm=f_norm, block_traces=block_traces)
@@ -559,7 +588,7 @@ def process_group(model_dir: str, model_label: str, salt_dir_name: str,
 
     dlng_main = {
         wt: dlngamma_dlnc(G_main[wt]["pp"], G_main[wt]["nn"], G_main[wt]["pn"],
-                           G_main[wt]["pO"], G_main[wt]["nO"], xc, xa, rho_salt_nm3)
+                           G_main[wt]["pO"], G_main[wt]["nO"], xc, xa, rho_ion_nm3)
         for wt in weight_types
     }
 
@@ -605,7 +634,7 @@ def process_group(model_dir: str, model_label: str, salt_dir_name: str,
             if not ok_wt:
                 continue
             val = dlngamma_dlnc(G_block["pp"], G_block["nn"], G_block["pn"],
-                                 G_block["pO"], G_block["nO"], xc, xa, rho_salt_nm3)
+                                 G_block["pO"], G_block["nO"], xc, xa, rho_ion_nm3)
             block_values[wt].append(val)
             block_values_by_replica[wt].setdefault(rep, []).append(val)
 

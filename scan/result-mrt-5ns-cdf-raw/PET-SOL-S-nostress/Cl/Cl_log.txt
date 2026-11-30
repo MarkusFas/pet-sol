@@ -1,0 +1,14 @@
+=== Cl (ion=Cl, cutoff=3.791 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.791 A (peak at r=3.147 A, width=0.64 A)
+traj: /home/fasching/pet-sol/scan/PET-SOL-S-nostress/Cl/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Cl ─────────────────────────────
+  Direct integral MRT : 5.23 ps
+  Bi-exp  A=0.142  tau1=0.15 ps  tau2=6.07 ps  <tau>=5.23 ps
+  KWW     tau=4.91 ps  beta=0.837  <tau>=5.39 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Cl/Cl_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Cl/Cl_convergence.png
+  tau(C=1/e) = 5.174 ps  block SEM=0.101 (5 blocks)
+  block integral MRT (5 blocks): SEM=0.117 ps  std=0.261 ps  n_ok=5
+=== done ===

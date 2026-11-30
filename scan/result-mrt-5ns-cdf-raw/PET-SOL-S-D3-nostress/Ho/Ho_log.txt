@@ -1,0 +1,14 @@
+=== Ho (ion=Ho, cutoff=3.211 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.211 A (peak at r=2.402 A, width=0.81 A)
+traj: /scratch/fasching/PET-SOL-S-D3-nostress/Ho/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Ho ─────────────────────────────
+  Direct integral MRT : 616.39 ps
+  Bi-exp  A=0.000  tau1=691.51 ps  tau2=698.46 ps  <tau>=698.46 ps
+  KWW     tau=698.46 ps  beta=1.000  <tau>=698.46 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Ho/Ho_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Ho/Ho_convergence.png
+  tau(C=1/e) = 694.403 ps  block SEM=39.866 (3 blocks)
+  block integral MRT (5 blocks): SEM=29.497 ps  std=65.958 ps  n_ok=5
+=== done ===

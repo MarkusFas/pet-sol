@@ -7,6 +7,15 @@ CSV: one row per solvent x model (plotstyle model id); Run is the NPT folder who
 density_reweight.npz (uq-density.py) holds the LLPR committee (empty: no LLPR run).
 Density error bars: LLPR model uncertainty (Eq. 24 std over the members, density_eq24_std).
 Viscosity error bars: sampling uncertainty.
+Density parity also shows MACE-POLAR-1-L (open symbols, class-coloured edge) against the experimental density of
+its own reference, Batatia et al., arXiv:2602.19411 (Table VII; water read off Fig. 6 at 300 K), from
+literature/macepolar1_density.csv (standalone density_parity_plot and the --exp330 figure only; the paper figure
+paper-figures/solvent_parity shows the PET models only). No viscosities are reported there. (SO3LR-T-M, literature/so3lr_tauri_density.csv,
+and OPLS4, literature/opls4_density.csv, are loaded via load_ref for exp330K/plot_density_three_panel.py only.)
+
+--exp330: compare with experiment at the simulation temperature, 330 K (exp330K/exp_330K.csv, make_exp_330K.py),
+instead of the room-temperature values of the CSV; solvents without a 330 K reference (EC, EMC) are dropped.
+MACE-POLAR-1-L stays at its own (matched) temperatures. Output: exp330K/solvent_parity_exp330K.{png,pdf} only.
 """
 
 import csv
@@ -22,15 +31,21 @@ import plotstyle as ps
 
 HERE = Path(__file__).resolve().parent
 CSV = HERE / "Simulated Solvent Properties.csv"
+MACE_CSV = HERE / "literature" / "macepolar1_density.csv"
+MACE = "MACE-POLAR-1-L"
+SO3LR_CSV = HERE / "literature" / "so3lr_tauri_density.csv"
+SO3LR = "SO3LR-T-M"
+OPLS4_CSV = HERE / "literature" / "opls4_density.csv"
+OPLS4 = "OPLS4"
 
 CLASS = {
     "Water": "polar protic", "Methanol": "polar protic", "Ethanol": "polar protic",
     "Propan-2-ol": "polar protic", "Acetic acid": "polar protic",
     "N,N-dimethylformamide": "polar", "Dimethyl sulfoxide": "polar",
-    "Tetrahydrofuran": "polar", "Diethyl ether": "polar",
+    "Tetrahydrofuran": "polar",
     "Ethylene carbonate": "polar", "Ethyl methyl carbonate": "polar",
     "Benzene": "nonpolar", "Toluene": "nonpolar", "Hexane": "nonpolar",
-    "Chloroform": "nonpolar", "Tetrachloromethane": "nonpolar",
+    "Chloroform": "nonpolar", "Tetrachloromethane": "nonpolar", "Diethyl ether": "nonpolar",
 }
 
 markers = {
@@ -38,6 +53,7 @@ markers = {
     "PET-SOL-S no D3": "s",
     "PET-MAD-S": "D",
     "PET-MAD-S + D3": "^",
+    MACE: "v",
 }
 
 # CSV model name -> plotstyle model id (labels come from plotstyle.MODEL_STYLE)
@@ -48,6 +64,7 @@ MODEL_ID = {
     "PET-MAD-S + D3": "pet-mad-d3",
 }
 model_labels = {m: ps.MODEL_STYLE[i]["label"] for m, i in MODEL_ID.items()}
+model_labels[MACE] = f"{MACE} (Batatia et al.)"
 
 default_colors = plt.rcParams["axes.prop_cycle"].by_key()["color"]
 class_colors = {
@@ -55,7 +72,7 @@ class_colors = {
     "polar": default_colors[2],
     "nonpolar": default_colors[1],
 }
-class_labels = {"polar protic": "Polar Protic", "polar": "Polar", "nonpolar": "Nonpolar"}
+class_labels = {"polar protic": "Polar protic", "polar": "Polar aprotic", "nonpolar": "Apolar/weakly polar"}
 
 SHORT = {
     "Water": r"H$_2$O", "Acetic acid": "AcOH", "Benzene": r"C$_6$H$_6$",
@@ -73,7 +90,7 @@ DENSITY_LABELS = {
     ("Tetrachloromethane", "PET-SOL-S + D3"): (-5, -15),
 }
 VISCOSITY_LABELS = {
-    ("Water", "PET-SOL-S + D3"): (6, 24),
+    ("Water", "PET-SOL-S + D3"): (-34, 12),   # 2026-11-30: (6, 24) overlapped DMF, (16, -16) crossed ethanol
     ("Chloroform", "PET-SOL-S + D3"): (0, -16),
     ("Propan-2-ol", "PET-SOL-S + D3"): (-42, 12),
     ("Dimethyl sulfoxide", "PET-SOL-S + D3"): (18, -18),
@@ -83,7 +100,7 @@ VISCOSITY_LABELS = {
 
 # solvents with PET-MAD-S + D3 data shown in the bar insets
 DENSITY_INSET = ["Water", "Acetic acid", "Benzene", "Chloroform"]
-VISCOSITY_INSET = ["Water", "Acetic acid"]
+VISCOSITY_INSET = ["Water", "Acetic acid", "Benzene", "Chloroform"]
 
 
 def num(s):
@@ -109,6 +126,14 @@ def load(path=CSV):
         ) for r in csv.DictReader(f)]
 
 
+def load_ref(path, model):
+    """Literature densities of `model` with the experimental density of its own reference (same keys as load)."""
+    with open(path, newline="") as f:
+        lines = [l for l in f if not l.startswith("#")]
+    return [dict(solvent=r["Solvent"].strip(), model=model, density=float(r[f"{model} density"]), density_err=0.0,
+                 density_exp=float(r["Experimental density"])) for r in csv.DictReader(lines)]
+
+
 def parity_limits(x, y, yerr, frac_pad):
     """Identical x/y limits including the full error-bar extent."""
     values = np.concatenate([x, y - yerr, y + yerr])
@@ -117,16 +142,22 @@ def parity_limits(x, y, yerr, frac_pad):
     return lo - pad, hi + pad
 
 
-def parity(ax, rows, prop, labels, frac_pad, legend=True, model_y=0.75):
-    # only PET-SOL-S + D3 here; the other models are shown in the bar inset
+def parity(ax, rows, prop, labels, frac_pad, legend=True, model_y=0.75, ref=()):
+    # only PET-SOL-S + D3 here; the other models are shown in the bar inset. ref: literature points (MACE-POLAR-1-L)
     rows = [r for r in rows
             if not math.isnan(r[prop]) and r["model"] == "PET-SOL-S + D3"]
     x = np.array([r[f"{prop}_exp"] for r in rows])
     y = np.array([r[prop] for r in rows])
     yerr = np.nan_to_num([r[f"{prop}_err"] for r in rows])
-    lo, hi = parity_limits(x, y, yerr, frac_pad)
+    xr = np.array([r[f"{prop}_exp"] for r in ref])
+    yr = np.array([r[prop] for r in ref])
+    lo, hi = parity_limits(np.r_[x, xr], np.r_[y, yr], np.r_[yerr, np.zeros(len(yr))], frac_pad)
 
     parity_handle, = ax.plot([lo, hi], [lo, hi], **ps.PARITY, zorder=1)
+
+    for r, xi, yi in zip(ref, xr, yr):
+        ax.plot(xi, yi, markers[r["model"]], ms=5.0, mfc="white", mec=class_colors[CLASS[r["solvent"]]],
+                mew=1.0, zorder=2)
 
     for r, xi, yi, ei in zip(rows, x, y, yerr):
         color = class_colors[CLASS[r["solvent"]]]
@@ -144,7 +175,7 @@ def parity(ax, rows, prop, labels, frac_pad, legend=True, model_y=0.75):
     ax.set_ylim(lo, hi)
     ax.set_aspect("equal", adjustable="box")
     if legend:
-        add_legends(ax, parity_handle, {r["model"] for r in rows}, model_y)
+        add_legends(ax, parity_handle, {r["model"] for r in [*rows, *ref]}, model_y)
 
 
 def add_legends(ax, parity_handle, models_present, model_y=0.75):
@@ -161,13 +192,15 @@ def add_legends(ax, parity_handle, models_present, model_y=0.75):
                    label=model_labels[m])
         for m in markers if m in models_present
     ]
-    ax.legend(handles=model_handles, loc="upper left", bbox_to_anchor=(0.0, model_y),
-              fontsize=5.5, **{**legend_kw, "labelspacing": 0.15})
+    if len(model_handles) > 1:          # one model only (PET-SOL-S + D3): no model legend needed
+        ax.legend(handles=model_handles, loc="upper left", bbox_to_anchor=(0.0, model_y),
+                  fontsize=5.5, **{**legend_kw, "labelspacing": 0.15})
 
 
-def bar_inset(ax, rows, prop, solvents, ylim):
-    """Grouped bars per solvent: experiment and every model with data, centred on the tick."""
-    ins = ax.inset_axes([0.50, 0.06, 0.48, 0.34])
+def bar_inset(ax, rows, prop, solvents, ylim, pos=(0.50, 0.06, 0.48, 0.34), legend=True, fontsize=6):
+    """Grouped bars per solvent: experiment and every model with data, centred on the tick. pos: inset bounds in
+    axes coordinates (default: lower right). legend=False: no legend (plot_combined(diffusion=True) draws a shared one)."""
+    ins = ax.inset_axes(list(pos))
     sim = {(r["solvent"], r["model"]): r for r in rows}
     bars = [
         ("Exp.", None, dict(fc="white", ec="black")),
@@ -191,19 +224,20 @@ def bar_inset(ax, rows, prop, solvents, ylim):
             labelled.add(label)
 
     pos = np.arange(len(solvents))
-    ins.set_xticks(pos, [SHORT[s] for s in solvents], fontsize=6)
+    ins.set_xticks(pos, [SHORT[s] for s in solvents], fontsize=fontsize)
     ins.set_xlim(-0.5, len(solvents) - 0.5)
-    ins.tick_params(axis="y", labelsize=6, length=1.5, pad=1)
+    ins.tick_params(axis="y", labelsize=fontsize, length=1.5, pad=1)
     ins.tick_params(axis="x", length=0, pad=1.5)
     ins.set_ylim(*ylim)
-    ins.legend(fontsize=5.5, frameon=False, loc="upper left", handlelength=1.0,
-               handleheight=0.6, handletextpad=0.3, borderpad=0.1, labelspacing=0.15)
+    if legend:
+        ins.legend(fontsize=5.5, frameon=False, loc="upper left", handlelength=1.0,
+                   handleheight=0.6, handletextpad=0.3, borderpad=0.1, labelspacing=0.15)
 
 
 @ps.acs
-def plot(rows, prop, labels, frac_pad, inset_solvents, inset_ylim, xlabel, ylabel, out):
+def plot(rows, prop, labels, frac_pad, inset_solvents, inset_ylim, xlabel, ylabel, out, ref=()):
     fig, ax = plt.subplots(figsize=(3.25, 2.20935))
-    parity(ax, rows, prop, labels, frac_pad)
+    parity(ax, rows, prop, labels, frac_pad, ref=ref)
     bar_inset(ax, rows, prop, inset_solvents, inset_ylim)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
@@ -212,9 +246,14 @@ def plot(rows, prop, labels, frac_pad, inset_solvents, inset_ylim, xlabel, ylabe
 
 
 @ps.acs
-def plot_combined(rows, out="paper-figures/solvent_parity"):
-    """Density (a) and viscosity (b) side by side, legend only in (a). Full textwidth (7.0 in), not cropped."""
-    fig, (ax_d, ax_v) = plt.subplots(1, 2, figsize=(ps.WIDTH_DOUBLE, 3.4), layout="constrained")
+def plot_combined(rows, mace, out="paper-figures/solvent_parity", diffusion=False):
+    """Density (a) and viscosity (b) side by side, legend only in (a). Full textwidth (7.0 in), not cropped.
+    diffusion: add (c), the self-diffusion coefficients against experiment at 330 K (diffusion_parity_plot.draw_330;
+    use with the 330 K experimental densities/viscosities only)."""
+    if diffusion:
+        fig, (ax_d, ax_v, ax_D) = plt.subplots(1, 3, figsize=(ps.WIDTH_DOUBLE, 2.85), layout="constrained")
+    else:
+        fig, (ax_d, ax_v) = plt.subplots(1, 2, figsize=(ps.WIDTH_DOUBLE, 3.4), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.04, wspace=0.06)
     panels = [
         (ax_d, "density", DENSITY_LABELS, 0.08, DENSITY_INSET, (0.8, 1.75),
@@ -222,23 +261,78 @@ def plot_combined(rows, out="paper-figures/solvent_parity"):
         (ax_v, "viscosity", VISCOSITY_LABELS, 0.10, VISCOSITY_INSET, (0.0, 2.1),
          r"Experimental viscosity (mPa$\cdot$s)", r"Simulated viscosity (mPa$\cdot$s)"),
     ]
+    shared = diffusion       # 3-panel figure: one legend row above the panels, insets without legends
     for i, (ax, prop, labels, frac_pad, inset, ylim, xlabel, ylabel) in enumerate(panels):
-        parity(ax, rows, prop, labels, frac_pad, legend=i == 0, model_y=0.84)
-        bar_inset(ax, rows, prop, inset, ylim)
+        parity(ax, rows, prop, labels, frac_pad, legend=i == 0 and not shared, model_y=0.84,
+               ref=mace if prop == "density" else ())
+        if shared:
+            bar_inset(ax, rows, prop, inset, ylim, pos=(0.45, 0.07, 0.53, 0.30), legend=False, fontsize=5.5)
+        else:
+            bar_inset(ax, rows, prop, inset, ylim)
         ax.set_xlabel(xlabel)
         ax.set_ylabel(ylabel)
         ax.text(-0.17, 1.02, f"({'ab'[i]})", transform=ax.transAxes, ha="left", va="bottom",
                 fontsize=11, fontweight="bold")
+    if diffusion:
+        import diffusion_parity_plot as dpp
+        dpp.pp = sys.modules[__name__]   # same module instance as here (class colours fixed at import time)
+        dpp.draw_330(ax_D, dpp.load(), labels=DIFFUSION_LABELS, inset_pos=(0.13, 0.64, 0.50, 0.30), legends=False)
+        ax_D.text(-0.17, 1.02, "(c)", transform=ax_D.transAxes, ha="left", va="bottom", fontsize=11,
+                  fontweight="bold")
+        shared_legend(fig, ax_d)
     ps.save(fig, HERE / out, tight=False)
+
+
+def shared_legend(fig, ax):
+    """One legend row above the panels: solvent classes, parity line, inset bars, kind of 330 K experimental D."""
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    m = dict(marker="o", ls="none", ms=5.0)
+    h = [Line2D([], [], mfc=class_colors[c], mec="black", mew=0.6, label=class_labels[c], **m) for c in class_labels]
+    h += [Line2D([], [], **{**ps.PARITY, "label": "Parity"})]
+    h += [Patch(fc="white", ec="black", lw=0.4, label="Exp."),
+          Patch(fc="0.6", ec="black", lw=0.4, hatch="//////", label=model_labels["PET-SOL-S no D3"]),
+          Patch(fc="0.6", ec="black", lw=0.4, label=model_labels["PET-SOL-S + D3"]),
+          Patch(fc="0.25", ec="black", lw=0.4, label=model_labels["PET-MAD-S + D3"])]
+    h += [Line2D([], [], mfc="0.5", mec="black", mew=0.6, label=r"Exp. $D$ at 330 K", **m),
+          Line2D([], [], mfc="white", mec="0.3", mew=1.0, label=r"Exp. $D$ scaled from 298 K", **m)]
+    fig.legend(handles=h, loc="outside upper center", ncols=6, fontsize=6.5, frameon=False, handlelength=1.4,
+               handleheight=0.8, columnspacing=1.2, handletextpad=0.4, labelspacing=0.3)
+
+
+# panel (c) of the --exp330 figure: solvent -> label offset (points)
+DIFFUSION_LABELS = {"Water": (8, -12), "Propan-2-ol": (12, -4), "Dimethyl sulfoxide": (-14, 18),
+                    "Chloroform": (-30, 10), "Tetrachloromethane": (-28, 10), "Diethyl ether": (-26, 8),
+                    "Hexane": (8, -12)}
+
+
+def use_exp_330K(rows, path=HERE / "exp330K" / "exp_330K.csv"):
+    """Replace the experimental values by those at 330 K; drop solvents without one."""
+    with open(path, newline="") as f:
+        ref = {r["Solvent"]: r for r in csv.DictReader(f)}
+    out = []
+    for r in rows:
+        e = ref.get(r["solvent"], {})
+        if not e.get("Experimental density"):
+            continue
+        out.append({**r, "density_exp": float(e["Experimental density"]),
+                    "viscosity_exp": float(e["Experimental viscosity"])})
+    return out
 
 
 if __name__ == "__main__":
     rows = load()
+    mace = load_ref(MACE_CSV, MACE)
+    if "--exp330" in sys.argv:
+        # main-text figure: density + viscosity, PET models only (MACE-POLAR etc. in the SI overview,
+        # exp330K/plot_density_parity_models.py; diffusion=True adds the D panel, not used in the paper)
+        plot_combined(use_exp_330K(rows), [], out="exp330K/solvent_parity_exp330K")   # D: SI only
+        sys.exit()
     print("Wrote:")
     plot(rows, "density", DENSITY_LABELS, 0.08, DENSITY_INSET, (0.8, 1.75),
          r"Experimental density (g cm$^{-3}$)", r"Simulated density (g cm$^{-3}$)",
-         "density_parity_plot")
+         "density_parity_plot", ref=mace)
     plot(rows, "viscosity", VISCOSITY_LABELS, 0.10, VISCOSITY_INSET, (0.0, 2.1),
          r"Experimental viscosity (mPa$\cdot$s)", r"Simulated viscosity (mPa$\cdot$s)",
          "viscosity_parity_plot")
-    plot_combined(rows)
+    plot_combined(rows, ())      # paper figure: PET models only, no literature points

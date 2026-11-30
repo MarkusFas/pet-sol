@@ -1,0 +1,14 @@
+=== Ca (ion=Ca, cutoff=3.234 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.234 A (peak at r=2.395 A, width=0.84 A)
+traj: /home/fasching/pet-sol/scan/PET-SOL-S-nostress/Ca/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Ca ─────────────────────────────
+  Direct integral MRT : 123.94 ps
+  Bi-exp  A=0.334  tau1=87.54 ps  tau2=145.21 ps  <tau>=125.95 ps
+  KWW     tau=123.44 ps  beta=0.975  <tau>=124.81 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Ca/Ca_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Ca/Ca_convergence.png
+  tau(C=1/e) = 120.684 ps  block SEM=6.727 (5 blocks)
+  block integral MRT (5 blocks): SEM=9.028 ps  std=20.187 ps  n_ok=5
+=== done ===

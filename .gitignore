@@ -1,1 +1,11 @@
 stress_offdiag_clean.dat
+
+# superseded scripts/data, not used for the paper (see deprecated/README.md)
+deprecated/
+# trajectories live outside the repo (~/PET-SOL, /scratch); never commit them
+*.xyz
+*.extxyz
+*.lammpstrj
+*.dcd
+*.xtc
+*.trr

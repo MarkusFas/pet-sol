@@ -1,0 +1,6 @@
+  10 incomplete/corrupt frames skipped in nvt_production_resampled.xyz
+PET-MAD-D3/benzene-pet-mad-d3_bulk: 88294 frames in nvt_production_resampled.xyz, 393 superseded, kept 87901 (steps 1310000..10100000, every 100), complete timeline: True
+  heavy-atom max step per frame (0.05 ps): median 0.56, max 0.94 A; 7 restart junctions (max step there 0.51, 0.62, 0.63, 0.54, 0.63, 0.54, 0.61 A); seams (> 1.5 A): 0
+  clean file verified (nvt_production_clean.xyz); raw file deleted
+  C6H6 x 83: NVT D_PBC 1.880 +- 0.043 (alpha 0.98), D_YH 2.432 +- 0.071  |  NPT D_PBC 1.943 +- 0.05376, D_YH 2.496
+DONE

@@ -14,7 +14,8 @@ MEM_MIN_GB=${MEM_MIN_GB:-12}
 LOG=logs-mrt-5ns-cdf-raw
 mkdir -p $LOG
 
-declare -A SRC=([pet-mad]=PET-MAD-40nn/petmad [pet-sol]=PET-SOL-S-nostress
+RUNS=${PETSOL_SCAN_RUNS:-/home/fasching/PET-SOL/scan}   # run dirs with the trajectories (outside the repo since 2026-11-30)
+declare -A SRC=([pet-mad]=$RUNS/PET-MAD-40nn/petmad [pet-sol]=$RUNS/PET-SOL-S-nostress
                 [pet-sol-d3]=/scratch/fasching/PET-SOL-S-D3-nostress)
 declare -A TAG=([pet-mad]=PET-MAD-40nn-nostress [pet-sol]=PET-SOL-S-nostress
                 [pet-sol-d3]=PET-SOL-S-D3-nostress)

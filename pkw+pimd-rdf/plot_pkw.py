@@ -18,11 +18,12 @@ import plotstyle as ps
 
 EXP = {300: (13.91, "--"), 330: (13.40, "-.")}
 # row labels, top to bottom; FT = PET-SOL-S fine-tuned. Temperatures per model are in pkw.csv (300 K for the
-# revPBE0-D3 fine-tune, MACE-polar-S and PET-OMOL-S, 330 K otherwise).
-ORDER = ["pet-sol", "pet-sol-d3", "pet-sol-ft-r2scan", "pet-sol-ft-revpbe0", "pet-mad", "pet-omol", "mace-polar"]
-LABEL = {"pet-sol": "PET-SOL-S", "pet-sol-d3": "PET-SOL-S + D3", "pet-sol-ft-revpbe0": "FT revPBE0-D3",
-         "pet-sol-ft-r2scan": "FT r2SCAN", "pet-mad": "PET-MAD-1.5-S", "pet-omol": "PET-OMOL-S",
-         "mace-polar": "MACE-polar-S"}
+# revPBE0-D3 fine-tune and MACE-polar-S, 330 K otherwise). PET-OMOL-S (in pkw.csv) is not plotted (paper note, 2026-11-30).
+ORDER = ["pet-sol", "pet-sol-d3", "pet-sol-ft-r2scan", "pet-sol-ft-revpbe0", "pet-mad", "mace-polar"]
+LABEL = {"pet-sol": "PET-SOL-S", "pet-sol-d3": "PET-SOL-S + D3",
+         "pet-sol-ft-revpbe0": "PET-SOL-S\nFT revPBE0-D3",
+         "pet-sol-ft-r2scan": "PET-SOL-S\nFT r2SCAN", "pet-mad": "PET-MAD-1.5-S", "pet-omol": "PET-OMOL-S",
+         "mace-polar": "MACE-POLAR-1-S"}
 
 
 @ps.acs

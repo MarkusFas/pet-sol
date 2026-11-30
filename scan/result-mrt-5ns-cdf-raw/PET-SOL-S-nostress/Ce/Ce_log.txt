@@ -1,0 +1,14 @@
+=== Ce (ion=Ce, cutoff=3.483 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.483 A (peak at r=2.545 A, width=0.94 A)
+traj: /home/fasching/pet-sol/scan/PET-SOL-S-nostress/Ce/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Ce ─────────────────────────────
+  Direct integral MRT : 555.40 ps
+  Bi-exp  A=0.000  tau1=540.85 ps  tau2=585.18 ps  <tau>=585.18 ps
+  KWW     tau=585.18 ps  beta=1.000  <tau>=585.18 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Ce/Ce_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Ce/Ce_convergence.png
+  tau(C=1/e) = 590.093 ps  block SEM=91.850 (5 blocks)
+  block integral MRT (5 blocks): SEM=45.649 ps  std=102.074 ps  n_ok=5
+=== done ===

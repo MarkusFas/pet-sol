@@ -1,0 +1,17 @@
+Solvent,T_K,Experimental density,Experimental viscosity,density_298K,viscosity_298K,source
+Water,330.0,0.9848,0.4891,0.9970,0.8900,CoolProp
+Methanol,330.0,0.7559,0.3569,0.7863,0.5437,CoolProp
+Ethanol,330.0,0.7570,0.6150,0.7851,1.0824,CoolProp
+Propan-2-ol,330.0,0.7493,0.8704,0.7818,2.0486,DIPPR (Perry 8th ed.)
+Acetic acid,330.0,1.0088,0.7291,1.0420,1.1154,DIPPR (Perry 8th ed.)
+"N,N-dimethylformamide",330.0,0.9146,0.5778,0.9445,0.8150,DIPPR (Perry 8th ed.)
+Dimethyl sulfoxide,330.0,1.0648,1.1638,1.0962,1.9825,DIPPR (Perry 8th ed.)
+Tetrahydrofuran,330.0,0.8451,0.3382,0.8800,0.4559,DIPPR (Perry 8th ed.)
+Diethyl ether,330.0,0.6691,0.1659,0.7080,0.2254,DIPPR (Perry 8th ed.)
+Ethylene carbonate,330.0,,,,,none found
+Ethyl methyl carbonate,330.0,,,,,none found
+Benzene,330.0,0.8392,0.4065,0.8735,0.6021,CoolProp
+Toluene,330.0,0.8322,0.3914,0.8622,0.5522,CoolProp
+Hexane,330.0,0.6250,0.2217,0.6549,0.2980,CoolProp
+Chloroform,330.0,1.4221,0.4051,1.4829,0.5387,DIPPR (Perry 8th ed.)
+Tetrachloromethane,330.0,1.5237,0.6008,1.5835,0.9062,DIPPR (Perry 8th ed.)

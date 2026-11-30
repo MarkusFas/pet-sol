@@ -1,0 +1,37 @@
+Found 3 group(s); dt_lag=0.100 ps, max_lag=150 steps (15.00 ps), origin_stride=10
+
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] Na shell cutoff = 3.19 A (source=rdf: peak=2.39 A, boundary=3.19 A (minimum))
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] Cl shell cutoff = 3.90 A (source=rdf: peak=3.15 A, boundary=3.90 A (minimum))
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress_0/cleaned-trj.xyz
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress_1/cleaned-trj.xyz
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress_2/cleaned-trj.xyz
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress_3/cleaned-trj.xyz
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] shell: tau_slow=6.725 ps +/- 2.717 (tau_mean=2.275 ps, n_reps=4)
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] bulk: tau_slow=7.235 ps +/- 2.847 (tau_mean=2.161 ps, n_reps=4)
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] cation_shell: tau_slow=6.469 ps +/- 2.666 (tau_mean=2.371 ps, n_reps=4)
+[NaCl1_1.0M_pet-mad-1.5-s_40nn_nostress] anion_shell: tau_slow=6.898 ps +/- 2.757 (tau_mean=2.217 ps, n_reps=4)
+  -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin/pet-mad-1.5-s_40nn_nostress/NaCl1_1.0M/reorientation/reorientation_summary.csv
+[NaCl1_1.0M_pet_sol-s-best_nostress] Na shell cutoff = 3.19 A (source=rdf: peak=2.35 A, boundary=3.19 A (minimum))
+[NaCl1_1.0M_pet_sol-s-best_nostress] Cl shell cutoff = 3.88 A (source=rdf: peak=3.16 A, boundary=3.88 A (minimum))
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_0/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_1/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_2/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_3/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress] shell: tau_slow=2.561 ps +/- 0.020 (tau_mean=1.574 ps, n_reps=4)
+[NaCl1_1.0M_pet_sol-s-best_nostress] bulk: tau_slow=2.276 ps +/- 0.015 (tau_mean=1.488 ps, n_reps=4)
+[NaCl1_1.0M_pet_sol-s-best_nostress] cation_shell: tau_slow=2.713 ps +/- 0.041 (tau_mean=1.665 ps, n_reps=4)
+[NaCl1_1.0M_pet_sol-s-best_nostress] anion_shell: tau_slow=2.479 ps +/- 0.013 (tau_mean=1.524 ps, n_reps=4)
+  -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin/pet_sol-s-best_nostress/NaCl1_1.0M/reorientation/reorientation_summary.csv
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] Na shell cutoff = 3.17 A (source=rdf: peak=2.39 A, boundary=3.17 A (minimum))
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] Cl shell cutoff = 4.00 A (source=rdf: peak=3.18 A, boundary=4.00 A (minimum))
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20_0/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20_1/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20_2/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20_3/cleaned-trj.xyz
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] shell: tau_slow=2.324 ps +/- 0.016 (tau_mean=1.393 ps, n_reps=4)
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] bulk: tau_slow=1.844 ps +/- 0.006 (tau_mean=1.235 ps, n_reps=4)
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] cation_shell: tau_slow=2.735 ps +/- 0.013 (tau_mean=1.642 ps, n_reps=4)
+[NaCl1_1.0M_pet_sol-s-best_nostress_D3_r20] anion_shell: tau_slow=2.064 ps +/- 0.016 (tau_mean=1.264 ps, n_reps=4)
+  -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin/pet_sol-s-best_nostress_D3_r20/NaCl1_1.0M/reorientation/reorientation_summary.csv
+
+Done. Succeeded (3): [('NaCl1', '1.0', 'pet-mad-1.5-s_40nn_nostress'), ('NaCl1', '1.0', 'pet_sol-s-best_nostress'), ('NaCl1', '1.0', 'pet_sol-s-best_nostress_D3_r20')]

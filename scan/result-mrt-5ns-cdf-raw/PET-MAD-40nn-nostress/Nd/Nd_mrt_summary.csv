@@ -1,0 +1,2 @@
+tag,model,ion,traj_path,n_frames,dt_ps,t_star_steps,cutoff_A,cutoff_source,mrt_imm,mrt_bi,tau1,tau2,A,mrt_kww,tau_kww,beta_kww,status,time_ps,lag_grid,n_blocks,mrt_imm_sem,mrt_imm_block_std,mrt_imm_n_ok,tau_1e,tau_1e_sem,tau_1e_block_std,tau_1e_n_ok
+Nd,Nd,Nd,/home/fasching/pet-sol/scan/PET-MAD-40nn/petmad/Nd/cleaned-trj.xyz,10000,0.5,4,3.425,rdf,877.9462,893.1961,851.5178,2466.9285,0.9742,873.2586,873.2586,1.0,ok,5000.0,log,5,55.5022,124.1067,5,835.0984,149.2813,258.5629,3

@@ -1,0 +1,14 @@
+=== Br (ion=Br, cutoff=3.889 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.889 A (peak at r=3.317 A, width=0.57 A)
+traj: /scratch/fasching/PET-SOL-S-D3-nostress/Br/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Br ─────────────────────────────
+  Direct integral MRT : 4.09 ps
+  Bi-exp  A=0.211  tau1=0.12 ps  tau2=5.11 ps  <tau>=4.06 ps
+  KWW     tau=3.61 ps  beta=0.762  <tau>=4.25 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Br/Br_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Br/Br_convergence.png
+  tau(C=1/e) = 3.908 ps  block SEM=0.037 (5 blocks)
+  block integral MRT (5 blocks): SEM=0.052 ps  std=0.117 ps  n_ok=5
+=== done ===

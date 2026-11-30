@@ -2,14 +2,16 @@
 """
 Combined scan figure from the data of export_paper_data.py (scan/paper-data/: per-system npz + scan_summary.csv).
 
-    (a) dF vs r(argmin F), PET-MAD and PET-SOL overlaid; error bars: LLPR committee sigma(dF)
-    (b) Cs-O PMF of both models; light band: committee sigma, dark band: sampling sigma
-    (c) two versions, one output file each:
-        scan_figure_mrt  PET-SOL dF vs ln(<tau>/ps) with an OLS fit
-        scan_figure_uq   PET-MAD committee sigma(dF) vs model difference |dF_SOL - dF_MAD|, log-log
+    main (scan_figure):
+    (a) dF vs r(argmin W), PET-MAD and PET-SOL overlaid; error bars: LLPR committee sigma(dF)
+    (b) PET-MAD committee sigma(dF) vs model difference |dF_SOL - dF_MAD|, log-log, with 1/2/3 sigma lines
+    (c) PET-SOL dF vs ln(<tau>/ps) with an OLS fit
+    older layouts (--variants): (b) Cs-O PMF of both models (light band: committee sigma, dark band: sampling
+    sigma) and (c) dF vs ln(tau) [mrt], sigma vs difference [uq], or Cs-O RDF with the sigma plot as inset in (a) [rdf]
 Saved at exactly 7.0 in wide (ACS textwidth), not cropped.
 
 Ions without a finite dF in both models (Be, Mg: g_min = 0) are left out.
+At is left out of the paper (EXCLUDE_IONS; user request 2026-11-20).
 Output: scan/paper-figures/scan_figure_{mrt,uq}.{png,pdf}
 """
 import argparse
@@ -30,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 MODELS = ("pet-mad", "pet-sol")
 PMF_ION = "Cs"
 CATEGORIES = ("alkali", "alkaline_earth", "halide", "lanthanide")
+EXCLUDE_IONS = {"At"}     # left out of all scan figures and the SI table (user request 2026-11-20)
 
 # ion label offsets in points for panel (a), placed at the midpoint of the two models' points;
 # lanthanides get one group label instead
@@ -58,7 +61,8 @@ def load_pmf(model, ion, data_dir):
 
 def ions_both(summary):
     common = set(summary["pet-mad"]) & set(summary["pet-sol"])
-    return sorted(i for i in common if all(np.isfinite(summary[m][i]["dF"]) for m in MODELS))
+    return sorted(i for i in common if i not in EXCLUDE_IONS
+                  and all(np.isfinite(summary[m][i]["dF"]) for m in MODELS))
 
 
 def scatter(ax, x, y, model, cat, xerr=None, yerr=None, s=ps.MARKER_SIZE):
@@ -91,7 +95,7 @@ def panel_dF_argmin(ax, summary, ions):
                     color=ps.CATEGORY_STYLE["lanthanide"]["color"])
     ax.grid(color="0.85", lw=0.5, zorder=0)
     ax.set_axisbelow(True)
-    ax.set_xlabel(r"$r(\arg\min F)$ (Å)")
+    ax.set_xlabel(r"$r(\arg\min W)$ (Å)")
     ax.set_ylabel(r"$\Delta F$ ($k_\mathrm{B}T$)")
 
 
@@ -252,16 +256,22 @@ def make_figure(summary, data_dir, variant, out):
     ax_b = box(x_bc, L["bottom"] + h_bc + L["vgap"], w_bc, h_bc)
     panel_dF_argmin(ax_a, summary, ions)
     legend(fig, ax_a)
-    panel_pmf(ax_b, data_dir, legend=variant != "rdf")      # rdf: the model legend is in (c)
-    if variant == "main":            # uncertainty plot as inset in (a), dF vs ln(tau) in (c)
-        inset_uq(ax_a, summary, ions)
+    if variant == "main":            # uncertainty plot in (b), dF vs ln(tau) in (c)
+        panel_uq(ax_b, summary, ions)
         panel_mrt(ax_c, summary, ions)
-    elif variant == "rdf":           # uncertainty inset in (a), Cs RDF in (c)
+        return finish(fig, (ax_a, ax_b, ax_c), out)
+    panel_pmf(ax_b, data_dir, legend=variant != "rdf")      # rdf: the model legend is in (c)
+    if variant == "rdf":             # uncertainty inset in (a), Cs RDF in (c)
         inset_uq(ax_a, summary, ions)
         panel_rdf(ax_c, data_dir)
     else:
         (panel_mrt if variant == "mrt" else panel_uq)(ax_c, summary, ions)
-    for ax, letter in ((ax_a, "a"), (ax_b, "b"), (ax_c, "c")):
+    finish(fig, (ax_a, ax_b, ax_c), out)
+
+
+def finish(fig, axes, out):
+    W, H = fig.get_size_inches()
+    for ax, letter in zip(axes, "abc"):
         x0, y1 = ax.get_position().x0 * W, ax.get_position().y1 * H
         fig.text((x0 + PANEL_LABEL["dx"]) / W, (y1 + PANEL_LABEL["dy"]) / H, f"({letter})",
                  fontsize=PANEL_LABEL["fontsize"], fontweight=PANEL_LABEL["fontweight"], ha="left", va="top")
@@ -270,11 +280,14 @@ def make_figure(summary, data_dir, variant, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data-dir", default=str(HERE / "paper-data"))
+    # paper-data-cdf-raw: <tau> with the shell cutoff at the first minimum of r^2 g(r) on the raw RDF (inflection of
+    # n(r), as in the methods); dF, r_max, sigma are the same as in paper-data (only the MRT columns differ)
+    # -win2: sigma(dF) from the +-2-bin window of dF_sigma_window.py (everything else identical)
+    ap.add_argument("--data-dir", default=str(HERE / "paper-data-cdf-raw-win2"))
     ap.add_argument("--outdir", default=str(HERE / "paper-figures"))
     ap.add_argument("--variants", nargs="+", default=["main"], choices=["main", "rdf", "mrt", "uq"],
-                    help="main: inset sigma-vs-difference in (a), dF vs ln(tau) in (c) -> scan_figure.{png,pdf};"
-                         " rdf: same inset, Cs RDF in (c); mrt / uq: older layouts -> scan_figure_<variant>")
+                    help="main: sigma-vs-difference in (b), dF vs ln(tau) in (c) -> scan_figure.{png,pdf};"
+                         " rdf / mrt / uq: older layouts with the Cs PMF in (b) -> scan_figure_<variant>")
     args = ap.parse_args()
     data_dir = Path(args.data_dir)
     summary = load_summary(data_dir / "scan_summary.csv")

@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 MODELS = ("pet-mad", "pet-sol", "pet-sol-d3")
 HEADER = ("PET-MAD-1.5-S", "PET-SOL-S", "PET-SOL-S + D3")
 ORDER = {
-    "alkali": "Li Na K Rb Cs Fr", "alkaline_earth": "Be Mg Ca Sr Ba Ra", "halide": "F Cl Br I At",
+    "alkali": "Li Na K Rb Cs Fr", "alkaline_earth": "Be Mg Ca Sr Ba Ra", "halide": "F Cl Br I",   # At left out (user request 2026-11-20)
     "lanthanide": "La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu",
 }
 T_MAX = 5000.0   # ps analysed
@@ -81,7 +81,7 @@ def rows(d):
 def main():
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data-dir", default=str(paper_data.DATA_DIR))
+    ap.add_argument("--data-dir", default=str(HERE / "paper-data-cdf-raw-win2"))   # MRT shell: first min of r^2 g(r); sigma(dF): +-2-bin window (dF_sigma_window.py)
     ap.add_argument("--out", default=str(HERE / "si_table" / "scan_summary.tex"))
     args = ap.parse_args()
     lines = [
@@ -103,7 +103,7 @@ def main():
     ]
     for cat, ions in ORDER.items():
         lines += [r"\midrule", r"\multicolumn{4}{l}{\textbf{%s}} \\" % ps.CATEGORY_STYLE[cat]["label"]]
-        for ion in ions.split():
+        for i, ion in enumerate(ions.split()):
             cols = []
             for m in MODELS:
                 try:
@@ -113,7 +113,8 @@ def main():
                     continue
                 cols.append(rows(d))
             keys = next(c for c in cols if c).keys()
-            lines += [r"\addlinespace", r"\multicolumn{4}{l}{%s} \\" % ion]
+            # rule between ions; the first ion of a category follows the category's \midrule
+            lines += [r"\cmidrule(lr){1-4}" if i else r"\addlinespace", r"\multicolumn{4}{l}{%s} \\" % ion]
             for k in keys:
                 lines.append(k + " & " + " & ".join(c[k] if c else "--" for c in cols) + r" \\")
     lines.append(r"\end{longtable}")

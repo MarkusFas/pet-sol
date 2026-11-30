@@ -1,0 +1,2 @@
+tag,model,ion,traj_path,n_frames,dt_ps,t_star_steps,cutoff_A,cutoff_source,mrt_imm,mrt_bi,tau1,tau2,A,mrt_kww,tau_kww,beta_kww,status,time_ps,lag_grid,n_blocks,mrt_imm_sem,mrt_imm_block_std,mrt_imm_n_ok,tau_1e,tau_1e_sem,tau_1e_block_std,tau_1e_n_ok
+Ba,Ba,Ba,/scratch/fasching/PET-SOL-S-D3-nostress/Ba/cleaned-trj.xyz,10000,0.5,4,3.595,rdf,30.6321,30.7403,0.0023,31.0762,0.0108,30.8136,30.6649,0.9888,ok,5000.0,log,5,0.7049,1.5763,5,30.6908,0.6131,1.3709,5

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Introduction sketch: Cs-O RDF g(r) (top) and PMF W(r) = -ln g(r) (bottom) on a shared r axis for PET-MAD-1.5-S
-and PET-SOL-S (scan/paper-data), in the model colours with uncertainty bands (light: LLPR committee sigma,
+and PET-SOL-S (scan/paper-data-cdf-raw-win2), in the model colours with uncertainty bands (light: LLPR committee sigma,
 dark: sampling SE). The two panels share the r axis with no gap.
 One ACS column (3.25 in), saved without cropping.
 Output: paper-figures/introduction_rdf_sketch.{svg,png}
@@ -32,7 +32,7 @@ def main():
     fig.subplots_adjust(left=0.17, right=0.97, top=0.98, bottom=0.12)
     g_hi, w_lo = 0.0, np.inf
     for m in MODELS:
-        d = paper_data.load(m, ION)
+        d = paper_data.load(m, ION, data_dir=paper_data.DATA_DIR.parent / "paper-data-cdf-raw-win2")   # same g(r) as paper-data (pixel-identical figure, 2026-11-30)
         st = ps.MODEL_STYLE[m]
         on_top = m == "pet-mad"            # thinner and above PET-SOL so it stays visible where they agree
         lw, z = (0.8, 5) if on_top else (1.2, 4)

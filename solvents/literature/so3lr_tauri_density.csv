@@ -1,0 +1,18 @@
+# SO3LR-T-M liquid densities, Kabylda et al., "SO3LR Tauri: Generally Applicable Force Fields for Reactive
+# (Bio)Molecular Simulations Covering the Periodic Table", arXiv:2611.06237 (2026), Table S18 (SI p. 47): NPT at 300 K
+# and 1.01325 bar, 254-1024 molecules (1995-5080 atoms), four replicas, 200 ps eq. + 1-11 ns production, double
+# precision, 0.5 fs, PME for electrostatics and dispersion; density = mean over the last 1000 frames per replica,
+# SE = standard error over the four replica means. Experimental density as in that table (~298 K).
+# Only the solvents of "Simulated Solvent Properties.csv" (names as there); 10 of their 16 liquids overlap
+# (not in our set: ethylene glycol, formamide, N-methylacetamide, acetonitrile, acetone, dichloromethane).
+Solvent,T_K,Experimental density,SO3LR-T-M density,SO3LR-T-M SE
+Water,300.0,0.997,0.990,0.002
+Methanol,300.0,0.786,0.871,0.002
+Ethanol,300.0,0.790,0.829,0.000
+Acetic acid,300.0,1.051,1.175,0.002
+"N,N-dimethylformamide",300.0,0.940,1.027,0.001
+Dimethyl sulfoxide,300.0,1.100,1.097,0.002
+Tetrahydrofuran,300.0,0.888,0.909,0.001
+Benzene,300.0,0.874,0.971,0.002
+Hexane,300.0,0.660,0.672,0.001
+Tetrachloromethane,300.0,1.580,1.756,0.003

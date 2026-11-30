@@ -1,0 +1,37 @@
+Found 3 group(s); dt_lag=0.100 ps, max_lag=150 steps (15.00 ps), origin_stride=10
+
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] Ca shell cutoff = 3.28 A (source=rdf: peak=2.41 A, boundary=3.28 A (minimum))
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] Cl shell cutoff = 3.91 A (source=rdf: peak=3.16 A, boundary=3.91 A (minimum))
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress_0/cleaned-trj.xyz
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress_1/cleaned-trj.xyz
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress_2/cleaned-trj.xyz
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress_3/cleaned-trj.xyz
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] shell: tau_slow=3.321 ps +/- 0.015 (tau_mean=1.879 ps, n_reps=4)
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] bulk: tau_slow=2.365 ps +/- 0.010 (tau_mean=1.503 ps, n_reps=4)
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] cation_shell: tau_slow=4.055 ps +/- 0.031 (tau_mean=2.452 ps, n_reps=4)
+[CaCl2_1.0M_pet-mad-1.5-s_40nn_nostress] anion_shell: tau_slow=2.852 ps +/- 0.018 (tau_mean=1.656 ps, n_reps=4)
+  -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin/pet-mad-1.5-s_40nn_nostress/CaCl2_1.0M/reorientation/reorientation_summary.csv
+[CaCl2_1.0M_pet_sol-s-best_nostress] Ca shell cutoff = 3.27 A (source=rdf: peak=2.42 A, boundary=3.27 A (minimum))
+[CaCl2_1.0M_pet_sol-s-best_nostress] Cl shell cutoff = 3.89 A (source=rdf: peak=3.17 A, boundary=3.89 A (minimum))
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_0/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_1/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_2/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_3/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress] shell: tau_slow=3.422 ps +/- 0.038 (tau_mean=1.944 ps, n_reps=4)
+[CaCl2_1.0M_pet_sol-s-best_nostress] bulk: tau_slow=2.456 ps +/- 0.019 (tau_mean=1.555 ps, n_reps=4)
+[CaCl2_1.0M_pet_sol-s-best_nostress] cation_shell: tau_slow=4.170 ps +/- 0.041 (tau_mean=2.554 ps, n_reps=4)
+[CaCl2_1.0M_pet_sol-s-best_nostress] anion_shell: tau_slow=2.962 ps +/- 0.043 (tau_mean=1.709 ps, n_reps=4)
+  -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin/pet_sol-s-best_nostress/CaCl2_1.0M/reorientation/reorientation_summary.csv
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] Ca shell cutoff = 3.28 A (source=rdf: peak=2.40 A, boundary=3.28 A (minimum))
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] Cl shell cutoff = 4.03 A (source=rdf: peak=3.19 A, boundary=4.03 A (minimum))
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 0: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20_0/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 1: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20_1/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 2: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20_2/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] replica 3: /home/fasching/PET-SOL/high-conc/1M/runs/CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20_3/cleaned-trj.xyz
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] shell: tau_slow=3.360 ps +/- 0.017 (tau_mean=1.711 ps, n_reps=4)
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] bulk: tau_slow=2.014 ps +/- 0.013 (tau_mean=1.302 ps, n_reps=4)
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] cation_shell: tau_slow=4.313 ps +/- 0.032 (tau_mean=2.553 ps, n_reps=4)
+[CaCl2_1.0M_pet_sol-s-best_nostress_D3_r20] anion_shell: tau_slow=2.680 ps +/- 0.015 (tau_mean=1.450 ps, n_reps=4)
+  -> /home/fasching/PET-SOL/high-conc/1M/results-v3-shellmin/pet_sol-s-best_nostress_D3_r20/CaCl2_1.0M/reorientation/reorientation_summary.csv
+
+Done. Succeeded (3): [('CaCl2', '1.0', 'pet-mad-1.5-s_40nn_nostress'), ('CaCl2', '1.0', 'pet_sol-s-best_nostress'), ('CaCl2', '1.0', 'pet_sol-s-best_nostress_D3_r20')]

@@ -95,7 +95,7 @@ import mrt_water_exchange as mwe
 FRAME_DT = 0.05   # ps between consecutive saved trajectory frames (100 steps x 0.5 fs)
 
 # LAMMPS atom type == atomic number Z (see scan.py).
-ION_ATOM_TYPE = {"Na": 11, "Ca": 20, "Cs": 55, "Cl": 17}
+ION_ATOM_TYPE = {"Na": 11, "Ca": 20, "Cs": 55, "Cl": 17, "Mg": 12}
 
 POPULATIONS = ("cation_shell", "anion_shell", "bulk")
 

@@ -1,0 +1,146 @@
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 00:20:50.150082598 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 00:25:33.145429162 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 00:31:17.476374831 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 00:43:48.263553128 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 00:49:38.134067837 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 00:55:01.618967726 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 00:59:45.952251359 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:04:25.321763430 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:09:33.447882545 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:14:40.629626103 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:19:16.387864014 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:25:34.722794053 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:34:13.293277708 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:41:36.486856786 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:47:00.367606489 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:51:09.013595643 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1123+git.5750c58) used to export the model at '/home/fasching/PET-SOL/models/pet_sol-s-best_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 01:58:36.736579187 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1106+git.12e9e38) used to export the model at '/home/fasching/PET-SOL/pet-mad-1.5-s_40nn_nostress_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 02:03:14.211855056 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1106+git.12e9e38) used to export the model at '/home/fasching/PET-SOL/pet-mad-1.5-s_40nn_nostress_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 02:15:48.830979401 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1106+git.12e9e38) used to export the model at '/home/fasching/PET-SOL/pet-mad-1.5-s_40nn_nostress_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+[W1005 02:25:54.946936580 model.cpp:1114] Warning: Current metatomic version (0.1.17) is not compatible with the version (0.2.0.dev1106+git.12e9e38) used to export the model at '/home/fasching/PET-SOL/pet-mad-1.5-s_40nn_nostress_D3_r20.pt'; proceed at your own risk. (function check_atomistic_model)
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'features' output name is deprecated, please update the model to use 'feature' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())
+/home/fasching/miniforge3/envs/llpr-env/lib/python3.13/site-packages/metatomic/torch/model.py:75: UserWarning: the 'non_conservative_forces' output name is deprecated, please update the model to use 'non_conservative_force' instead
+  return AtomisticModel(model, model.metadata(), model.capabilities())

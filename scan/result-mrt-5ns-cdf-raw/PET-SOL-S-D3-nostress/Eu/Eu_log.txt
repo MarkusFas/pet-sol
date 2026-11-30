@@ -1,0 +1,14 @@
+=== Eu (ion=Eu, cutoff=3.255 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.255 A (peak at r=2.447 A, width=0.81 A)
+traj: /scratch/fasching/PET-SOL-S-D3-nostress/Eu/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Eu ─────────────────────────────
+  Direct integral MRT : 431.71 ps
+  Bi-exp  A=0.527  tau1=358.06 ps  tau2=525.99 ps  <tau>=437.43 ps
+  KWW     tau=430.60 ps  beta=0.990  <tau>=432.50 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Eu/Eu_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-D3-nostress/Eu/Eu_convergence.png
+  tau(C=1/e) = 423.746 ps  block SEM=31.693 (5 blocks)
+  block integral MRT (5 blocks): SEM=28.875 ps  std=64.566 ps  n_ok=5
+=== done ===

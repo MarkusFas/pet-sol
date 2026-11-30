@@ -27,9 +27,9 @@ from plot_scan_figure import load_summary, ions_both
 HERE = Path(__file__).resolve().parent
 MODELS = ("pet-mad", "pet-sol", "pet-sol-d3")
 GROUPS = ("alkali", "alkaline_earth", "halide", "lanthanide")
-# (model, ion) pairs left out of the dF vs ln<tau> plots. Empty: PET-MAD At (covalent H2O-At-OH species,
-# first O shell at 2.2 A) is shown like every other system (user request 2026-10-26)
-MRT_EXCLUDE = set()
+# (model, ion) pairs left out of the dF vs ln<tau> plots: At for every model (left out of the paper, user request
+# 2026-11-20; until then PET-MAD At was shown like every other system, user request 2026-10-26)
+MRT_EXCLUDE = {(m, "At") for m in MODELS}
 
 
 @ps.acs

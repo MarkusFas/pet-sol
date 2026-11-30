@@ -1,0 +1,16 @@
+# Self-diffusion coefficients from Kabylda et al., "SO3LR Tauri", arXiv:2611.06237 (2026), Table S19 (SI p. 48), in
+# 1e-9 m^2/s (their A^2/ns / 100). Experiment and experimental shear viscosity eta (mPa s) at ~298 K, with the
+# references cited there (Holz et al. 2000, Hurle et al. 1985, McCool & Woolf 1972, CRC, ...). SO3LR-T-M: 300 K NPT,
+# four replicas, raw (PBC) and Yeh-Hummer corrected with the experimental eta (+YH); OPLS4: "reference simulation
+# data" as quoted there, raw and +YH. Only the solvents of "Simulated Solvent Properties.csv" (names as there).
+Solvent,D_exp_298K,eta_exp_298K_mPas,SO3LR-T-M raw,SO3LR-T-M raw err,SO3LR-T-M +YH,OPLS4 raw,OPLS4 +YH
+Water,2.30,0.89,0.96,0.01,1.19,2.29,2.41
+Methanol,2.40,0.544,1.61,0.04,1.94,3.46,3.66
+Ethanol,1.08,1.09,0.91,0.05,1.09,1.35,1.45
+Acetic acid,1.20,1.06,0.07,0.01,0.25,0.62,0.72
+"N,N-dimethylformamide",1.62,0.794,0.77,0.05,0.98,1.00,1.14
+Dimethyl sulfoxide,0.73,1.99,0.95,0.04,1.04,0.60,0.66
+Tetrahydrofuran,2.75,0.456,2.21,0.07,2.59,2.34,2.59
+Benzene,2.14,0.604,0.84,0.04,1.12,1.58,1.77
+Hexane,4.20,0.30,3.58,0.11,4.13,3.71,4.05
+Tetrachloromethane,1.29,0.908,0.58,0.03,0.76,,

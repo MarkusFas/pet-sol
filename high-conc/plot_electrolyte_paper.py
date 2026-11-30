@@ -5,7 +5,7 @@ Paper figure: 1 M electrolyte observables, three models vs. experiment (full wid
 Nine panels, x = salt (NaCl, CaCl2, CsCl), one marker per model (plotstyle.MODEL_STYLE; PET-SOL-S + D3
 drawn open), experiment as a dashed segment over each salt:
   (a-c) self-diffusion D of cation / anion / water: pooled MSD (20-250 ps), Yeh-Hummer corrected with the
-        experimental solution viscosity (as the paper table), replica SEM. Exp.: ~1 M tracer/NMR values from experimental_diffusivity_1M.csv (shared with the table).
+        model's own pure-water viscosity (as the paper table), replica and viscosity SEM. Exp.: ~1 M tracer/NMR values from experimental_diffusivity_1M.csv (shared with the table).
   (d)   Gamma = d ln a / d ln c (KBI, u2 weights, block mean +- SEM). Exp.: Pitzer at the simulated molality.
   (e)   first-shell cation-O peak position (parabolic interpolation of the max bin).
         Exp. (LAXS): Na+ 2.43, Cs+ 3.07 (Mahler & Persson 2012); Ca2+ 2.46 (Jalilehvand et al. 2001).
@@ -17,7 +17,8 @@ drawn open), experiment as a dashed segment over each salt:
         from the first production frame on, which breaks the frame-0 H->O assignment (C2 does not decay).
   (h)   intermittent H-bond relaxation tau_mean(cation shell) / tau_mean(bulk) (hbond/hbond_summary.csv,
         amplitude-weighted mean of the biexponential fit), replica SEM propagated; dotted line = 1.
-  (i)   water-exchange MRT around the cation (IMM, geometric lag grid), mean +- SEM over ion instances;
+  (i)   water-exchange MRT around the cation (IMM, geometric lag grid, n(r)-inflection shell cutoff from
+        results-v3-mrt-cdf), mean +- SEM over ion instances;
         simulation only, log axis.
 
 Input: /home/fasching/PET-SOL/high-conc/1M/results-v3 (read-only).
@@ -37,12 +38,13 @@ import plotstyle as ps  # noqa: E402
 R = Path("/home/fasching/PET-SOL/high-conc/1M/results-v3")
 OUT = Path(__file__).resolve().parent / "paper-figures" / "electrolyte_observables_1M"
 EXP_D_CSV = Path(__file__).resolve().parent / "experimental_diffusivity_1M.csv"
+R_MRT = R.parent / "results-v3-mrt-cdf"   # MRT with the n(r)-inflection shell cutoff (1M/run-mrt-cdf.sh)
 
 # model dir, comparison-csv label, plotstyle id
 MODELS = [("pet_sol-s-best_nostress", "solvent (no D3)", "pet-sol"),
           ("pet_sol-s-best_nostress_D3_r20", "solvent + D3", "pet-sol-d3"),
           ("pet-mad-1.5-s_40nn_nostress", "base (PET-MAD)", "pet-mad")]
-OPEN = {"pet-sol-d3"}                       # drawn with an open marker
+OPEN = set()                                 # models drawn with an open marker (none since PET-SOL-S + D3 is green)
 # salt dir, comparison-csv label, x tick label, cation, LAXS r_peak, LAXS CN
 SALTS = [("NaCl1_1.0M", "NaCl", "NaCl", "Na", 2.43, 6),
          ("CaCl2_1.0M", "CaCl$_2$", r"CaCl$_2$", "Ca", 2.46, 8),
@@ -51,7 +53,9 @@ DX = 0.22                                    # model offset within a salt
 EXP_HALF = 0.38                              # half width of the experiment segment
 EXP_STYLE = dict(color="black", ls="--", lw=1.0)
 # replicas left out of the reorientation analysis: (model dir, salt dir) -> replica ids
-EXCLUDE_REORIENTATION = {("pet-mad-1.5-s_40nn_nostress", "NaCl1_1.0M"): {1}}   # H3O+/OH- pair in the box
+EXCLUDE_REORIENTATION = {("pet-mad-1.5-s_40nn_nostress", "NaCl1_1.0M"): {1},    # H3O+/OH- pair in the box
+                         ("pet-mad-1.5-s_40nn_nostress", "CaCl2_1.0M"): {0}}    # same (2026-11-17: 1 H3O+ + 1 OH- in
+                         # frame 0 of cleaned-trj.xyz; tau_reor of every population ~13 ps vs ~2.4 ps bulk in reps 1-3)
 
 
 def peak(f, lo, hi):
@@ -117,7 +121,7 @@ def collect():
             add = lambda panel, v, e, x: rows.append(dict(panel=panel, salt=sd, model=mid, value=v, err=e, exp=x))
             for sp in ("cation", "anion", "water"):
                 d = dif[(dif.salt == slab) & (dif.species == sp) & (dif.model == mlab)].iloc[0]
-                add(f"D_{sp}", d.D_msd_YH_expvisc, d.D_msd_YH_expvisc_err, dexp[sd, sp])
+                add(f"D_{sp}", d.D_msd_YH, d.D_msd_YH_err, dexp[sd, sp])
             a = act[(act.salt == slab) & (act.model == mlab)].iloc[0]
             add("Gamma", a.gamma_md_mean, a.gamma_md_sem, act[act.salt == slab].gamma_exp.mean())
             rdf = R / mdir / sd / f"{cat}O.csv"
@@ -125,7 +129,7 @@ def collect():
             add("CN", cn_min(rdf, rho_O(mdir, sd), r_exp), np.nan, cn_exp)
             add("tau_ratio", *reorientation_ratio(mdir, sd), np.nan)
             add("hb_ratio", *hbond_ratio(mdir, sd), np.nan)
-            m = pd.read_csv(R / mdir / sd / f"mrt_{cat}_summary.csv").iloc[0]
+            m = pd.read_csv(R_MRT / mdir / sd / f"mrt_{cat}_summary.csv").iloc[0]
             add("MRT", m.mrt_imm_mean, m.mrt_imm_sem, np.nan)
     return pd.DataFrame(rows)
 

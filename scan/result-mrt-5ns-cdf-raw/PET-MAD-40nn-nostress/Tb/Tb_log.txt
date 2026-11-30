@@ -1,0 +1,14 @@
+=== Tb (ion=Tb, cutoff=3.274 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.274 A (peak at r=2.387 A, width=0.89 A)
+traj: /home/fasching/pet-sol/scan/PET-MAD-40nn/petmad/Tb/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Tb ─────────────────────────────
+  Direct integral MRT : 639.51 ps
+  Bi-exp  A=0.006  tau1=692.69 ps  tau2=692.71 ps  <tau>=692.71 ps
+  KWW     tau=692.71 ps  beta=1.000  <tau>=692.71 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-MAD-40nn-nostress/Tb/Tb_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-MAD-40nn-nostress/Tb/Tb_convergence.png
+  tau(C=1/e) = 691.116 ps  block SEM=39.162 (3 blocks)
+  block integral MRT (5 blocks): SEM=51.942 ps  std=116.145 ps  n_ok=5
+=== done ===

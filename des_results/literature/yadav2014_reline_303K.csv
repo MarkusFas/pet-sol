@@ -1,0 +1,13 @@
+# Experimental density and viscosity of aqueous reline (ChCl:urea 1:2) at 303.15 K and 0.1 MPa, Yadav & Pandey,
+# J. Chem. Eng. Data 2014, 59, 2221 (doi 10.1021/je5001796), as tabulated in the SI of Celebi et al., J. Phys. Chem. B
+# 2019 (experimental columns next to the GAFF results). Composition given as water mass fraction; x_w converted with
+# the DES counted as three molecules (1 ChCl + 2 urea, mean molar mass (139.62 + 2*60.06)/3), water 18.015 g/mol.
+system,T_K,water_wt_pct,x_w,density_g_cm3,viscosity_mPa_s
+chcl_urea,303.15,0,0,1.1945,527.28
+chcl_urea,303.15,2,0.0893,1.1900,216.72
+chcl_urea,303.15,5,0.2019,1.1833,88.04
+chcl_urea,303.15,20,0.5458,1.1510,9.15
+chcl_urea,303.15,40,0.7621,1.1099,2.76
+chcl_urea,303.15,60,0.8782,1.0707,1.46
+chcl_urea,303.15,80,0.9506,1.0328,1.05
+chcl_urea,303.15,100,1,0.9954,0.80

@@ -30,9 +30,18 @@ result, not a silently-degraded one.
 Also computed: an independent MSD/Einstein-relation estimate per species per
 replica, via MDAnalysis's `EinsteinMSD` (FFT algorithm, needs `tidynamics`)
 on the same dump's unwrapped positions, with D from a linear fit
-(`scipy.stats.linregress`) to a window of the MSD curve (`--msd-fit-start-
-frac`/`--msd-fit-end-frac`, default the 10-50% range of the available lag
-times) and a log-log-slope sanity check that the fit window is actually in
+(`scipy.stats.linregress`) to an absolute window of the MSD curve
+(`--msd-fit-start-ps`/`--msd-fit-end-ps`, default 20-250 ps: past the
+ballistic/cage regime, and short enough relative to the trajectory that a
+~10-ion MSD is still well averaged; the legacy 10-50% fractional window,
+`--msd-fit-*-frac` with `--msd-fit-end-ps 0`, put the fit at 250-1250 ps of a
+2.5 ns replica where relative MSD noise reaches ~20-50%). Replicas are also
+POOLED: their ion-averaged MSD curves are averaged, fitted once
+(`D_msd_pooled`), and the uncertainty is the SEM over the per-replica D
+values (`D_msd_pooled_sem`) -- the pooled curve is written to
+`msd_pooled_<species>_<symbol>.csv`. The older inverse-variance combination
+(`D_msd_combined`) is kept for comparison only; its weights come from the
+naive stderr below and understate the real spread and a log-log-slope sanity check that the fit window is actually in
 the diffusive regime (slope ~1; flagged, not silently trusted, otherwise).
 IMPORTANT: `linregress`'s stderr on the fitted slope assumes independent
 residuals, but successive MSD(t) points are highly autocorrelated (they
@@ -230,7 +239,8 @@ def load_all_species_velocities(traj_path, species_symbols, start=0):
 # --------------------------------------------------------------------------
 
 def compute_replica_msd_D(u, atom_type, frame_dt_ps, fit_start_frac, fit_end_frac,
-                           unit=DEFAULT_UNIT, regime_tol=0.3, plot_info=None):
+                           unit=DEFAULT_UNIT, regime_tol=0.3, plot_info=None,
+                           fit_start_ps=None, fit_end_ps=None):
     """u: an already-loaded MDAnalysis Universe for this replica (reused
     across species to avoid re-parsing the trajectory 3x). Fits D from the
     slope of MSD(t) = 6*D*t + const over the window
@@ -242,7 +252,14 @@ def compute_replica_msd_D(u, atom_type, frame_dt_ps, fit_start_frac, fit_end_fra
     diagnostic PNG to `plot_info['path']`, annotated with D, R^2, log-log
     slope, and regime_ok. A plotting failure is caught internally and
     recorded in `result['msd_plot_error']` -- it never affects the numeric
-    D_msd result."""
+    D_msd result.
+
+    Fit window: if fit_start_ps/fit_end_ps are given (default from the CLI:
+    20-250 ps) the window is that absolute lag range, otherwise the
+    fit_*_frac fractions of the available lag range (legacy 10-50 %, which on a
+    2.5 ns replica means 250-1250 ps where a ~10-ion MSD is poorly averaged).
+    The averaged per-ion MSD curve is returned as result['_msd_curve'] (not
+    written to the per-replica CSV) so replicas can be pooled."""
     result = {"D_msd": None, "D_msd_err_naive": None,
               "msd_loglog_slope": None, "msd_regime_ok": False,
               "msd_r_squared": None}
@@ -258,8 +275,14 @@ def compute_replica_msd_D(u, atom_type, frame_dt_ps, fit_start_frac, fit_end_fra
         nfr = len(msd)
         lag_ps = np.arange(nfr) * frame_dt_ps
 
-        i0 = max(1, int(fit_start_frac * nfr))
-        i1 = min(nfr - 1, max(i0 + 3, int(fit_end_frac * nfr)))
+        if fit_start_ps is not None and fit_end_ps is not None and fit_end_ps > 0:
+            i0 = max(1, int(round(fit_start_ps / frame_dt_ps)))
+            i1 = min(nfr - 1, max(i0 + 3, int(round(fit_end_ps / frame_dt_ps))))
+        else:
+            i0 = max(1, int(fit_start_frac * nfr))
+            i1 = min(nfr - 1, max(i0 + 3, int(fit_end_frac * nfr)))
+        result["msd_fit_window_ps"] = (float(lag_ps[i0]), float(lag_ps[i1]))
+        result["_msd_curve"] = np.asarray(msd, dtype=float)
         if i1 <= i0 + 2:
             result["msd_error"] = "trajectory too short for the requested fit window"
             return result
@@ -268,6 +291,7 @@ def compute_replica_msd_D(u, atom_type, frame_dt_ps, fit_start_frac, fit_end_fra
             loglog_slope, loglog_intercept = np.polyfit(
                 np.log(lag_ps[i0:i1]), np.log(msd[i0:i1]), 1)
         result["msd_loglog_slope"] = float(loglog_slope)
+        result["msd_loglog_intercept"] = float(loglog_intercept)
         result["msd_regime_ok"] = bool(abs(loglog_slope - 1.0) < regime_tol)
         if not result["msd_regime_ok"]:
             print(f"    WARNING: MSD log-log slope = {loglog_slope:.3f} (expect ~1.0 in "
@@ -283,6 +307,8 @@ def compute_replica_msd_D(u, atom_type, frame_dt_ps, fit_start_frac, fit_end_fra
         # see module docstring.
         result["D_msd_err_naive"] = float(fit.stderr / 6.0 * factor)
         result["msd_r_squared"] = float(fit.rvalue ** 2)
+        result["msd_fit_slope_A2_per_ps"] = float(fit.slope)
+        result["msd_fit_intercept_A2"] = float(fit.intercept)
 
         if plot_info is not None:
             try:
@@ -450,6 +476,52 @@ def _combine_one_method(usable, value_key, err_key, prefix, summary):
         summary[f"{prefix}_inconsistent_across_replicas"] = bool(replica_std > 3 * combined_err)
 
 
+def pooled_msd_fit(rows, frame_dt_ps, unit, fit_start_ps, fit_end_ps, fit_start_frac,
+                    fit_end_frac, curve_path=None):
+    """Pooled-replica MSD estimate for one species: average the per-replica
+    (ion-averaged) MSD curves (4 replicas x ~10 ions = ~40 ions for the ions),
+    fit the same lag window once, and take the uncertainty as the SEM over
+    the per-replica D values (ddof=1, same window) -- NOT the regression
+    stderr of a single autocorrelated curve (Maginn et al., LiveCoMS 1, 6324,
+    2018: errors from independent replicas/intervals). Returns a dict with
+    D_msd_pooled, D_msd_pooled_sem, msd_fit_window_ps and n_replicas_pooled;
+    None values where it cannot be formed."""
+    out = {"D_msd_pooled": None, "D_msd_pooled_sem": None,
+           "msd_fit_window_ps": None, "n_replicas_pooled": 0}
+    use = [r for r in rows if not r.get("too_short") and r.get("_msd_curve") is not None
+           and r.get("msd_regime_ok") and r.get("D_msd") is not None]
+    out["n_replicas_pooled"] = len(use)
+    if not use:
+        return out
+    n = min(len(r["_msd_curve"]) for r in use)
+    curve = np.mean([r["_msd_curve"][:n] for r in use], axis=0)
+    lag_ps = np.arange(n) * frame_dt_ps
+    if fit_start_ps is not None and fit_end_ps is not None and fit_end_ps > 0:
+        i0 = max(1, int(round(fit_start_ps / frame_dt_ps)))
+        i1 = min(n - 1, max(i0 + 3, int(round(fit_end_ps / frame_dt_ps))))
+    else:
+        i0 = max(1, int(fit_start_frac * n))
+        i1 = min(n - 1, max(i0 + 3, int(fit_end_frac * n)))
+    if i1 <= i0 + 2:
+        return out
+    fit = linregress(lag_ps[i0:i1], curve[i0:i1])
+    out["D_msd_pooled"] = float(fit.slope / 6.0 * FACTOR_MSD_BY_UNIT[unit])
+    out["msd_fit_window_ps"] = f"{lag_ps[i0]:.0f}-{lag_ps[i1]:.0f}"
+    if len(use) >= 2:
+        d = np.array([r["D_msd"] for r in use], dtype=float)
+        out["D_msd_pooled_sem"] = float(d.std(ddof=1) / np.sqrt(len(d)))
+    if curve_path is not None:
+        sem = (np.std([r["_msd_curve"][:n] for r in use], axis=0, ddof=1) / np.sqrt(len(use))
+               if len(use) >= 2 else np.full(n, np.nan))
+        import csv
+        with open(curve_path, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["lag_ps", "msd_A2_mean", "msd_A2_sem_over_replicas"])
+            for k in range(n):
+                w.writerow([f"{lag_ps[k]:.4f}", f"{curve[k]:.6g}", f"{sem[k]:.6g}"])
+    return out
+
+
 def combine_replicas(per_replica):
     """per_replica: list of per-replica result dicts (see compute_replica_D /
     compute_replica_msd_D). Returns a summary dict combining the cepstral and
@@ -563,7 +635,8 @@ def process_group(job):
                 msd_result = compute_replica_msd_D(
                     u_msd, species_types[name], frame_dt_ps,
                     job["msd_fit_start_frac"], job["msd_fit_end_frac"],
-                    unit=unit, regime_tol=job["msd_regime_tol"], plot_info=plot_info)
+                    unit=unit, regime_tol=job["msd_regime_tol"], plot_info=plot_info,
+                    fit_start_ps=job["msd_fit_start_ps"], fit_end_ps=job["msd_fit_end_ps"])
                 result.update(msd_result)
             else:
                 result.update({"D_msd": None, "D_msd_err_naive": None,
@@ -575,6 +648,12 @@ def process_group(job):
             result["available_ps"] = available_ps
             result["too_short"] = too_short
             per_species_per_replica[name].append(result)
+            # every replica's MSD(t), also those later excluded from pooling
+            if result.get("_msd_curve") is not None:
+                curve = result["_msd_curve"]
+                np.savetxt(out_dir / f"msd_{name}_{sym}_rep{replica_idx}.csv",
+                           np.column_stack([np.arange(len(curve)) * frame_dt_ps, curve]),
+                           delimiter=",", header="lag_ps,msd_A2", comments="")
 
     # Per-replica CSV
     per_replica_rows = []
@@ -589,6 +668,10 @@ def process_group(job):
                 f"D_msd_{unit}": r.get("D_msd"), f"D_msd_err_naive_{unit}": r.get("D_msd_err_naive"),
                 "msd_loglog_slope": r.get("msd_loglog_slope"), "msd_regime_ok": r.get("msd_regime_ok"),
                 "msd_r_squared": r.get("msd_r_squared"),
+                "msd_fit_slope_A2_per_ps": r.get("msd_fit_slope_A2_per_ps"),
+                "msd_fit_intercept_A2": r.get("msd_fit_intercept_A2"),
+                "msd_loglog_intercept": r.get("msd_loglog_intercept"),
+                "msd_fit_window_ps": r.get("msd_fit_window_ps"),
             })
     if per_replica_rows:
         import csv
@@ -606,12 +689,18 @@ def process_group(job):
             print(f"[{label}] species '{name}' ({species_symbols[name]}): no usable "
                   f"replicas -- reporting None rather than fabricating a value")
             empty = combine_replicas([])
+            empty.update({"D_msd_pooled": None, "D_msd_pooled_sem": None,
+                          "msd_fit_window_ps": None, "n_replicas_pooled": 0})
             empty["species"] = name
             empty["symbol"] = species_symbols[name]
             empty["unit"] = unit
             summary_rows.append(empty)
             continue
         combined = combine_replicas(rows)
+        combined.update(pooled_msd_fit(
+            rows, frame_dt_ps, unit, job["msd_fit_start_ps"], job["msd_fit_end_ps"],
+            job["msd_fit_start_frac"], job["msd_fit_end_frac"],
+            curve_path=out_dir / f"msd_pooled_{name}_{species_symbols[name]}.csv"))
         combined["species"] = name
         combined["symbol"] = species_symbols[name]
         combined["unit"] = unit
@@ -624,7 +713,9 @@ def process_group(job):
               f"D_msd = {combined['D_msd_combined']} +/- {combined['D_msd_combined_err']} "
               f"{unit} (n={combined['n_replicas_used_msd']}, "
               f"replica_std={combined['D_msd_replica_std']}, "
-              f"inconsistent={combined['msd_inconsistent_across_replicas']})")
+              f"inconsistent={combined['msd_inconsistent_across_replicas']}); "
+              f"D_msd_pooled = {combined['D_msd_pooled']} +/- {combined['D_msd_pooled_sem']} {unit} "
+              f"(window {combined['msd_fit_window_ps']} ps, n={combined['n_replicas_pooled']})")
 
     import csv
     summary_path = out_dir / "diffusivity_summary.csv"
@@ -637,7 +728,8 @@ def process_group(job):
                   "D_msd_combined", "D_msd_combined_err",
                   "D_msd_replica_mean", "D_msd_replica_std",
                   "msd_inconsistent_across_replicas",
-                  "D_vacf_mean", "D_vacf_std", "n_vacf_physical"]
+                  "D_vacf_mean", "D_vacf_std", "n_vacf_physical",
+                  "D_msd_pooled", "D_msd_pooled_sem", "msd_fit_window_ps", "n_replicas_pooled"]
     with open(summary_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
@@ -676,6 +768,14 @@ def main():
                          help="Minimum available trajectory length (ps) for a replica's "
                               "cepstral fit to be trusted/included in the combined estimate "
                               "(default: 100.0)")
+    parser.add_argument("--msd-fit-start-ps", type=float, default=20.0,
+                         help="Start of the MSD fit window in ps (default 20: past the ballistic/"
+                              "cage regime). With --msd-fit-end-ps this takes precedence over "
+                              "the legacy --msd-fit-*-frac window.")
+    parser.add_argument("--msd-fit-end-ps", type=float, default=250.0,
+                         help="End of the MSD fit window in ps (default 250, i.e. t/T <= 0.1 on a "
+                              "2.5 ns replica where a ~10-ion MSD is still well averaged). "
+                              "Set <= 0 to use the legacy fractional window.")
     parser.add_argument("--msd-fit-start-frac", type=float, default=0.1,
                          help="Start of the MSD linear-fit window, as a fraction of the "
                               "available lag-time range (default: 0.1)")
@@ -727,6 +827,8 @@ def main():
             "frame_dt_fs": args.frame_dt_fs,
             "min_ps": args.min_ps,
             "unit": args.unit,
+            "msd_fit_start_ps": args.msd_fit_start_ps,
+            "msd_fit_end_ps": args.msd_fit_end_ps,
             "msd_fit_start_frac": args.msd_fit_start_frac,
             "msd_fit_end_frac": args.msd_fit_end_frac,
             "msd_regime_tol": args.msd_regime_tol,

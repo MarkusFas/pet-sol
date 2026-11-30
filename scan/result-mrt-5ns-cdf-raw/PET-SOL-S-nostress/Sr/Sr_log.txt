@@ -1,0 +1,14 @@
+=== Sr (ion=Sr, cutoff=3.435 A [rdf]) ===
+  cutoff detail: RDF-derived cutoff r=3.435 A (peak at r=2.595 A, width=0.84 A)
+traj: /home/fasching/pet-sol/scan/PET-SOL-S-nostress/Sr/cleaned-trj.xyz
+loaded 10000 frames after :100000:10 slicing (5000.0 ps)
+
+── IMM results: Sr ─────────────────────────────
+  Direct integral MRT : 63.35 ps
+  Bi-exp  A=0.090  tau1=63.44 ps  tau2=63.44 ps  <tau>=63.44 ps
+  KWW     tau=63.44 ps  beta=1.000  <tau>=63.44 ps
+  Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Sr/Sr_imm.png
+  -> Saved: result-mrt-5ns-cdf-raw/PET-SOL-S-nostress/Sr/Sr_convergence.png
+  tau(C=1/e) = 63.544 ps  block SEM=2.827 (5 blocks)
+  block integral MRT (5 blocks): SEM=4.041 ps  std=9.036 ps  n_ok=5
+=== done ===

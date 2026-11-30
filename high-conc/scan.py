@@ -276,6 +276,7 @@ def process_group(job):
     n_blocks = job["n_blocks"]
     nbins = job["nbins"]
     tstart = job["tstart"]
+    last_frames = job.get("last_frames")
     save_block_csv = job["save_block_csv"]
 
     label = f"{salt}_{molarity}M_{model}"
@@ -356,7 +357,8 @@ def process_group(job):
     blocks_per_universe = []
     for replica_idx, u in universes:
         num_frames = len(u.trajectory)
-        frame_indices = list(range(tstart, num_frames))  # chronological, not shuffled
+        first = max(tstart, num_frames - last_frames) if last_frames else tstart
+        frame_indices = list(range(first, num_frames))  # chronological, not shuffled
         block_size = len(frame_indices) // blocks_per_replica
         if block_size == 0:
             print(f"[{label}] WARNING: replica {replica_idx} has only "
@@ -430,6 +432,9 @@ def main():
     parser.add_argument("--models", nargs="+", default=None,
                          help="Only process these model names, default: all found")
     parser.add_argument("--start", type=int, default=0, help="First frame to use, per replica")
+    parser.add_argument("--last-frames", type=int, default=None,
+                         help="Use only the last N frames of EACH replica (applied per replica, so replicas of "
+                              "different length all contribute the same trailing time window); default: all")
     parser.add_argument("--blocks", type=int, default=12,
                          help="Target total number of blocks, distributed evenly across "
                               "the available replicas of each group (default: 12)")
@@ -471,6 +476,7 @@ def main():
             "n_blocks": args.blocks,
             "nbins": args.nbins,
             "tstart": args.start,
+            "last_frames": args.last_frames,
             "save_block_csv": not args.no_block_csv,
         }
         for key, reps in groups.items()

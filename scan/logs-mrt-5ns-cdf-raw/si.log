@@ -1,0 +1,114 @@
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/fasching/miniforge3/envs/highconc-env/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+  wrote paper-figures-cdf-raw/mrt-dF/pet-mad/mrt_dF_alkali.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-mad/mrt_dF_alkaline_earth.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-mad/mrt_dF_halide.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-mad/mrt_dF_lanthanide.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-sol/mrt_dF_alkali.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-sol/mrt_dF_alkaline_earth.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-sol/mrt_dF_halide.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-sol/mrt_dF_lanthanide.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-sol-d3/mrt_dF_alkali.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-sol-d3/mrt_dF_alkaline_earth.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-sol-d3/mrt_dF_halide.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/pet-sol-d3/mrt_dF_lanthanide.png / .pdf
+  wrote paper-figures-cdf-raw/uq_dF_sigma_vs_difference.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/mrt_dF_grid.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/all-models/mrt_dF_alkali.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/all-models/mrt_dF_alkaline_earth.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/all-models/mrt_dF_halide.png / .pdf
+  wrote paper-figures-cdf-raw/mrt-dF/all-models/mrt_dF_lanthanide.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/At_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Ba_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Be_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Br_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Ca_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Ce_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Cl_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Cs_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Dy_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Er_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Eu_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/F_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Fr_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Gd_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Ho_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/I_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/K_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/La_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Li_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Lu_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Mg_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Na_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Nd_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Pm_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Pr_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Ra_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Rb_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Sm_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Sr_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Tb_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Tm_rdf_compare.png / .pdf
+  wrote paper-figures-cdf-raw/rdf-compare/Yb_rdf_compare.png / .pdf

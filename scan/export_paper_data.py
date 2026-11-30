@@ -38,6 +38,7 @@ accumulated bin by bin and interpolated at rc between bin edges. sigma_committee
 members (bins with < CN_MIN_COUNTS baseline pairs held at g0); sigma_sampling: std over the scan.py block RDFs <Ion>O_block*.csv / sqrt(n_blocks).
 """
 import argparse
+import os
 import csv
 from pathlib import Path
 
@@ -51,6 +52,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import plotstyle as ps
 
 HERE = Path(__file__).resolve().parent
+# LLPR reweighting results live next to the scan trajectories, outside the repo (since 2026-11-30)
+LLPR_RESULT = Path(os.environ.get("PETSOL_SCAN_RUNS", "/home/fasching/PET-SOL/scan")) / "llpr-result"
 MRT_DIR = "result-mrt-5ns"     # run-mrt-5ns.sh: first 5 ns, log lag grid, 5-block SEM
 
 # model id (plotstyle) -> (simpleF folder, scan.py RDF folder, MRT folder). Ions without a simpleF file
@@ -160,7 +163,7 @@ def vertex(r, g, k):
 def systems(llpr, rdf, suffix):
     """Yield (ion, dict(r, g0, g_ens (nb, M), counts), metadata) per ion: from the simpleF file if it exists,
     else from the scan.py RDF (no members, counts unknown). Ions: union of both sources."""
-    simple = HERE / "llpr-result/simpleF" / llpr
+    simple = LLPR_RESULT / "simpleF" / llpr
     have = {f.name.removesuffix(suffix): f for f in simple.glob(f"*{suffix}")} if simple.is_dir() else {}
     rdf_dirs = {p.name: p for p in (HERE / "result" / rdf).iterdir() if (p / f"{p.name}O.csv").is_file()}
     for ion in sorted(set(have) | set(rdf_dirs)):
