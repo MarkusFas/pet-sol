@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
 SI table of first-shell ion--O properties for all ions x models, from scan/paper-data (export_paper_data.py):
+(paper notation, as in the PMF W(r): r_min = PMF minimum = first RDF peak, r_max = PMF barrier = first RDF minimum;
+the code keeps the RDF names, so the code's r_max is the paper's r_min and vice versa)
 r_max = argmin F, g_max, r_min (first RDF minimum = barrier top), g_min, dF +- committee sigma,
 CN (integrated to r_min), r_c (inflection of the running coordination number n(r) = first minimum of r^2 g(r)
 on the raw RDF, MRT shell), <tau> +- block SEM. r_max (three-bin parabolic
@@ -67,12 +69,12 @@ def rows(d):
     i = int(np.argmin(np.abs(d["r"] - g("r_max")))) if np.isfinite(g("r_max")) else None
     j = int(np.argmin(np.abs(d["r"] - g("r_min")))) if np.isfinite(g("r_min")) else None
     return {
-        r"$r_\mathrm{max}=\arg\min F$ (\AA)": pm(g("r_max"), g("r_max_sigma_committee"), ".2f"),
+        r"$r_\mathrm{min}=\arg\min W$ (\AA)": pm(g("r_max"), g("r_max_sigma_committee"), ".2f"),
         r"$g_\mathrm{max}$": num(d["g"][i] if i is not None else np.nan, ".2f"),
-        r"$r_\mathrm{min}$ (\AA)": pm(g("r_min"), g("r_min_sigma_committee"), ".2f"),
+        r"$r_\mathrm{max}$ (\AA)": pm(g("r_min"), g("r_min_sigma_committee"), ".2f"),
         r"$g_\mathrm{min}$": sig(d["g"][j] if j is not None else np.nan),
         r"$\Delta F$ ($k_\mathrm{B}T$)": pm(g("dF"), g("dF_sigma_committee"), ".2f"),
-        r"CN (to $r_\mathrm{min}$)": num(g("cn"), ".1f"),
+        r"CN (to $r_\mathrm{max}$)": num(g("cn"), ".1f"),
         r"$r_\mathrm{c}$, inflection of $n(r)$ (\AA)": num(g("mrt_cutoff_A"), ".2f"),
         r"$\langle\tau\rangle$ (ps)": tau(d),
     }
@@ -86,11 +88,11 @@ def main():
     args = ap.parse_args()
     lines = [
         r"\begin{longtable}{@{}l r r r@{}}",
-        r"\caption{First-shell ion--O properties across the three MLIP variants: position $r_\mathrm{max}$ "
-        r"and height $g_\mathrm{max}$ of the first RDF peak (the minimum of the PMF, $\arg\min F$), position "
-        r"$r_\mathrm{min}$ and height $g_\mathrm{min}$ of the following first minimum (the barrier top), "
+        r"\caption{First-shell ion--O properties across the three MLIP variants: position $r_\mathrm{min}$ "
+        r"and height $g_\mathrm{max}$ of the first RDF peak (the minimum of the PMF, $\arg\min W$), position "
+        r"$r_\mathrm{max}$ and height $g_\mathrm{min}$ of the following first minimum (the barrier top), "
         r"$\Delta F = k_\mathrm{B}T\ln(g_\mathrm{max}/g_\mathrm{min})$, the coordination number integrated to "
-        r"$r_\mathrm{min}$, the shell boundary $r_\mathrm{c}$ used for the residence time (inflection point of the running "
+        r"$r_\mathrm{max}$, the shell boundary $r_\mathrm{c}$ used for the residence time (inflection point of the running "
         r"coordination number $n(r)$, i.e.\ the first minimum of $r^2 g(r)$), and "
         r"the mean residence time $\langle\tau\rangle$ with its standard error over five 1\,ns blocks. "
         r"$\langle\tau\rangle > 2.5$\,ns marks residence times beyond half of the 5\,ns trajectory, which are "
