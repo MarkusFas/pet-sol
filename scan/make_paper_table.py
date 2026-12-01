@@ -70,9 +70,9 @@ def rows(d):
     j = int(np.argmin(np.abs(d["r"] - g("r_min")))) if np.isfinite(g("r_min")) else None
     return {
         r"$r_\mathrm{min}=\arg\min W$ (\AA)": pm(g("r_max"), g("r_max_sigma_committee"), ".2f"),
-        r"$g_\mathrm{max}$": num(d["g"][i] if i is not None else np.nan, ".2f"),
-        r"$r_\mathrm{max}$ (\AA)": pm(g("r_min"), g("r_min_sigma_committee"), ".2f"),
-        r"$g_\mathrm{min}$": sig(d["g"][j] if j is not None else np.nan),
+        r"$g_\mathrm{max}=g(r_\mathrm{min})$": num(d["g"][i] if i is not None else np.nan, ".2f"),
+        r"$r_\mathrm{max}=\arg\max W$ (\AA)": pm(g("r_min"), g("r_min_sigma_committee"), ".2f"),
+        r"$g_\mathrm{min}=g(r_\mathrm{max})$": sig(d["g"][j] if j is not None else np.nan),
         r"$\Delta F$ ($k_\mathrm{B}T$)": pm(g("dF"), g("dF_sigma_committee"), ".2f"),
         r"CN (to $r_\mathrm{max}$)": num(g("cn"), ".1f"),
         r"$r_\mathrm{c}$, inflection of $n(r)$ (\AA)": num(g("mrt_cutoff_A"), ".2f"),
