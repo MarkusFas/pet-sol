@@ -43,7 +43,7 @@ OUT = Path(__file__).resolve().parent / "paper-figures" / "electrolyte_1M_panels
 PANELS = [  # key, y label, reference line at 1
     ("D_ratio", r"$D_\mathrm{cation}/D_\mathrm{water}$", False),
     ("Gamma", r"$\Gamma = \partial\ln a_\pm/\partial\ln m$", False),
-    ("r_max", r"cation--O $r_\mathrm{max}$ (\AA)", False),
+    ("r_max", r"cation--O $r_\mathrm{min}$ (\AA)", False),
     ("CN_CIP", r"CIP: Cl$^-$ per cation", False),
     ("reor_ratio", r"$\tau_\mathrm{reor}^\mathrm{cation\,shell}/\tau_\mathrm{reor}^\mathrm{bulk}$", True),
 ]
