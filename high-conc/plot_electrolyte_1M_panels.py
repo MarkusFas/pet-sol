@@ -7,14 +7,16 @@ experiment as a dashed segment (a range as a shaded band) over each salt:
       D_msd_YH (model pure-water viscosity) as the table, SEMs propagated. Exp.: experimental_diffusivity_1M.csv.
   (b) Gamma = d ln a / d ln m (KBI, u2, molality scale as the table), block SEM. Exp.: Pitzer at the
       simulated molality, mean over the models.
-  (c) cation-O first-peak position r_max (three-bin parabolic vertex of the pooled RDF), SEM over the 12 block
+  (c) cation-O first-peak position r_max (paper r_min; three-bin parabolic vertex of the pooled RDF), SEM over the 12 block
       RDFs (4 replicas x 3). Exp.: EXP_RMAX, range of the cation-O distances of the chloride solutions
       compiled by Ohtaki & Radnai (Na+: and Galib et al. 2017), drawn as a shaded band.
-  (d) contact-ion-pair coordination number: Cl- per cation within the first minimum of the cation-Cl RDF,
-      4 pi rho_Cl int_0^rmin g r^2 dr; SEM over the 12 block RDFs at the same rmin.
+  (d) contact-ion-pair coordination number: Cl- per cation within the first minimum of the cation-Cl RDF
+      (paper r_max), 4 pi rho_Cl int_0^rmin g r^2 dr; SEM over the 12 block RDFs at the same rmin.
   (e) water reorientation tau_mean(cation shell) / tau_mean(bulk) of C2(t), shell = first minimum of the
       cation-O RDF (results-v3-shellmin), replica means, SEM propagated; dotted line = 1. PET-MAD-1.5-S NaCl
       replica 1 excluded (plot_electrolyte_paper.EXCLUDE_REORIENTATION, autoionized H3O+/OH- pair).
+Notation: keys/variables follow the RDF (r_max = first g(r) peak, rmin = first g(r) minimum); the paper
+uses the PMF W(r) = -kT ln g, so code r_max = paper r_min = argmin W and code rmin = paper r_max.
 structure() and EXP_RMAX are shared with make_high_conc_table.py (r_max and CN columns).
 MgCl2 (added 2026-11-17): no experimental D at 1 M and no sourced r_max range here -> no experiment marks in (a), (c);
 (d) is 0 when the cation-Cl RDF has no interior maximum below 4 A (Mg: monotonic rise to the solvent-shared peak).
