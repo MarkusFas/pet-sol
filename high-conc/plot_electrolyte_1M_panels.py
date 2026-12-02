@@ -13,7 +13,7 @@ experiment as a dashed segment (a range as a shaded band) over each salt:
   (d) contact-ion-pair coordination number: Cl- per cation within the first minimum of the cation-Cl RDF
       (paper r_max), 4 pi rho_Cl int_0^rmin g r^2 dr; SEM over the 12 block RDFs at the same rmin.
   (e) water reorientation tau_mean(cation shell) / tau_mean(bulk) of C2(t), shell = first minimum of the
-      cation-O RDF (results-v3-shellmin), replica means, SEM propagated; dotted line = 1. PET-MAD-1.5-S NaCl
+      cation-O RDF (results-v3-shellmin), replica means, SEM propagated. PET-MAD-1.5-S NaCl
       replica 1 excluded (plot_electrolyte_paper.EXCLUDE_REORIENTATION, autoionized H3O+/OH- pair).
 Notation: keys/variables follow the RDF (r_max = first g(r) peak, rmin = first g(r) minimum); the paper
 uses the PMF W(r) = -kT ln g, so code r_max = paper r_min = argmin W and code rmin = paper r_max.
@@ -47,7 +47,7 @@ PANELS = [  # key, y label, reference line at 1
     ("Gamma", r"$\Gamma = \partial\ln a_\pm/\partial\ln m$", False),
     ("r_max", r"cation--O $r_\mathrm{min}$ (\AA)", False),
     ("CN_CIP", r"CIP: Cl$^-$ per cation", False),
-    ("reor_ratio", r"$\tau_\mathrm{reor}^\mathrm{cation\,shell}/\tau_\mathrm{reor}^\mathrm{bulk}$", True),
+    ("reor_ratio", r"$\tau_\mathrm{reor}^\mathrm{cation\,shell}/\tau_\mathrm{reor}^\mathrm{bulk}$", False),
 ]
 # experimental cation-O distance r_MO (A) per salt dir: (min, max) over the chloride solutions (CaCl2, CsCl, MgCl2,
 # NaCl rows; Ca2+: second distance of the split 3 + 6 shell left out) of Ohtaki & Radnai, Chem. Rev. 93, 1157
