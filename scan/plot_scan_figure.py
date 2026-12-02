@@ -4,7 +4,7 @@ Combined scan figure from the data of export_paper_data.py (scan/paper-data/: pe
 
     main (scan_figure):
     (a) dF vs r(argmin W), PET-MAD and PET-SOL overlaid; error bars: LLPR committee sigma(dF)
-    (b) PET-MAD committee sigma(dF) vs model difference |dF_SOL - dF_MAD|, log-log, with 1/2/3 sigma lines
+    (b) PET-MAD committee sigma(dF) vs model difference |dF_SOL - dF_MAD|, log-log, with 1/2/3 sigma lines and sigma/2, sigma/3 below the diagonal
     (c) PET-SOL dF vs ln(<tau>/ps) with an OLS fit
     older layouts (--variants): (b) Cs-O PMF of both models (light band: committee sigma, dark band: sampling
     sigma) and (c) dF vs ln(tau) [mrt], sigma vs difference [uq], or Cs-O RDF with the sigma plot as inset in (a) [rdf]
@@ -157,7 +157,9 @@ def panel_uq(ax, summary, ions):
     t = np.geomspace(lo, hi, 2)
     for k, ls in zip((1, 2, 3), ("--", "-.", ":")):
         ax.plot(t, k * t, color="k" if k == 1 else "0.5", lw=0.8 if k == 1 else 0.6, ls=ls, zorder=1,
-                label=f"{k}$\\sigma$")
+                label=f"{k}$\\sigma$" if k == 1 else f"{k}$\\sigma$, $\\sigma/{k}$")
+        if k > 1:   # mirror lines below the diagonal: |dF_SOL - dF_MAD| = sigma/k
+            ax.plot(t, t / k, color="0.5", lw=0.6, ls=ls, zorder=1)
     ax.legend(loc="lower right", fontsize=7, handlelength=1.8, labelspacing=0.2, borderaxespad=0.3)
     ax.set_xscale("log")
     ax.set_yscale("log")
