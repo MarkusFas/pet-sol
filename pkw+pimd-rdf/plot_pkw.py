@@ -16,7 +16,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import plotstyle as ps
 
-EXP = {300: (13.91, "--"), 330: (13.40, "-.")}
+# experimental pKw at 0.1 MPa, interpolated from Bandura & Lvov, J. Phys. Chem. Ref. Data 35, 15 (2006)
+EXP = {300: (13.94, "--"), 330: (13.10, "-.")}
 # row labels, top to bottom; FT = PET-SOL-S fine-tuned. Temperatures per model are in pkw.csv (300 K for the
 # revPBE0-D3 fine-tune and MACE-polar-S, 330 K otherwise). PET-OMOL-S (in pkw.csv) is not plotted (paper note, 2026-11-30).
 ORDER = ["pet-sol", "pet-sol-d3", "pet-sol-ft-r2scan", "pet-sol-ft-revpbe0", "pet-mad", "mace-polar"]
